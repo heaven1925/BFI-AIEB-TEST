@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AIEB Test: Debug (ST-LINK)",
+      "type": "stlinkgdbtarget",
+      "request": "launch",
+      "origin": "snippet",
+      "cwd": "${workspaceFolder}/firmware/aieb_test",
+      "preLaunchTask": "aieb_test: derle",
+      "deviceName": "STM32F407VG",
+      "deviceCore": "Cortex-M4",
+      "runEntry": "main",
+      "svdPath": "${workspaceFolder}/firmware/aieb_test/STM32F407.svd",
+      "imagesAndSymbols": [
+        {
+          "imageFileName": "${workspaceFolder}/firmware/aieb_test/build/Debug/aieb_test.elf"
+        }
+      ],
+      "serverInterface": "SWD",
+      "serverReset": "Connect under reset",
+      "liveWatch": {
+        "enabled": true,
+        "samplesPerSecond": "4"
+      }
+    }
+  ]
+}

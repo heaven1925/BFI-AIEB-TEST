@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "env": {
+      "PATH": "${env:LOCALAPPDATA}\\stm32cube\\bundles\\ninja\\1.13.2+st.1\\bin;${env:PATH}"
+    }
+  },
+  "tasks": [
+    {
+      "label": "aieb_test: derle",
+      "type": "shell",
+      "command": "cmake --preset Debug; if ($?) { cmake --build --preset Debug }",
+      "options": { "cwd": "${workspaceFolder}/firmware/aieb_test" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": ["autoDetect", "${workspaceFolder}/firmware/aieb_test"]
+      }
+    },
+    {
+      "label": "aieb_test: derle ve yukle (debug'siz)",
+      "type": "shell",
+      "command": "& \"${env:LOCALAPPDATA}\\stm32cube\\bundles\\programmer\\2.24.0+st.1\\bin\\STM32_Programmer_CLI.exe\" -c port=SWD mode=UR -w build/Debug/aieb_test.elf -v -rst",
+      "options": { "cwd": "${workspaceFolder}/firmware/aieb_test" },
+      "dependsOn": "aieb_test: derle",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "aieb_test: temiz derle",
+      "type": "shell",
+      "command": "Remove-Item -Recurse -Force build/Debug -ErrorAction SilentlyContinue; cmake --preset Debug; if ($?) { cmake --build --preset Debug }",
+      "options": { "cwd": "${workspaceFolder}/firmware/aieb_test" },
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "blink: derle ve yukle",
+      "type": "shell",
+      "command": "cmake --preset debug; if ($?) { cmake --build --preset debug }; if ($?) { & \"${env:LOCALAPPDATA}\\stm32cube\\bundles\\programmer\\2.24.0+st.1\\bin\\STM32_Programmer_CLI.exe\" -c port=SWD mode=UR -w build/blink.elf -v -rst }",
+      "options": { "cwd": "${workspaceFolder}/firmware/blink" },
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
