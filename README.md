@@ -71,6 +71,7 @@ Her HI-3593'ün kendi TMUX1574 anahtarı ve kendi P18/P19 jumper'ı vardır. Ayr
 
 | Yol | İçerik |
 |---|---|
+| [sf2/](sf2/) | Aynı testlerin SmartFusion2 (M2S090TS kit, MSS Cortex-M3) sürümü: Libero Tcl ile FPGA tasarımı, modüler firmware, kesmeli HI-3593/RS-422 alımı. Bkz. [sf2/README.md](sf2/README.md) |
 | [firmware/aieb_test/](firmware/aieb_test/) | Asıl test yazılımı (CubeMX + CMake, HAL) |
 | [firmware/aieb_test/App/](firmware/aieb_test/App/) | Test kodu; CubeMX yeniden üretse de korunur |
 | [firmware/rs422-loopback/](firmware/rs422-loopback/) | RS-422 öz-loopback testinin geçtiği andaki arşiv kopyası |

@@ -1,0 +1,12 @@
+{
+    // Derlenecek / yuklenecek / debug edilecek uygulama (firmware/apps altindaki klasor adi).
+    // Baska bir uygulamaya gecmek icin yalnizca bu satiri degistirin.
+    "sf2.app": "blink",
+
+    "files.associations": {
+        "*.gdb": "shellscript",
+        "*.ld": "plaintext"
+    },
+    "cmake.configureOnOpen": false,
+    "cmake.automaticReconfigure": false
+}

@@ -1,0 +1,12 @@
+build/
+*.log
+# Buyuk dis repo (kendi .git'i var); gerekirse yeniden klonlanir (bkz. README)
+documents/M2S090-Security-Eval-Kit/
+# Libero: uretilen proje (libero/scripts/*.tcl ve libero/pins/*.csv'den yeniden olusturulur)
+libero/work/
+# Ucuncu taraf belgeleri ve karttan alinan goruntuler: herkese acik depoya konmaz
+backup/
+libero/documents/
+documents/*.pdf
+documents/*.brd
+documents/examples/

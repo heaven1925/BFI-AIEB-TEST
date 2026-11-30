@@ -1,0 +1,40 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // F5: derler, eSRAM'e yukler, main() basinda durur.
+            // Uygulama .vscode/settings.json icindeki "sf2.app" ile secilir.
+            "name": "SF2: Debug (eSRAM, FlashPro5)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/${config:sf2.app}-esram/${config:sf2.app}.elf",
+            "cwd": "${workspaceFolder}/firmware",
+            "MIMode": "gdb",
+            "targetArchitecture": "arm",
+            "miDebuggerPath": "C:/Microchip/SoftConsole-v2021.1/arm-none-eabi-gcc/bin/arm-none-eabi-gdb.exe",
+            "miDebuggerServerAddress": "localhost:3333",
+            "debugServerPath": "C:/Microchip/SoftConsole-v2021.1/openocd/bin/openocd.exe",
+            "debugServerArgs": "-c \"set DEVICE M2S090\" -f board/microsemi-cortex-m3.cfg",
+            "serverStarted": "Listening on port 3333 for gdb connections",
+            "filterStderr": true,
+            "filterStdout": false,
+            "serverLaunchTimeout": 30000,
+            // stopAtEntry uzak hedefte main()'de degil baslangic kodunda (_start) durdurur;
+            // main() basinda durmak icin asagida gecici breakpoint (tbreak main) kullanilir.
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "preLaunchTask": "SF2: derle (eSRAM)",
+            "setupCommands": [
+                { "text": "set pagination off" },
+                { "text": "set confirm off" }
+            ],
+            "postRemoteConnectCommands": [
+                { "text": "monitor reset init", "description": "Karti resetle ve durdur" },
+                { "text": "load", "description": "Programi eSRAM'e yukle" },
+                { "text": "set $sp = *((unsigned long *)&__vector_table_vma_base_address)", "description": "SP" },
+                { "text": "set *0xe000ed08 = &__vector_table_vma_base_address", "description": "VTOR" },
+                { "text": "tbreak main", "description": "main() basinda dur" }
+            ]
+        }
+    ]
+}
