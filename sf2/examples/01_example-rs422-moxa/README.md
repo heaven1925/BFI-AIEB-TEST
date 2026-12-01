@@ -1,37 +1,33 @@
-# Örnek 01: RS-422 ↔ MOXA
+# Example 01: RS-422 ↔ MOXA
 
-AIEB'nin iki RS-422 kanalından (kanal 2 ve 3, FPGA'daki CoreUARTapb) sürekli yayın yapar; gelen her şeyi konsola yazar. FPGA tasarımı değişmez (`aieb_top`).
+## Özet
 
-| Yön | Ne olur |
+AIEB'nin iki RS-422 channel'ını (RS422_2 ve RS422_3) bir MOXA USB-RS-422 converter ile kullanan firmware örneği. Her channel aynı üç işi yapar:
+
+- **Beacon:** periyodik bir text satırı gönderir.
+- **Receive:** gelen byte'ları satırlara bölüp kartın console'una yazar.
+- **Echo:** gelen her byte'ı aynı channel'dan geri gönderir.
+
+FPGA bitstream değişmez (`aieb_top`).
+
+| | Değer |
 |---|---|
-| TX | Her kanal 500 ms'de bir satır gönderir: `RS422_2 TX #00042 t=12345 ms`. İki kanal yarım periyot kaydırmalıdır |
-| RX | Gelen baytlar satırlara bölünür ve konsola yazılır: `[RS422_2 RX] hello`. Satır sonu CR/LF ya da 50 ms sessizliktir. Yazdırılamayan baytlar `<0D>` gibi, alıcı hataları `!` ile yazılır |
-| Echo | Alınan her bayt aynı kanaldan hemen geri gönderilir (varsayılan açık). MOXA terminalinde yazdığınız geri gelir; yayın satırlarıyla araya girebilir (`t` ile yayını kapatın). TX tamponu dolarsa (karşı taraf tam hızla sürekli gönderirken) fazlası atılır ve `g_echo[].dropped` artar |
+| UART | CoreUARTapb (FPGA fabric), interrupt-driven, 115200 8N1, flow control yok |
+| Transceiver | SN65HVD33 (full-duplex RS-422) |
+| Console | MSS MMUART_1 → FlashPro5 → **COM19**, 115200 8N1 |
+| Memory | eSRAM'e yüklenir; eNVM'e yazılmaz |
 
-- **Konsol:** MMUART_1 = FlashPro5 COM portu (bu bilgisayarda COM19), 115200 8N1.
-- **Konsol tuşları:** `t` yayını açar/kapatır (MOXA'dan geleni yalnız görmek için), `e` echo'yu açar/kapatır, `s` sayaçları yazar.
-- **LED'ler:** LED0 kalp atışı; LED1 / LED2 = RS422_2 / RS422_3'ten son 200 ms'de veri geldi.
-- **RS-422 ayarı:** 115200 8N1, akış kontrolü yok, kesmeli. Baud: `src/main.c` → `EXAMPLE_BAUD`.
+## Amaç
 
-## Dosyalar
+- RS-422 channel'larının TX ve RX path'ini (FPGA UART → SN65 → kablo) bilgisayar tarafındaki standart bir RS-422 port ile doğrulamak.
+- Interrupt-driven receive, receiver error (parity / framing / overrun) raporlama ve echo'yu göstermek.
+- SoftConsole'da debug edilebilir bir başlangıç noktası sağlamak.
 
-| Dosya | Görev |
-|---|---|
-| `src/main.c` | Kurulum ve ana döngü (sade) |
-| `src/rs422_beacon.*` | Yayın: bir porttan periyodik satır, bloklamaz |
-| `src/rs422_monitor.*` | Alım: baytları satırlara böler, hataları sayar, geri çağrıyla bildirir; isteğe bağlı ham bayt geri çağrısı |
-| `src/rs422_echo.*` | Echo: alınan baytları aynı porttan geri gönderir, atılanları sayar |
-| `Makefile` | `../../firmware/Makefile`'ı çağırır; kütüphaneler oradan derlenir. Çıktı: `Debug/rs422_moxa.elf` |
-| `.project`, `.cproject` | SoftConsole (Eclipse) Makefile projesi. `firmware` klasörü projeye bağlantı olarak eklidir (kopya değil) |
-| `01_example-rs422-moxa Debug.launch` | SoftConsole debug ayarı: OpenOCD + FlashPro5, eSRAM'e yükler, `main`'de durur |
+## Wiring (MOXA)
 
-Kütüphaneler (`lib/`, `port/`, `board/`) kopyalanmadı; test yazılımıyla aynı kaynaktır.
+MOXA driver'ında portun interface'ini **RS-422** yapın: Device Manager → Ports → MOXA port → Properties → Port Setting / Interface = RS-422. Varsayılan genelde RS-232'dir.
 
-## MOXA bağlantısı
-
-MOXA sürücüsünde portun arayüzünü **RS-422** yapın: Aygıt Yöneticisi → Bağlantı noktaları → MOXA portu → Özellikler → Port Setting / Interface = RS-422. Varsayılan genelde RS-232'dir.
-
-| MOXA (RS-422) | AIEB kanalı (SN65HVD33) |
+| MOXA (RS-422) | AIEB channel (SN65HVD33) |
 |---|---|
 | TxD+ | A (RX+) |
 | TxD− | B (RX−) |
@@ -39,50 +35,98 @@ MOXA sürücüsünde portun arayüzünü **RS-422** yapın: Aygıt Yöneticisi �
 | RxD− | Z (TX−) |
 | GND | GND |
 
-**Kutup tuzağı:** TI (SN65) A'yı **+**, B'yi **−** olarak adlandırır. MOXA ve birçok üretici ise A'yı **−**, B'yi **+** olarak adlandırır. Harflere göre değil, **+/−'ye göre** bağlayın. Ters bağlantının belirtisi: alıcı boştayken sürekli `<00>` ve `! receiver error: framing` yazar.
+- **Polarity tuzağı:** TI A'yı **+** sayar. MOXA ve birçok üretici ise A'yı **−** sayar. Harfe göre değil, **+/−**'ye göre bağlayın.
+- UPort 1100 serisinde DB9: 1 = TxD−, 2 = TxD+, 3 = RxD+, 4 = RxD−, 5 = GND. Kendi modelinizin kılavuzundan doğrulayın.
+- Tek portlu bir MOXA bir seferde bir channel'a bağlanır; diğer channel beacon'a devam eder.
 
-UPort 1100 serisinde DB9 RS-422 bacakları 1 = TxD−(A), 2 = TxD+(B), 3 = RxD+(B), 4 = RxD−(A), 5 = GND olarak bilinir. Kendi modelinizin kılavuzundan doğrulayın.
+## Çalıştırma
 
-Tek portlu bir MOXA bir seferde bir kanala bağlanır; diğer kanal yayına devam eder, alıcısı boşta kalır.
+### 1. Firmware: SoftConsole
 
-## SoftConsole'da açma ve debug
+1. FlashPro5'i kullanan başka bir debug session (VS Code, `scripts\*.ps1`, başka bir örnek) açıksa kapatın.
+2. **File → Import… → General → Existing Projects into Workspace**, root directory olarak `examples\01_example-rs422-moxa` seçin.
+3. **"Copy projects into workspace" işaretli olmasın.** Proje `../../firmware` yolunu kullanır.
+4. Projeye sağ tıklayıp **Build Project**. Build sonunda `Debug/rs422_moxa.elf` oluşur.
+   - `make: not found` görürseniz Window → Preferences → MCU altında iki path'i ayarlayın:
+     - *Global Build Tools Path* = `C:\Microchip\SoftConsole-v2021.1\build_tools\bin`
+     - *Global Arm Toolchains Paths* = `C:\Microchip\SoftConsole-v2021.1\arm-none-eabi-gcc\bin`
+5. **Run → Debug Configurations… → GDB OpenOCD Debugging → `01_example-rs422-moxa Debug` → Debug.** Program `main`'de durur; **Resume (F8)**.
 
-1. **FlashPro5'i boşaltın.** VS Code'da açık debug oturumu ya da `scripts\*.ps1` (test, run, serial) çalışmıyor olmalı. Seri terminal COM19'u açabilir, ama aynı anda yalnızca bir program.
-2. **SoftConsole'u açın.** Çalışma alanı (workspace) depo dışında bir klasör olsun, örneğin `C:\Users\<siz>\sc-workspace`.
-3. **Projeyi içe aktarın:** File → Import → General → *Existing Projects into Workspace* → Next.
-   - *Select root directory:* `...\BFI-AIEB-SF2-TEST\examples\01_example-rs422-moxa`
-   - **"Copy projects into workspace" işaretli OLMASIN.** Kopyalanırsa `../../firmware` yolları kırılır.
-   - Finish. Project Explorer'da `01_example-rs422-moxa` görünür; içinde `src/` ve bağlantı olarak `firmware/`.
-4. **Derleyin:** projeyi seçip Project → Build Project (çekiç simgesi).
-   - Console'da `CC ../examples/01_example-rs422-moxa/src/main.c` … `LD …/Debug/rs422_moxa.elf` ve boyut tablosu görünmeli.
-   - `make: not found` hatası gelirse: Window → Preferences → MCU → *Global Build Tools Path* = `C:\Microchip\SoftConsole-v2021.1\build_tools\bin`, *Global Arm Toolchains Paths* = `C:\Microchip\SoftConsole-v2021.1\arm-none-eabi-gcc\bin`.
-5. **Seri terminali açın:** COM19, 115200 8N1 (PuTTY, Tera Term vb.). MOXA portu için ikinci bir terminal açın; aynı ayarlarla ve kendi COM numarasıyla.
-6. **Debug'ı başlatın:** Run → Debug Configurations… → *GDB OpenOCD Debugging* → `01_example-rs422-moxa Debug` → Debug.
-   - Bu ayar şunları yapar: OpenOCD (`board/microsemi-cortex-m3.cfg`, M2S090) → `monitor reset init` → ELF'i eSRAM'e yükler → SP ve VTOR'u ayarlar → `main`'de durur.
-   - Debug perspektifine geçilsin mi diye sorarsa Yes.
-7. **Çalıştırın:** Resume (F8).
-   - COM19'da başlangıç satırları görünür: `RS422_2: 115200 baud …`.
-   - MOXA terminalinde 500 ms'de bir `RS422_x TX #…` satırları akar.
-8. **MOXA'dan gönderin:** MOXA terminalinde bir şey yazıp Enter'a basın. COM19'da `[RS422_x RX] <yazdığınız>` görünür.
-9. **Breakpoint ve izleme:**
-   - `src/main.c` → `on_rx_line()` içine breakpoint koyun. MOXA'dan her satırda durur; `line` / `len` ve `m->name` görülebilir.
-   - Expressions penceresine `g_tx`, `g_rx` ve `g_echo` ekleyin: `lines_sent`, `bytes_sent`, `bytes`, `lines`, `err_framing`, `dropped` …
-   - Breakpoint'te gelen satırın baytlarını görmek için Expressions'a `*line@len` ekleyin (sağ tık → Format → Hexadecimal).
-   - Durdurulmuşken RS-422 donanım FIFO'ları dolmaya devam eder (256 bayt) ve yazılım tamponu 1024 bayttır; uzun beklemede veri kaybı (taşma) olabilir.
-10. **Bitirmek:** Terminate (Ctrl+F2). Program eSRAM'dedir; kart resetlenince ya da enerji kesilince eNVM'deki uygulama geri gelir. eNVM'ye yazılmaz.
+### 2. Terminal'ler
 
-## Sorun giderme
+| Terminal | Port | Ayar | Ne görülür |
+|---|---|---|---|
+| Kart console'u | **COM19** | 115200 8N1 | Kartın aldığı satırlar, counter'lar |
+| MOXA | MOXA'nın COM numarası (ör. COM1) | 115200 8N1, flow control **None** (RTS/CTS ve XON/XOFF kapalı) | Kartın beacon'ı ve echo |
+
+- Kart console'u SoftConsole'da açılabilir: **Window → Show View → Other… → Terminal → Open a Terminal → Serial Terminal**. PuTTY ya da Tera Term de olur.
+- Bir COM portu aynı anda tek programda açık olabilir.
+
+### 3. Console key'leri (COM19)
+
+| Key | İşlev |
+|---|---|
+| `t` | Beacon on/off (MOXA'dan geleni tek başına görmek için) |
+| `e` | Echo on/off |
+| `s` | Counter'lar |
+
+LED0 heartbeat'tir; LED1 ya da LED2, RS422_2 ya da RS422_3'ten son 200 ms'de veri geldiğini gösterir.
+
+## Test
+
+| Adım | Yapılan | Beklenen |
+|---|---|---|
+| 1 | Resume | COM19'da başlangıç satırları (aşağıda) |
+| 2 | MOXA terminaline bakın | 500 ms'de bir `RS422_x TX #…` satırı |
+| 3 | MOXA'da `hello` yazıp Enter | COM19'da `[RS422_x RX] hello`; MOXA'da yazılan geri gelir (echo) |
+| 4 | COM19'da `s` | İlgili channel'da `RX … lines` artıyor, `errors P0 F0 O0`, `dropped 0` |
+| 5 | COM19'da `t`, sonra MOXA'dan yazın | Beacon durur; MOXA'da yalnızca echo görünür |
+| 6 | Kabloyu diğer channel'a takıp 2–4'ü tekrarlayın | Aynı sonuç, diğer channel adıyla |
+
+**Kart console'u (COM19):**
+
+```
+RS422_2: 115200 baud (actual 115200), interrupt-driven
+RS422_3: 115200 baud (actual 115200), interrupt-driven
+
+Example 01: RS-422 <-> MOXA. Beacon every 500 ms, echo on. Keys: t = beacon on/off, e = echo on/off, s = counters
+[RS422_2 RX] hello
+RS422_2: TX 120 lines / 3600 bytes (skipped 0) | RX 1 lines / 6 bytes, errors P0 F0 O0 | echo 6 bytes (dropped 0)
+```
+
+**MOXA terminali:**
+
+```
+RS422_2 TX #00041 t=20512 ms
+RS422_2 TX #00042 t=21012 ms
+hello                          <- echo
+```
+
+`actual` baud ve sayılar ayara ve süreye göre değişebilir. Önemli olan `errors P0 F0 O0` ve `dropped 0`.
+
+### Hata durumunda
 
 | Belirti | Olası neden |
 |---|---|
-| MOXA'da hiçbir şey yok | MOXA arayüzü RS-232'de; RxD± ↔ Y/Z bağlı değil; baud farklı |
+| MOXA'da hiçbir şey yok | MOXA interface RS-232'de; RxD± ↔ Y/Z bağlı değil; baud farklı |
 | MOXA'da anlamsız karakterler | Baud farkı ya da RxD+/RxD− ters |
-| COM19'da sürekli `[RS422_x RX] <00>…` + `framing` hatası | MOXA TxD± ↔ A/B ters (kutup tuzağı) |
-| COM19'da `<FF>`, `<BF>`, `<F5>` gibi baytlar | Alıcının hattı tam bağlı değil (bir bacak açık); vericinin sinyali karışmayla geliyor. Bağlantıyı kontrol edin |
-| Debug başlamıyor: "Error: unable to open ... FlashPro" | Başka bir program FlashPro5'i kullanıyor (VS Code debug, `scripts\*.ps1`, FlashPro Express, Libero) |
+| COM19'da sürekli `<00>` ve `! receiver error: framing` | MOXA TxD± ↔ A/B ters (polarity tuzağı) |
+| COM19'da `<FF>`, `<BF>` gibi byte'lar | Receiver hattının bir bacağı açık |
+| Debug başlamıyor: "unable to open … FlashPro" | FlashPro5 başka bir programda (VS Code, script, Libero) |
 
-Komut satırından derleme (SoftConsole'suz): bu klasörde `make` ya da depo kökünden
+## Dosyalar
 
-```powershell
-. scripts\env.ps1; make -C examples\01_example-rs422-moxa
-```
+| Dosya | Görev |
+|---|---|
+| `src/main.c` | Kurulum, console key'leri, ana döngü |
+| `src/rs422_beacon.*` | Periyodik satır gönderimi (non-blocking) |
+| `src/rs422_monitor.*` | Byte → satır, receiver error sayımı, callback |
+| `src/rs422_echo.*` | Echo; TX buffer doluysa `dropped` sayar |
+| `Makefile`, `.project`, `.cproject`, `01_example-rs422-moxa Debug.launch` | SoftConsole Makefile projesi ve debug ayarı (eSRAM load, SP/VTOR, `main`'de durma) |
+
+Debug için breakpoint olarak `on_rx_line()` uygun. Expressions'a `g_tx`, `g_rx`, `g_echo` eklenebilir; gelen satırın byte'larını görmek için `*line@len` kullanılabilir.
+
+## Son sonuç
+
+- **01.12.2026:** MOXA ile iki channel'da beacon, receive ve echo doğrulandı.
+- Önce kanallar birbirine çapraz bağlanarak (RS422_2 ↔ RS422_3) test edildi: 35/35 PASS.

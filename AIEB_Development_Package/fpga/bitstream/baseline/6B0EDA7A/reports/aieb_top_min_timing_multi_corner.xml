@@ -1,0 +1,1739 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<?xml-stylesheet href="rptstyle.xsl" type="text/xsl" ?>
+<doc>
+<title>Timing Multi Corner Report Min Delay Analysis
+</title>
+<text>SmartTime Version 2025.2.0.14</text>
+<text>Microchip Technology Inc. - Microchip Libero Software Release 2025.2 (Version 2025.2.0.14)</text>
+<text>Date: Tue Dec  1 17:35:05 2026
+</text>
+<table>
+<header>
+</header>
+<row>
+ <cell>Design</cell>
+ <cell>aieb_top</cell>
+</row>
+<row>
+ <cell>Family</cell>
+ <cell>SmartFusion2</cell>
+</row>
+<row>
+ <cell>Die</cell>
+ <cell>M2S090TS</cell>
+</row>
+<row>
+ <cell>Package</cell>
+ <cell>484 FBGA</cell>
+</row>
+<row>
+ <cell>Temperature Range</cell>
+ <cell>0 - 85 C</cell>
+</row>
+<row>
+ <cell>Voltage Range</cell>
+ <cell>1.14 - 1.26 V</cell>
+</row>
+<row>
+ <cell>Speed Grade</cell>
+ <cell>-1</cell>
+</row>
+<row>
+ <cell>Design State</cell>
+ <cell>Post-Layout</cell>
+</row>
+<row>
+ <cell>Data source</cell>
+ <cell>Production</cell>
+</row>
+<row>
+ <cell>Multi Corner Report Operating Conditions</cell>
+ <cell>BEST,WORST</cell>
+</row>
+</table>
+<text></text>
+<section>
+<name>Summary</name>
+<table>
+<header>
+ <cell>Clock Domain</cell>
+ <cell>Required Period (ns)</cell>
+ <cell>Required Frequency (MHz)</cell>
+ <cell>Worst Slack (ns)</cell>
+ <cell>Operating Conditions</cell>
+</header>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0</cell>
+ <cell>10.000</cell>
+ <cell>100.000</cell>
+ <cell>0.297</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/FABOSC_0/I_RCOSC_25_50MHZ/CLKOUT</cell>
+ <cell>20.000</cell>
+ <cell>50.000</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+</table>
+<text></text>
+<table>
+<header>
+ <cell></cell>
+ <cell>Worst Slack (ns)</cell>
+ <cell>Operating Conditions</cell>
+</header>
+<row>
+ <cell>Input to Output</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock Domain aieb_sb_0/CCC_0/GL0</name>
+<text></text>
+<section>
+<name>SET Register to Register</name>
+<table>
+<header>
+ <cell/>
+ <cell>From</cell>
+ <cell>To</cell>
+ <cell>Delay (ns)</cell>
+ <cell>Slack (ns)</cell>
+ <cell>Arrival (ns)</cell>
+ <cell>Required (ns)</cell>
+ <cell>Hold (ns)</cell>
+ <cell>Operating Conditions</cell>
+</header>
+<row>
+ <cell>Path 1</cell>
+ <cell>SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q1:CLK</cell>
+ <cell>SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q2:D</cell>
+ <cell>0.307</cell>
+ <cell>0.297</cell>
+ <cell>4.296</cell>
+ <cell>3.999</cell>
+ <cell>0.000</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 2</cell>
+ <cell>SPI_A429_2/a429_spi_0/USPI/URXF/wr_pointer_q[0]:CLK</cell>
+ <cell>SPI_A429_2/a429_spi_0/USPI/URXF/fifo_mem_q_fifo_mem_q_0_0/INST_RAM64x18_IP:C_ADDR[3]</cell>
+ <cell>0.553</cell>
+ <cell>0.297</cell>
+ <cell>4.531</cell>
+ <cell>4.234</cell>
+ <cell>0.160</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 3</cell>
+ <cell>A429_IP/core/rx_gen.1.rx_i/sreg_31[0]:CLK</cell>
+ <cell>A429_IP/core/rx_gen.1.rx_i/sreg_30[0]:D</cell>
+ <cell>0.318</cell>
+ <cell>0.299</cell>
+ <cell>4.319</cell>
+ <cell>4.020</cell>
+ <cell>0.000</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 4</cell>
+ <cell>A429_IP/core/rx_gen.1.rx_i/sreg_19[0]:CLK</cell>
+ <cell>A429_IP/core/rx_gen.1.rx_i/word_r[19]:D</cell>
+ <cell>0.320</cell>
+ <cell>0.300</cell>
+ <cell>4.323</cell>
+ <cell>4.023</cell>
+ <cell>0.000</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 5</cell>
+ <cell>A429_IP/core/rx_gen.1.rx_i/sreg_28[0]:CLK</cell>
+ <cell>A429_IP/core/rx_gen.1.rx_i/sreg_27[0]:D</cell>
+ <cell>0.320</cell>
+ <cell>0.301</cell>
+ <cell>4.321</cell>
+ <cell>4.020</cell>
+ <cell>0.000</cell>
+ <cell>BEST</cell>
+</row>
+</table>
+<text></text>
+<section><name>Expanded Path 1</name></section>
+<table>
+<header>
+ <cell>Pin Name</cell>
+ <cell>Type</cell>
+ <cell>Net Name</cell>
+ <cell>Cell Name</cell>
+ <cell>Op</cell>
+ <cell>Delay (ns)</cell>
+ <cell>Total (ns)</cell>
+ <cell>Fanout</cell>
+ <cell>Edge</cell>
+</header>
+<row>
+ <cell>From: SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q1:CLK</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>To: SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q2:D</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data arrival time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>4.296</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data required time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>-</cell>
+ <cell></cell>
+ <cell>3.999</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>slack</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>0.297</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Data arrival time calculation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/CCC_INST/INST_CCC_IP:GL0</cell>
+ <cell>Clock source</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell>Clock generation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>2.587</cell>
+ <cell>2.587</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_net</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.309</cell>
+ <cell>2.896</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:YEn</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:GBM</cell>
+ <cell>+</cell>
+ <cell>0.118</cell>
+ <cell>3.014</cell>
+ <cell>24</cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB13:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_YWn_GEast</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.413</cell>
+ <cell>3.427</cell>
+ <cell></cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB13:YL</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:RGB</cell>
+ <cell>+</cell>
+ <cell>0.213</cell>
+ <cell>3.640</cell>
+ <cell>74</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q1:CLK</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB13_rgbl_net_1</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.349</cell>
+ <cell>3.989</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q1:Q</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:SLE</cell>
+ <cell>+</cell>
+ <cell>0.062</cell>
+ <cell>4.051</cell>
+ <cell>1</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q2:D</cell>
+ <cell>net</cell>
+ <cell>SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q1_Z</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.245</cell>
+ <cell>4.296</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>data arrival time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>4.296</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Data required time calculation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0</cell>
+ <cell>Clock Constraint</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/CCC_INST/INST_CCC_IP:GL0</cell>
+ <cell>Clock source</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell>Clock generation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>2.587</cell>
+ <cell>2.587</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_net</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.309</cell>
+ <cell>2.896</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:YEn</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:GBM</cell>
+ <cell>+</cell>
+ <cell>0.118</cell>
+ <cell>3.014</cell>
+ <cell>24</cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB13:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_YWn_GEast</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.413</cell>
+ <cell>3.427</cell>
+ <cell></cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB13:YL</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:RGB</cell>
+ <cell>+</cell>
+ <cell>0.213</cell>
+ <cell>3.640</cell>
+ <cell>74</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q2:CLK</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB13_rgbl_net_1</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.359</cell>
+ <cell>3.999</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_3/a429_spi_0/USPI/UCC/clock_rx_q2:D</cell>
+ <cell>Library hold time</cell>
+ <cell></cell>
+ <cell>ADLIB:SLE</cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>3.999</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data required time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>3.999</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Operating Conditions</cell>
+ <cell>BEST</cell>
+</row>
+</table>
+</section>
+<section>
+<name>SET External Hold</name>
+<table>
+<header>
+ <cell/>
+ <cell>From</cell>
+ <cell>To</cell>
+ <cell>Delay (ns)</cell>
+ <cell>Slack (ns)</cell>
+ <cell>Arrival (ns)</cell>
+ <cell>Required (ns)</cell>
+ <cell>Hold (ns)</cell>
+ <cell>External Hold (ns)</cell>
+ <cell>Operating Conditions</cell>
+</header>
+<row>
+ <cell>Path 1</cell>
+ <cell>A429_3_R1INT</cell>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO21B_F2H_GPIN</cell>
+ <cell>3.269</cell>
+ <cell></cell>
+ <cell>3.269</cell>
+ <cell></cell>
+ <cell>-0.097</cell>
+ <cell>2.910</cell>
+ <cell>WORST</cell>
+</row>
+<row>
+ <cell>Path 2</cell>
+ <cell>A429_3_R2INT</cell>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO22B_F2H_GPIN</cell>
+ <cell>3.224</cell>
+ <cell></cell>
+ <cell>3.224</cell>
+ <cell></cell>
+ <cell>-0.290</cell>
+ <cell>2.762</cell>
+ <cell>WORST</cell>
+</row>
+<row>
+ <cell>Path 3</cell>
+ <cell>PL_SPI_A429_1_MISO</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/data_rx_q1:D</cell>
+ <cell>3.874</cell>
+ <cell></cell>
+ <cell>3.874</cell>
+ <cell></cell>
+ <cell>0.000</cell>
+ <cell>2.109</cell>
+ <cell>WORST</cell>
+</row>
+<row>
+ <cell>Path 4</cell>
+ <cell>PL_SPI_A429_1_MISO</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/msrxs_datain[0]:D</cell>
+ <cell>4.074</cell>
+ <cell></cell>
+ <cell>4.074</cell>
+ <cell></cell>
+ <cell>0.000</cell>
+ <cell>1.908</cell>
+ <cell>WORST</cell>
+</row>
+<row>
+ <cell>Path 5</cell>
+ <cell>RS422_2_RXD</cell>
+ <cell>UART_RS422_2/rs422_uart_0/uUART/make_RX/samples_2[0]:D</cell>
+ <cell>4.275</cell>
+ <cell></cell>
+ <cell>4.275</cell>
+ <cell></cell>
+ <cell>0.000</cell>
+ <cell>1.691</cell>
+ <cell>WORST</cell>
+</row>
+</table>
+<text></text>
+<section><name>Expanded Path 1</name></section>
+<table>
+<header>
+ <cell>Pin Name</cell>
+ <cell>Type</cell>
+ <cell>Net Name</cell>
+ <cell>Cell Name</cell>
+ <cell>Op</cell>
+ <cell>Delay (ns)</cell>
+ <cell>Total (ns)</cell>
+ <cell>Fanout</cell>
+ <cell>Edge</cell>
+</header>
+<row>
+ <cell>From: A429_3_R1INT</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>To: aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO21B_F2H_GPIN</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data arrival time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>3.269</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data required time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>-</cell>
+ <cell></cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>slack</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Data arrival time calculation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>A429_3_R1INT</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>A429_3_R1INT_ibuf/U0/U_IOPAD:PAD</cell>
+ <cell>net</cell>
+ <cell>A429_3_R1INT</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>A429_3_R1INT_ibuf/U0/U_IOPAD:Y</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:IOPAD_IN</cell>
+ <cell>+</cell>
+ <cell>1.075</cell>
+ <cell>1.075</cell>
+ <cell>1</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>A429_3_R1INT_ibuf/U0/U_IOINFF:A</cell>
+ <cell>net</cell>
+ <cell>A429_3_R1INT_ibuf/U0/YIN1</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.562</cell>
+ <cell>1.637</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>A429_3_R1INT_ibuf/U0/U_IOINFF:Y</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:IOINFF_BYPASS</cell>
+ <cell>+</cell>
+ <cell>0.119</cell>
+ <cell>1.756</cell>
+ <cell>1</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/IP_INTERFACE_179:B</cell>
+ <cell>net</cell>
+ <cell>A429_3_R1INT_c</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>1.132</cell>
+ <cell>2.888</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/IP_INTERFACE_179:IPB</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:IP_INTERFACE</cell>
+ <cell>+</cell>
+ <cell>0.203</cell>
+ <cell>3.091</cell>
+ <cell>1</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO21B_F2H_GPIN</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/MGPIO21B_F2H_GPIN_net</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.178</cell>
+ <cell>3.269</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>data arrival time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>3.269</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Data required time calculation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>N/C</cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/CCC_INST/INST_CCC_IP:GL0</cell>
+ <cell>Clock source</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell>Clock generation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>3.859</cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_net</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.461</cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:YEn</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:GBM</cell>
+ <cell>+</cell>
+ <cell>0.178</cell>
+ <cell>N/C</cell>
+ <cell>24</cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_YWn_GEast</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.630</cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1:YR</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:RGB</cell>
+ <cell>+</cell>
+ <cell>0.316</cell>
+ <cell>N/C</cell>
+ <cell>1</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/IP_INTERFACE_268:B</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_YR</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.407</cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/IP_INTERFACE_268:IPB</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:IP_INTERFACE</cell>
+ <cell>+</cell>
+ <cell>0.209</cell>
+ <cell>N/C</cell>
+ <cell>1</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:CLK_BASE</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/CLK_BASE_net</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.216</cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO21B_F2H_GPIN</cell>
+ <cell>Library hold time</cell>
+ <cell></cell>
+ <cell>ADLIB:MSS_075_IP</cell>
+ <cell>+</cell>
+ <cell>-0.097</cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Operating Conditions</cell>
+ <cell>WORST</cell>
+</row>
+</table>
+</section>
+<section>
+<name>SET Clock to Output</name>
+<table>
+<header>
+ <cell/>
+ <cell>From</cell>
+ <cell>To</cell>
+ <cell>Delay (ns)</cell>
+ <cell>Slack (ns)</cell>
+ <cell>Arrival (ns)</cell>
+ <cell>Required (ns)</cell>
+ <cell>Clock to Out (ns)</cell>
+ <cell>Operating Conditions</cell>
+</header>
+<row>
+ <cell>Path 1</cell>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:CLK_BASE</cell>
+ <cell>MMUART_1_TXD</cell>
+ <cell>3.544</cell>
+ <cell></cell>
+ <cell>7.747</cell>
+ <cell></cell>
+ <cell>7.747</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 2</cell>
+ <cell>SPI_A429_3/a429_spi_0/USPI/UCC/spi_clk_out:CLK</cell>
+ <cell>PL_SPI_A429_3_SCK</cell>
+ <cell>3.824</cell>
+ <cell></cell>
+ <cell>7.799</cell>
+ <cell></cell>
+ <cell>7.799</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 3</cell>
+ <cell>UART_RS422_2/rs422_uart_0/uUART/make_TX/tx:CLK</cell>
+ <cell>RS422_2_TXD</cell>
+ <cell>3.904</cell>
+ <cell></cell>
+ <cell>7.888</cell>
+ <cell></cell>
+ <cell>7.888</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 4</cell>
+ <cell>UART_RS422_3/rs422_uart_0/uUART/make_TX/tx:CLK</cell>
+ <cell>RS422_3_TXD</cell>
+ <cell>4.169</cell>
+ <cell></cell>
+ <cell>8.141</cell>
+ <cell></cell>
+ <cell>8.141</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 5</cell>
+ <cell>A429_IP/core/tx_hs[0]:CLK</cell>
+ <cell>A429_8596_1_SLP</cell>
+ <cell>4.281</cell>
+ <cell></cell>
+ <cell>8.276</cell>
+ <cell></cell>
+ <cell>8.276</cell>
+ <cell>BEST</cell>
+</row>
+</table>
+<text></text>
+<section><name>Expanded Path 1</name></section>
+<table>
+<header>
+ <cell>Pin Name</cell>
+ <cell>Type</cell>
+ <cell>Net Name</cell>
+ <cell>Cell Name</cell>
+ <cell>Op</cell>
+ <cell>Delay (ns)</cell>
+ <cell>Total (ns)</cell>
+ <cell>Fanout</cell>
+ <cell>Edge</cell>
+</header>
+<row>
+ <cell>From: aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:CLK_BASE</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>To: MMUART_1_TXD</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data arrival time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>7.747</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data required time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>-</cell>
+ <cell></cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>slack</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Data arrival time calculation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/CCC_INST/INST_CCC_IP:GL0</cell>
+ <cell>Clock source</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell>Clock generation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>2.587</cell>
+ <cell>2.587</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_net</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.309</cell>
+ <cell>2.896</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:YEn</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:GBM</cell>
+ <cell>+</cell>
+ <cell>0.118</cell>
+ <cell>3.014</cell>
+ <cell>24</cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_YWn_GEast</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.419</cell>
+ <cell>3.433</cell>
+ <cell></cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1:YR</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:RGB</cell>
+ <cell>+</cell>
+ <cell>0.212</cell>
+ <cell>3.645</cell>
+ <cell>1</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/IP_INTERFACE_268:B</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_YR</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.273</cell>
+ <cell>3.918</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/IP_INTERFACE_268:IPB</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:IP_INTERFACE</cell>
+ <cell>+</cell>
+ <cell>0.140</cell>
+ <cell>4.058</cell>
+ <cell>1</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:CLK_BASE</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/CLK_BASE_net</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.145</cell>
+ <cell>4.203</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MMUART1_TXD_USBC_DATA2_MGPIO24B_OUT</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:MSS_075_IP</cell>
+ <cell>+</cell>
+ <cell>1.345</cell>
+ <cell>5.548</cell>
+ <cell>1</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MMUART_1_TXD_PAD/U_IOPAD:D</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST_MMUART1_TXD_USBC_DATA2_MGPIO24B_OUT</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.881</cell>
+ <cell>6.429</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/aieb_sb_MSS_0/MMUART_1_TXD_PAD/U_IOPAD:PAD</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:IOPAD_TRI</cell>
+ <cell>+</cell>
+ <cell>1.318</cell>
+ <cell>7.747</cell>
+ <cell>0</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>MMUART_1_TXD</cell>
+ <cell>net</cell>
+ <cell>MMUART_1_TXD</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>7.747</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>data arrival time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>7.747</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Data required time calculation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>N/C</cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>MMUART_1_TXD</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>N/C</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Operating Conditions</cell>
+ <cell>BEST</cell>
+</row>
+</table>
+</section>
+<section>
+<name>SET Register to Asynchronous</name>
+<table>
+<header>
+ <cell/>
+ <cell>From</cell>
+ <cell>To</cell>
+ <cell>Delay (ns)</cell>
+ <cell>Slack (ns)</cell>
+ <cell>Arrival (ns)</cell>
+ <cell>Required (ns)</cell>
+ <cell>Removal (ns)</cell>
+ <cell>Skew (ns)</cell>
+ <cell>Operating Conditions</cell>
+</header>
+<row>
+ <cell>Path 1</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/msrx_async_reset_ok:CLK</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/resetn_rx_d1:ALn</cell>
+ <cell>1.042</cell>
+ <cell>1.015</cell>
+ <cell>5.022</cell>
+ <cell>4.007</cell>
+ <cell>0.000</cell>
+ <cell>-0.027</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 2</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/msrx_async_reset_ok:CLK</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/stxs_txready_at_ssel:ALn</cell>
+ <cell>1.042</cell>
+ <cell>1.016</cell>
+ <cell>5.022</cell>
+ <cell>4.006</cell>
+ <cell>0.000</cell>
+ <cell>-0.026</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 3</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/msrx_async_reset_ok:CLK</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/resetn_rx_d2:ALn</cell>
+ <cell>1.042</cell>
+ <cell>1.024</cell>
+ <cell>5.022</cell>
+ <cell>3.998</cell>
+ <cell>0.000</cell>
+ <cell>-0.018</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 4</cell>
+ <cell>SPI_A429_2/a429_spi_0/USPI/UCC/msrx_async_reset_ok:CLK</cell>
+ <cell>SPI_A429_2/a429_spi_0/USPI/UCC/stxs_txready_at_ssel:ALn</cell>
+ <cell>1.067</cell>
+ <cell>1.029</cell>
+ <cell>5.033</cell>
+ <cell>4.004</cell>
+ <cell>0.000</cell>
+ <cell>-0.038</cell>
+ <cell>BEST</cell>
+</row>
+<row>
+ <cell>Path 5</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/spi_ssel_pos:CLK</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/resetn_rx_d1:ALn</cell>
+ <cell>1.160</cell>
+ <cell>1.134</cell>
+ <cell>5.141</cell>
+ <cell>4.007</cell>
+ <cell>0.000</cell>
+ <cell>-0.026</cell>
+ <cell>BEST</cell>
+</row>
+</table>
+<text></text>
+<section><name>Expanded Path 1</name></section>
+<table>
+<header>
+ <cell>Pin Name</cell>
+ <cell>Type</cell>
+ <cell>Net Name</cell>
+ <cell>Cell Name</cell>
+ <cell>Op</cell>
+ <cell>Delay (ns)</cell>
+ <cell>Total (ns)</cell>
+ <cell>Fanout</cell>
+ <cell>Edge</cell>
+</header>
+<row>
+ <cell>From: SPI_A429_1/a429_spi_0/USPI/UCC/msrx_async_reset_ok:CLK</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>To: SPI_A429_1/a429_spi_0/USPI/UCC/resetn_rx_d1:ALn</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data arrival time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>5.022</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data required time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>-</cell>
+ <cell></cell>
+ <cell>4.007</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>slack</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>1.015</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Data arrival time calculation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/CCC_INST/INST_CCC_IP:GL0</cell>
+ <cell>Clock source</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell>Clock generation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>2.587</cell>
+ <cell>2.587</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_net</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.309</cell>
+ <cell>2.896</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:YEn</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:GBM</cell>
+ <cell>+</cell>
+ <cell>0.118</cell>
+ <cell>3.014</cell>
+ <cell>24</cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB18:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_YWn_GEast</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.418</cell>
+ <cell>3.432</cell>
+ <cell></cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB18:YR</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:RGB</cell>
+ <cell>+</cell>
+ <cell>0.212</cell>
+ <cell>3.644</cell>
+ <cell>48</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/msrx_async_reset_ok:CLK</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB18_rgbr_net_1</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.336</cell>
+ <cell>3.980</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/msrx_async_reset_ok:Q</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:SLE</cell>
+ <cell>+</cell>
+ <cell>0.072</cell>
+ <cell>4.052</cell>
+ <cell>3</cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/un1_resetn_rx:C</cell>
+ <cell>net</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/msrx_async_reset_ok_Z</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.218</cell>
+ <cell>4.270</cell>
+ <cell></cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/un1_resetn_rx:Y</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:CFG3</cell>
+ <cell>+</cell>
+ <cell>0.148</cell>
+ <cell>4.418</cell>
+ <cell>3</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/resetn_rx_d1:ALn</cell>
+ <cell>net</cell>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/un1_resetn_rx_i</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.604</cell>
+ <cell>5.022</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>data arrival time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>5.022</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Data required time calculation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0</cell>
+ <cell>Clock Constraint</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/CCC_INST/INST_CCC_IP:GL0</cell>
+ <cell>Clock source</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>0.000</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell></cell>
+ <cell>Clock generation</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>2.587</cell>
+ <cell>2.587</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_net</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.309</cell>
+ <cell>2.896</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST:YEn</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:GBM</cell>
+ <cell>+</cell>
+ <cell>0.118</cell>
+ <cell>3.014</cell>
+ <cell>24</cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB19:An</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_YWn_GEast</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.418</cell>
+ <cell>3.432</cell>
+ <cell></cell>
+ <cell>f</cell>
+</row>
+<row>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB19:YR</cell>
+ <cell>cell</cell>
+ <cell></cell>
+ <cell>ADLIB:RGB</cell>
+ <cell>+</cell>
+ <cell>0.212</cell>
+ <cell>3.644</cell>
+ <cell>59</cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/resetn_rx_d1:CLK</cell>
+ <cell>net</cell>
+ <cell>aieb_sb_0/CCC_0/GL0_INST/U0_RGB1_RGB19_rgbr_net_1</cell>
+ <cell></cell>
+ <cell>+</cell>
+ <cell>0.363</cell>
+ <cell>4.007</cell>
+ <cell></cell>
+ <cell>r</cell>
+</row>
+<row>
+ <cell>SPI_A429_1/a429_spi_0/USPI/UCC/resetn_rx_d1:ALn</cell>
+ <cell>Library removal time</cell>
+ <cell></cell>
+ <cell>ADLIB:SLE</cell>
+ <cell>+</cell>
+ <cell>0.000</cell>
+ <cell>4.007</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+ <cell>data required time</cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell></cell>
+ <cell>4.007</cell>
+ <cell></cell>
+ <cell></cell>
+</row>
+<row>
+</row>
+<row>
+ <cell>Operating Conditions</cell>
+ <cell>BEST</cell>
+</row>
+</table>
+</section>
+<section>
+<name>SET External Removal</name>
+<text>No Path</text>
+</section>
+<section>
+<name>SET Asynchronous to Register</name>
+<text>No Path</text>
+</section>
+</section>
+<section>
+<name>Clock Domain aieb_sb_0/FABOSC_0/I_RCOSC_25_50MHZ/CLKOUT</name>
+<text></text>
+<section>
+<name>SET Register to Register</name>
+<text>No Path</text>
+</section>
+<section>
+<name>SET External Hold</name>
+<text>No Path</text>
+</section>
+<section>
+<name>SET Clock to Output</name>
+<text>No Path</text>
+</section>
+<section>
+<name>SET Register to Asynchronous</name>
+<text>No Path</text>
+</section>
+<section>
+<name>SET External Removal</name>
+<text>No Path</text>
+</section>
+<section>
+<name>SET Asynchronous to Register</name>
+<text>No Path</text>
+</section>
+</section>
+<section>
+<name>Path Set Pin to Pin</name>
+<section>
+<name>SET Input to Output</name>
+<text>No Path</text>
+</section>
+</section>
+<section>
+<name>Path Set User Sets</name>
+</section>
+</doc>

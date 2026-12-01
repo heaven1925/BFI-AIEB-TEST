@@ -1,7 +1,7 @@
 # Builds an application, loads it into eSRAM and runs it (without debugging).
 #   scripts\run.ps1                 -> blink
 #   scripts\run.ps1 -App blink -NoBuild
-#   scripts\run.ps1 -Elf examples\02_example-a429-ballard\Debug\a429_ballard.elf
+#   scripts\run.ps1 -Elf examples\02_example-a429-ic1-ballard\Debug\a429_ic1_ballard.elf
 #                                   -> loads an ELF built elsewhere (examples); no build step
 #
 # Does not touch eNVM: after a reset or power cycle the application in eNVM runs again.

@@ -1,0 +1,42 @@
+# Hardware-software interface requirements (HSI) - single authoritative source.
+document:
+  id: AIEB-HSI
+  title: AIEB Hardware-Software Interface Specification
+  version: 1.0.0
+requirements:
+  - {id: AIEB-IF-REQ-0001, category: Hardware abstraction, origin: DES, method: T, source: "include/aieb_hal_port.h",
+     implementation: ["include/aieb_hal_port.h", "src/port/sf2/aieb_port_sf2.c"],
+     text: "The platform port shall provide the HAL with the HI-3593 SPI devices, the master-reset output, the ACLKDIV value, the IP core base address, the RS-422 serial ports, the baud-rate function and optional interrupt control functions in one port description."}
+  - {id: AIEB-IF-REQ-0002, category: Register access, origin: RE, method: A, source: "fpga/regmap/aieb_fpga_regmap.yaml",
+     implementation: ["fpga/regmap/aieb_fpga_regmap.yaml", "config/generated/aieb_fpga_map.h", "scripts/gen_regmap.py"],
+     text: "The software register definitions of the ARINC 429 IP core shall be generated from the register map description that is checked against the IP core VHDL."}
+  - {id: AIEB-IF-REQ-0003, category: Interface behavior, origin: EXT, method: T, source: "ARINC 429; Ballard verification 01.12.2026",
+     implementation: ["include/aieb_a429_word.h"],
+     text: "The software and the IP core shall exchange ARINC 429 words in wire order, with uint32 bit n-1 holding ARINC bit n."}
+  - {id: AIEB-IF-REQ-0004, category: SPI-based ARINC429, origin: EXT, method: T, source: "DS3593 SPI",
+     implementation: ["src/drivers/hi3593/hi3593.c"],
+     text: "The HI-3593 driver shall transfer ARINC 429 words over SPI as four bytes, most significant byte first, after the op-code byte."}
+  - {id: AIEB-IF-REQ-0005, category: SPI-based ARINC429, origin: RE, method: T, source: "baseline board.c (A429_SPI_SCK_HZ)",
+     implementation: ["config/aieb_board_sf2.h"],
+     text: "The SF2 port shall operate the HI-3593 SPI buses at 1.5625 MHz SCK."}
+  - {id: AIEB-IF-REQ-0006, category: SPI-based ARINC429, origin: RE, method: T, source: "baseline board.h BOARD_A429_ACLK_DIV",
+     implementation: ["config/aieb_board_sf2.h"],
+     text: "The SF2 port shall configure the HI-3593 ACLKDIV register with 0x04 for the 4 MHz AIEB oscillator."}
+  - {id: AIEB-IF-REQ-0007, category: Interrupt handling, origin: RE, method: T, source: "baseline board.c",
+     implementation: ["src/port/sf2/aieb_port_sf2.c", "config/aieb_board_sf2.h"],
+     text: "The SF2 port shall forward the HI-3593 RxINT rising edges of MSS GPIO 17 to 22 to the SPI receive interrupt entry point of the corresponding device and receiver."}
+  - {id: AIEB-IF-REQ-0008, category: Interrupt handling, origin: RE, method: T, source: "baseline board.c FabricIrq4",
+     implementation: ["src/port/sf2/aieb_port_sf2.c"],
+     text: "The SF2 port shall forward the FabricIrq4 interrupt to the PL receive interrupt entry point."}
+  - {id: AIEB-IF-REQ-0009, category: RS-422, origin: RE, method: T, source: "baseline sf2_coreuart",
+     implementation: ["src/port/sf2/sf2_coreuart.c", "src/port/sf2/aieb_port_sf2.c"],
+     text: "The SF2 port shall operate the RS-422 UARTs with 8 data bits, no parity, 1 stop bit and interrupt-driven buffers of 1024 receive bytes and 512 transmit bytes."}
+  - {id: AIEB-IF-REQ-0010, category: Interface behavior, origin: RE, method: I, source: "baseline console (MMUART_1)",
+     implementation: ["src/port/sf2/aieb_port_sf2.c", "config/aieb_board_sf2.h"],
+     text: "The SF2 port shall provide a console on MMUART_1 at 115200 baud, 8N1."}
+  - {id: AIEB-IF-REQ-0011, category: Interface behavior, origin: RE, method: A, source: "pin selection document vs. AIEB wiring (Ballard 01.12.2026)",
+     implementation: ["fpga/constraints/aieb_sf2_pins.csv"],
+     text: "The pin map shall name the HI-8596 and HI-8591 devices #1 and #2 after the physical AIEB wiring and record the pin selection document name of each pin."}
+  - {id: AIEB-IF-REQ-0012, category: Timeout handling, origin: DES, method: T, source: "include/io/io_time.h; HW stress test 2026-12-01",
+     implementation: ["src/port/sf2/sf2_time.c", "include/io/io_time.h"],
+     text: "The platform delay functions io_delay_ms and io_delay_us shall return no earlier than the requested time has elapsed."}

@@ -18,6 +18,8 @@
 #include "io/io_spi.h"
 #include "hi3593/hi3593.h"
 #include "hi3593/hi3593_rxq.h"
+#include "a429ip/a429ip.h"
+#include "a429ip/a429ip_rxq.h"
 
 #define BOARD_NAME            "M2S090TS kit + AIEB (SF2 MSS, PL SPI)"
 
@@ -25,6 +27,10 @@
 #define BOARD_A429_COUNT      3u
 /* AIEB local oscillator is 4 MHz (measured in the STM32 project): DS3593 Table 2 -> 0x04 */
 #define BOARD_A429_ACLK_DIV   0x04u
+
+/* ---- ARINC 429 IP core (FPGA) with HI-8596 line drivers and HI-8591 line receivers */
+#define BOARD_A429IP_TX_COUNT 2u          /* TX1 -> HI-8596 #1, TX2 -> HI-8596 #2 */
+#define BOARD_A429IP_RX_COUNT 2u          /* RX1 <- HI-8591 #1, RX2 <- HI-8591 #2 */
 
 /* ---- RS-422 */
 typedef enum {
@@ -55,6 +61,13 @@ uint32_t board_a429_spi_hz(void);                         /* default SCK (same o
  * read the device directly). */
 hi3593_rxq_t *board_a429_rxq(uint32_t idx, hi3593_rx_t rx);
 void board_a429_rx_irq(uint32_t idx, bool enable);
+
+/* ---- ARINC 429 IP core: the device, and interrupt-driven reception into one queue per
+ * receiver (channel 0 = RX1, 1 = RX2). board_init() leaves every channel disabled (lines at
+ * NULL) and the interrupt off. */
+const a429ip_t *board_a429ip(void);
+a429ip_rxq_t *board_a429ip_rxq(uint32_t rx);
+void board_a429ip_rx_irq(bool enable);
 
 /* ---- RS-422 */
 typedef enum {

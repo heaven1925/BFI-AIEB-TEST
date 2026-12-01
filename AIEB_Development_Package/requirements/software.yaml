@@ -1,0 +1,262 @@
+# Software requirements (SRS) - single authoritative source.
+# Fields: id, category, text (one "shall"), parent, origin (RE = reverse-engineered from the
+# validated baseline implementation/tests, EXT = external document, DES = design decision of this
+# package), source, method (T test, A analysis, I inspection, D demonstration), rationale.
+# Verification links are NOT written here: they come from the @verifies tags of the tests and
+# from requirements/verification.yaml (scripts/trace.py).
+document:
+  id: AIEB-SRS
+  title: AIEB HAL Software Requirements Specification
+  version: 1.1.0
+requirements:
+  # ------------------------------------------------------------------ initialisation
+  - {id: AIEB-SW-REQ-0001, category: Initialization, origin: DES, method: T, source: "include/aieb_hal.h",
+     text: "The HAL shall provide an initialization function that accepts a platform port description."}
+  - {id: AIEB-SW-REQ-0002, category: Invalid parameter handling, parent: AIEB-SW-REQ-0001, origin: DES, method: T, source: "include/aieb_hal.h",
+     text: "The HAL initialization function shall return AIEB_ERR_PARAM when the port description pointer is NULL."}
+  - {id: AIEB-SW-REQ-0003, category: Initialization, parent: AIEB-SW-REQ-0001, origin: DES, method: T, source: "include/aieb_hal.h",
+     text: "The HAL initialization function shall return AIEB_ERR_STATE when the HAL is already initialized."}
+  - {id: AIEB-SW-REQ-0004, category: Initialization, origin: DES, method: T, source: "include/aieb_hal.h",
+     text: "The HAL shall return AIEB_ERR_STATE from every channel and device operation invoked while the HAL is not initialized."}
+  - {id: AIEB-SW-REQ-0005, category: Resource management, origin: DES, method: T, source: "include/aieb_hal.h",
+     text: "The HAL deinitialization function shall close every open ARINC 429 and RS-422 channel."}
+  - {id: AIEB-SW-REQ-0006, category: Resource management, origin: DES, method: T, source: "include/aieb_hal.h",
+     text: "The HAL deinitialization function shall return the HAL to the uninitialized state."}
+  - {id: AIEB-SW-REQ-0007, category: Configuration, origin: DES, method: T, source: "VERSION",
+     text: "The HAL shall report the package version as a MAJOR.MINOR.PATCH string equal to the content of the VERSION file."}
+  - {id: AIEB-SW-REQ-0008, category: Error handling, origin: DES, method: T, source: "include/aieb_hal_types.h",
+     text: "The HAL shall provide a constant name string for every status code and the string AIEB_ERR_UNKNOWN for any other value."}
+  - {id: AIEB-SW-REQ-0009, category: Invalid parameter handling, parent: AIEB-SW-REQ-0001, origin: DES, method: T, source: "include/aieb_hal_port.h",
+     text: "The HAL initialization function shall return AIEB_ERR_PARAM when the port description provides an RS-422 channel without a baud-rate function."}
+  # ------------------------------------------------------------------ ARINC 429 common
+  - {id: AIEB-SW-REQ-0010, category: Channel management, origin: RE, method: I, source: "baseline board.h (3 x HI-3593, IP core 2 TX)",
+     text: "The ARINC 429 module shall identify the transmit channels as AIEB_A429_TX_SPI1, AIEB_A429_TX_SPI2, AIEB_A429_TX_SPI3, AIEB_A429_TX_PL1 and AIEB_A429_TX_PL2."}
+  - {id: AIEB-SW-REQ-0011, category: Channel management, origin: RE, method: I, source: "baseline board.h (3 x HI-3593 x 2 RX, IP core 2 RX)",
+     text: "The ARINC 429 module shall identify the receive channels as AIEB_A429_RX_SPI1_1 to AIEB_A429_RX_SPI3_2 and AIEB_A429_RX_PL1 to AIEB_A429_RX_PL2."}
+  - {id: AIEB-SW-REQ-0012, category: Invalid parameter handling, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 module shall return AIEB_ERR_PARAM from every transmit operation whose channel identifier is not a defined transmit channel."}
+  - {id: AIEB-SW-REQ-0013, category: Invalid parameter handling, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 module shall return AIEB_ERR_PARAM from every receive operation whose channel identifier is not a defined receive channel."}
+  - {id: AIEB-SW-REQ-0014, category: Invalid parameter handling, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 open functions shall return AIEB_ERR_PARAM when the configuration pointer is NULL."}
+  - {id: AIEB-SW-REQ-0015, category: Invalid parameter handling, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 open functions shall return AIEB_ERR_PARAM when the configured speed is neither AIEB_A429_SPEED_HIGH nor AIEB_A429_SPEED_LOW."}
+  - {id: AIEB-SW-REQ-0016, category: Channel management, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 open functions shall return AIEB_ERR_STATE when the channel is already open."}
+  - {id: AIEB-SW-REQ-0017, category: Channel management, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 open functions shall return AIEB_ERR_DEVICE when the device of the channel was not detected during initialization."}
+  - {id: AIEB-SW-REQ-0018, category: Data transmission, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 transmit function shall return AIEB_ERR_STATE when the transmit channel is not open."}
+  - {id: AIEB-SW-REQ-0019, category: Data transmission, origin: RE, method: T, source: "baseline a429_tx.c; Ballard link tests 01.12.2026",
+     text: "The ARINC 429 transmit function shall pass the 32-bit wire-order word to the device without modification when parity generation is disabled."}
+  - {id: AIEB-SW-REQ-0020, category: Data transmission, origin: RE, method: T, source: "baseline a429_tx.c (fifo_full)",
+     text: "The ARINC 429 transmit function shall return AIEB_ERR_FULL without writing the word when the transmit FIFO of the channel is full."}
+  - {id: AIEB-SW-REQ-0021, category: Status management, origin: RE, method: T, source: "baseline a429_tx.c (sent)",
+     text: "The ARINC 429 module shall count every word accepted by the transmit function of a channel."}
+  - {id: AIEB-SW-REQ-0022, category: Status management, origin: RE, method: T, source: "baseline a429_tx.c (fifo_full)",
+     text: "The ARINC 429 module shall count every transmit request rejected with AIEB_ERR_FULL."}
+  - {id: AIEB-SW-REQ-0023, category: Data reception, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 receive-open function shall discard the words received by the channel before the open call."}
+  - {id: AIEB-SW-REQ-0024, category: Data reception, origin: RE, method: T, source: "baseline hi3593_rxq / a429ip_rxq",
+     text: "The ARINC 429 receive function shall return the received words of a channel in the order of their reception."}
+  - {id: AIEB-SW-REQ-0025, category: Data reception, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 receive function shall return AIEB_ERR_EMPTY when the channel holds no received word."}
+  - {id: AIEB-SW-REQ-0026, category: Data reception, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 receive function shall return AIEB_ERR_STATE when the receive channel is not open."}
+  - {id: AIEB-SW-REQ-0027, category: Invalid parameter handling, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 receive and status functions shall return AIEB_ERR_PARAM when the output pointer is NULL."}
+  - {id: AIEB-SW-REQ-0028, implementation: ["config/aieb_hal_config.h", "src/hal/aieb_hal_arinc429_spi.c", "src/hal/aieb_hal_arinc429_pl.c"], category: Resource management, origin: RE, method: T, source: "config/aieb_hal_config.h (baseline: 128 words per IP receiver)",
+     text: "The ARINC 429 module shall buffer at least AIEB_HAL_A429_RXQ_WORDS (default 128) received words per open receive channel."}
+  - {id: AIEB-SW-REQ-0029, implementation: ["src/drivers/ringbuf/ringbuf.c", "src/drivers/hi3593/hi3593_rxq.c", "src/drivers/a429ip/a429ip_rxq.c"], category: Error handling, origin: RE, method: T, source: "baseline ringbuf (dropped)",
+     text: "The ARINC 429 module shall count every received word discarded because the software receive queue of the channel was full."}
+  - {id: AIEB-SW-REQ-0030, category: Status management, origin: RE, method: T, source: "baseline a429ip_rxq / hi3593_rxq counters",
+     text: "The ARINC 429 receive-status function shall report the queued, received, dropped, overflow, parity-error, frame-error and bus-error counts of a channel."}
+  - {id: AIEB-SW-REQ-0031, category: Status management, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 transmit-status function shall report the open state, the idle state and the sent, FIFO-full and bus-error counts of a channel."}
+  - {id: AIEB-SW-REQ-0032, category: Data reception, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 receive-flush function shall discard the queued words and reset the receive counters of an open channel."}
+  - {id: AIEB-SW-REQ-0033, category: Loopback functionality, origin: RE, method: T, source: "baseline hi3593_tests (SELFTEST), a429ip_tests (loopback)",
+     text: "The ARINC 429 loopback function shall enable and disable the internal loopback of the selected device."}
+  - {id: AIEB-SW-REQ-0034, category: Invalid parameter handling, parent: AIEB-SW-REQ-0033, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 loopback and device-information functions shall return AIEB_ERR_PARAM for an undefined device identifier."}
+  - {id: AIEB-SW-REQ-0035, category: Hardware abstraction, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 device-information function shall report the presence, channel counts, FIFO depths and backend capabilities of a device."}
+  - {id: AIEB-SW-REQ-0036, category: Interrupt handling, origin: RE, method: T, source: "baseline board.c (RxINT / FabricIrq4 queues)",
+     text: "The ARINC 429 module shall enable the receive interrupt of a channel through the port when the port provides the interrupt control function of that backend."}
+  - {id: AIEB-SW-REQ-0037, category: Data reception, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 receive function shall transfer the device FIFO into the receive queue before returning when the port provides no interrupt control function for the backend."}
+  - {id: AIEB-SW-REQ-0038, category: Channel management, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 close functions shall return AIEB_ERR_STATE when the channel is not open."}
+  - {id: AIEB-SW-REQ-0039, category: Interrupt handling, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 receive-close function shall disable the receive interrupt of the channel."}
+  - {id: AIEB-SW-REQ-0040, category: Data reception, origin: RE, method: T, source: "baseline a429ip label filter test (HW 6/6 PASS)",
+     text: "The ARINC 429 label-filter function shall make a PL receive channel accept only words whose label is in the given label list."}
+  - {id: AIEB-SW-REQ-0041, category: Data reception, parent: AIEB-SW-REQ-0040, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 label-filter function shall disable label filtering of the channel when the label count is zero."}
+  - {id: AIEB-SW-REQ-0042, category: Hardware abstraction, parent: AIEB-SW-REQ-0040, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 label-filter function shall return AIEB_ERR_UNSUPPORTED for SPI receive channels."}
+  - {id: AIEB-SW-REQ-0043, category: Invalid parameter handling, parent: AIEB-SW-REQ-0040, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The ARINC 429 label-filter function shall return AIEB_ERR_PARAM when the label list is NULL with a non-zero count or the count exceeds 256."}
+  - {id: AIEB-SW-REQ-0044, category: Invalid parameter handling, origin: RE, method: T, source: "IP core GAP register minimum 4 (a429ip.h)",
+     text: "The ARINC 429 transmit-open function shall return AIEB_ERR_PARAM when the configured gap is 1, 2 or 3 bit times."}
+  - {id: AIEB-SW-REQ-0045, category: Hardware abstraction, origin: EXT, method: T, source: "DS3593 (fixed 4-bit gap)",
+     text: "The SPI transmit-open function shall return AIEB_ERR_UNSUPPORTED when the configured gap is neither 0 nor 4 bit times."}
+  - {id: AIEB-SW-REQ-0046, implementation: ["src/hal/aieb_hal_arinc429_spi.c"], category: Data reception, origin: EXT, method: T, source: "DS3593 RxCR.PARITY; baseline hi3593_tests parity case",
+     text: "The SPI receive channels with parity check enabled shall deliver every received word with bit 32 set to 1 for a parity error and to 0 otherwise."}
+  # ------------------------------------------------------------------ SPI backend (HI-3593)
+  - {id: AIEB-SW-REQ-0050, category: SPI-based ARINC429, origin: RE, method: T, source: "baseline hi3593_hw_reset (MR 2 ms + 2 ms)",
+     text: "The SPI backend shall drive the shared HI-3593 master-reset output high for at least 2 ms and then low during HAL initialization when the port provides that output."}
+  - {id: AIEB-SW-REQ-0051, category: SPI-based ARINC429, origin: RE, method: T, source: "baseline hi3593_configure",
+     text: "The SPI backend shall configure every fitted HI-3593 during HAL initialization with a soft reset, the port ACLKDIV value, TCR = 0x20, RX1CR = 0x00, RX2CR = 0x00 and FLAGINT = 0x00."}
+  - {id: AIEB-SW-REQ-0052, category: SPI-based ARINC429, origin: RE, method: T, source: "baseline hi3593_configure read-back",
+     text: "The SPI backend shall mark an HI-3593 as absent when its TCR, RX1CR or RX2CR does not read back the value written during initialization."}
+  - {id: AIEB-SW-REQ-0053, category: SPI-based ARINC429, origin: EXT, method: T, source: "DS3593 TCR",
+     text: "The SPI transmit-open function shall write TCR with TMODE set, RATE set for low speed, TPARITY set for parity generation and the current SELFTEST setting."}
+  - {id: AIEB-SW-REQ-0054, category: SPI-based ARINC429, origin: EXT, method: T, source: "DS3593 RxCR",
+     text: "The SPI receive-open function shall write the control register of the selected receiver with RATE set for low speed and PARITY set for parity checking."}
+  - {id: AIEB-SW-REQ-0055, category: Error handling, origin: RE, method: T, source: "baseline hi3593_configure read-back",
+     text: "The SPI backend shall read back every control register written by an open or loopback operation and return AIEB_ERR_DEVICE when the value differs."}
+  - {id: AIEB-SW-REQ-0056, category: SPI-based ARINC429, origin: RE, method: T, source: "baseline a429_tx.c tx_write_hi3593",
+     text: "The SPI transmit function shall read the transmit status register before loading a word."}
+  - {id: AIEB-SW-REQ-0057, category: Error handling, origin: RE, method: T, source: "baseline a429_tx.c io_errors",
+     text: "The SPI backend shall return AIEB_ERR_BUS and count a bus error when an SPI transfer of a transmit or open operation fails."}
+  - {id: AIEB-SW-REQ-0058, implementation: ["src/drivers/hi3593/hi3593_rxq.c"], category: Timeout handling, origin: RE, method: T, source: "baseline hi3593_rxq (HI3593_RX_FIFO_DEPTH guard)",
+     text: "The SPI backend shall read at most 32 words from a receiver FIFO per service call."}
+  - {id: AIEB-SW-REQ-0059, category: Loopback functionality, origin: EXT, method: T, source: "DS3593 SELFTEST; baseline hi3593_tests",
+     text: "The SPI loopback function shall set TCR.SELFTEST while preserving the other TCR bits."}
+  - {id: AIEB-SW-REQ-0060, category: Interrupt handling, origin: RE, method: T, source: "baseline hi3593_rxq_service in the RxINT interrupt",
+     text: "The SPI receive interrupt entry point shall move the words of the device receiver FIFO into the receive queue of the open channel."}
+  # ------------------------------------------------------------------ PL backend (IP core)
+  - {id: AIEB-SW-REQ-0070, category: PL-based ARINC429, origin: RE, method: T, source: "baseline a429ip_probe",
+     text: "The PL backend shall detect the ARINC 429 IP core during HAL initialization by reading the ID register value 0xA4290100."}
+  - {id: AIEB-SW-REQ-0071, category: PL-based ARINC429, origin: RE, method: T, source: "baseline a429ip_reset in board_init",
+     text: "The PL backend shall reset a detected IP core during HAL initialization: interrupts disabled, loopback off, all channels disabled with empty FIFOs and label filters open."}
+  - {id: AIEB-SW-REQ-0072, category: PL-based ARINC429, origin: RE, method: T, source: "baseline a429ip_tx_enable",
+     text: "The PL transmit-open function shall set the GAP register to the configured gap (4 when 0) and enable the transmitter with the configured speed and parity generation and an empty FIFO."}
+  - {id: AIEB-SW-REQ-0073, category: PL-based ARINC429, origin: RE, method: T, source: "baseline a429ip_tx_disable",
+     text: "The PL transmit-close function shall disable the transmitter and empty its FIFO."}
+  - {id: AIEB-SW-REQ-0074, category: PL-based ARINC429, origin: RE, method: T, source: "baseline a429ip_rx_enable",
+     text: "The PL receive-open function shall enable the receiver with the configured speed and parity check, an empty FIFO and cleared error flags."}
+  - {id: AIEB-SW-REQ-0075, category: PL-based ARINC429, origin: RE, method: T, source: "baseline a429ip_rx_disable",
+     text: "The PL receive-close function shall disable the receiver."}
+  - {id: AIEB-SW-REQ-0076, category: Error handling, origin: RE, method: T, source: "baseline a429ip_rxq service_one",
+     text: "The PL backend shall count and clear the overflow, parity-error and frame-error flags of a receiver on every receive service."}
+  - {id: AIEB-SW-REQ-0077, category: Timeout handling, origin: RE, method: T, source: "baseline a429ip_rxq (STAT.COUNT bound)",
+     text: "The PL backend shall read at most the number of words reported by STAT.COUNT per receiver service."}
+  - {id: AIEB-SW-REQ-0078, category: Interrupt handling, origin: RE, method: T, source: "baseline board_a429ip_rx_irq",
+     text: "The PL backend shall set IRQEN to the RX_DATA bits of the open receive channels when the port provides interrupt control."}
+  - {id: AIEB-SW-REQ-0079, category: Loopback functionality, origin: RE, method: T, source: "baseline a429ip_set_loopback",
+     text: "The PL loopback function shall write the global CTRL.LOOPBACK bit of the IP core."}
+  - {id: AIEB-SW-REQ-0080, category: Hardware abstraction, origin: RE, method: T, source: "baseline a429ip CFG decoding",
+     text: "The PL device-information function shall report the transmit and receive FIFO depths decoded from the CFG register."}
+  - {id: AIEB-SW-REQ-0081, category: Error handling, origin: DES, method: T, source: "include/aieb_hal_arinc429.h",
+     text: "The PL backend shall mark the IP core as absent when the ID register differs from 0xA4290100 or CFG reports fewer than 2 transmitters or 2 receivers."}
+  # ------------------------------------------------------------------ register access / architecture
+  - {id: AIEB-SW-REQ-0090, category: Hardware abstraction, origin: DES, method: I, source: "package architecture",
+     text: "The example applications shall access the AIEB hardware only through the public HAL and port interfaces."}
+  - {id: AIEB-SW-REQ-0091, category: Register access, origin: DES, method: I, source: "src/drivers/aieb_reg.h",
+     text: "The drivers shall access the memory-mapped IP core registers only through 32-bit volatile accesses."}
+  - {id: AIEB-SW-REQ-0092, category: Configuration, origin: DES, method: A, source: "config/",
+     text: "The package shall define the FPGA addresses and interrupt lines in one generated header and the board pin and clock values in one board header."}
+  - {id: AIEB-SW-REQ-0093, implementation: ["src/hal", "src/drivers", "src/util", "src/port/sf2"], category: Resource management, origin: DES, method: A, source: "package architecture",
+     text: "The production library shall not reference dynamic memory allocation functions."}
+  - {id: AIEB-SW-REQ-0094, implementation: ["cmake/AiebWarnings.cmake", "CMakeLists.txt"], category: Configuration, origin: DES, method: A, source: "cmake/AiebWarnings.cmake",
+     text: "The production sources shall compile without warnings with the package warning set on the host compilers and the target compiler."}
+  # ------------------------------------------------------------------ RS-422
+  - {id: AIEB-SW-REQ-0100, category: RS-422, origin: RE, method: I, source: "baseline board.h (RS422_2, RS422_3)",
+     text: "The RS-422 module shall identify the channels as AIEB_RS422_CH2 and AIEB_RS422_CH3."}
+  - {id: AIEB-SW-REQ-0101, category: Invalid parameter handling, origin: DES, method: T, source: "include/aieb_hal_rs422.h",
+     text: "The RS-422 module shall return AIEB_ERR_PARAM from every operation whose channel identifier is not a defined channel."}
+  - {id: AIEB-SW-REQ-0102, category: Invalid parameter handling, origin: DES, method: T, source: "config/aieb_hal_config.h",
+     text: "The RS-422 open function shall return AIEB_ERR_PARAM when the configuration is NULL or the baud rate is outside 1200 to 921600."}
+  - {id: AIEB-SW-REQ-0103, category: Configuration, origin: RE, method: T, source: "baseline board_rs422_set_baud",
+     text: "The RS-422 open function shall set the baud rate through the port and report the actual baud rate returned by the port."}
+  - {id: AIEB-SW-REQ-0104, category: Error handling, origin: DES, method: T, source: "include/aieb_hal_rs422.h",
+     text: "The RS-422 open function shall return AIEB_ERR_DEVICE when the port cannot generate the requested baud rate."}
+  - {id: AIEB-SW-REQ-0105, category: Data reception, origin: RE, method: T, source: "baseline io_serial_flush_rx",
+     text: "The RS-422 open and flush functions shall discard all pending received bytes and clear the receiver error flags."}
+  - {id: AIEB-SW-REQ-0106, category: Channel management, origin: DES, method: T, source: "include/aieb_hal_rs422.h",
+     text: "The RS-422 open function shall return AIEB_ERR_STATE when the channel is already open."}
+  - {id: AIEB-SW-REQ-0107, category: Data transmission, origin: RE, method: T, source: "baseline io_serial write (non-blocking)",
+     text: "The RS-422 write function shall queue the bytes accepted by the port without waiting and report their number."}
+  - {id: AIEB-SW-REQ-0108, category: Timeout handling, origin: RE, method: T, source: "baseline io_serial_write_all",
+     text: "The RS-422 write-all function shall return AIEB_ERR_TIMEOUT when the port does not accept all bytes within the given time."}
+  - {id: AIEB-SW-REQ-0109, category: Data reception, origin: DES, method: T, source: "include/aieb_hal_rs422.h",
+     text: "The RS-422 read function shall return the received bytes in order and return AIEB_ERR_EMPTY when no byte is available."}
+  - {id: AIEB-SW-REQ-0110, category: Error handling, origin: RE, method: T, source: "baseline io_serial take_errors",
+     text: "The RS-422 error function shall return and clear the parity, overrun, framing and other receiver error flags accumulated since the previous call."}
+  - {id: AIEB-SW-REQ-0111, category: Invalid parameter handling, origin: DES, method: T, source: "include/aieb_hal_rs422.h",
+     text: "The RS-422 transfer functions shall return AIEB_ERR_PARAM for a NULL buffer with a non-zero length, a NULL count pointer or a zero read length."}
+  - {id: AIEB-SW-REQ-0113, category: Channel management, origin: DES, method: T, source: "include/aieb_hal_rs422.h",
+     text: "The RS-422 transfer, error and flush functions shall return AIEB_ERR_STATE when the channel is not open."}
+  - {id: AIEB-SW-REQ-0114, category: Status management, origin: DES, method: T, source: "include/aieb_hal_rs422.h",
+     text: "The RS-422 status function shall report the open state, the requested and actual baud rates and the transmitted and received byte counts of a channel."}
+  - {id: AIEB-SW-REQ-0115, category: Channel management, origin: DES, method: T, source: "include/aieb_hal_rs422.h",
+     text: "The RS-422 close function shall discard the pending received bytes and mark the channel closed."}
+  - {id: AIEB-SW-REQ-0116, category: Channel management, origin: DES, method: T, source: "include/aieb_hal_port.h",
+     text: "The RS-422 open function shall return AIEB_ERR_DEVICE when the port provides no serial port for the channel."}
+  # ------------------------------------------------------------------ ARINC 429 word helpers
+  - {id: AIEB-SW-REQ-0130, category: Data transmission, origin: EXT, method: T, source: "ARINC 429 odd parity; baseline a429_word.c",
+     text: "The word build function shall set bit 32 so that the 32-bit word has odd parity."}
+  - {id: AIEB-SW-REQ-0131, category: Data transmission, origin: EXT, method: T, source: "ARINC 429 label transmitted MSB first; baseline a429_word.c",
+     text: "The label functions shall store an octal label in bits 7..0 of the wire-order word with reversed bit order."}
+  - {id: AIEB-SW-REQ-0132, category: Data transmission, origin: EXT, method: T, source: "ARINC 429 BNR; baseline a429_word.c",
+     text: "The BNR functions shall encode and decode two's-complement values with the sign at ARINC bit 29 for 1 to 18 significant bits."}
+  - {id: AIEB-SW-REQ-0133, category: Data transmission, origin: EXT, method: T, source: "ARINC 429 BCD; baseline a429_word.c",
+     text: "The BCD decode function shall report failure when a digit of the word exceeds 9."}
+  - {id: AIEB-SW-REQ-0134, category: Data transmission, origin: RE, method: T, source: "baseline a429_word.c",
+     text: "The field set functions shall change only the bits of the addressed field."}
+  # ------------------------------------------------------------------ concurrency, utilities
+  - {id: AIEB-SW-REQ-0140, implementation: ["src/drivers/ringbuf/ringbuf.c", "src/drivers/ringbuf/ringbuf.h"], category: Interrupt handling, origin: RE, method: T, source: "baseline ringbuf.h (SPSC)",
+     text: "The receive queues shall transfer words from one interrupt producer to one application consumer without disabling interrupts."}
+  - {id: AIEB-SW-REQ-0141, category: Interrupt handling, origin: DES, method: T, source: "include/aieb_hal_port.h",
+     text: "The interrupt entry points shall ignore invalid device or receiver indices and receive channels that are not open."}
+  - {id: AIEB-SW-REQ-0150, category: Interface behavior, origin: RE, method: T, source: "baseline console.c",
+     text: "The console formatter shall support the conversions d, u, x, X, c, s and % with the flags 0 and -, field widths up to 10 and the length modifier l."}
+  - {id: AIEB-SW-REQ-0151, category: Interface behavior, origin: DES, method: T, source: "src/util/console/console_tee.h",
+     text: "The console tee shall forward every console write to the console port and copy the forwarded bytes into the RAM log until the log is full."}
+  - {id: AIEB-SW-REQ-0179, category: Interface behavior, parent: AIEB-SW-REQ-0150, origin: DES, method: T, source: "src/util/console/console.h",
+     text: "The console buffer formatter shall format like the console formatter into a caller buffer, truncate the result to the buffer size minus one character, terminate it with NUL and write nothing to the console port."}
+  # ------------------------------------------------------------------ simple application interface (BFI_AIEB_HAL)
+  - {id: AIEB-SW-REQ-0160, category: Initialization, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface initialization function shall initialize the console and the HAL and open every ARINC 429 transmitter and receiver and every RS-422 channel of the devices present."}
+  - {id: AIEB-SW-REQ-0161, category: Configuration, parent: AIEB-SW-REQ-0160, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface default configuration shall select 100 kbit/s ARINC 429, no loopback, 115200 baud RS-422 and the inventory print, also used by the initialization function when no configuration is given."}
+  - {id: AIEB-SW-REQ-0162, category: Error handling, parent: AIEB-SW-REQ-0160, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface initialization function shall return false and print the HAL status name when the module is already initialized or the HAL initialization fails."}
+  - {id: AIEB-SW-REQ-0163, category: Hardware abstraction, parent: AIEB-SW-REQ-0160, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface initialization function shall skip the channels of absent devices and of RS-422 channels that cannot be opened and report them as not detected or not available."}
+  - {id: AIEB-SW-REQ-0164, category: Configuration, parent: AIEB-SW-REQ-0160, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface initialization function shall apply the configured ARINC 429 speed to every ARINC 429 channel and, when loopback is configured, enable the internal loopback of every present ARINC 429 device."}
+  - {id: AIEB-SW-REQ-0165, category: Timing, parent: AIEB-SW-REQ-0160, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface initialization function shall wait at least 300 us after opening the receivers before it returns, so that the receivers are synchronized to the line."}
+  - {id: AIEB-SW-REQ-0166, category: Data transmission, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface ARINC 429 send function shall transmit a word built from the label and the 19 least significant data bits with SDI 0, SSM 3 and odd parity."}
+  - {id: AIEB-SW-REQ-0167, category: Data transmission, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface ARINC 429 message send function shall transmit a word built from the label, SDI, data and SSM of the message with odd parity."}
+  - {id: AIEB-SW-REQ-0168, category: Data reception, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface ARINC 429 receive function shall return the oldest received word of the receiver decoded into label, SDI, data, SSM, parity state and raw word, and return false when no word is available."}
+  - {id: AIEB-SW-REQ-0169, category: Error handling, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface functions shall return false on failure and record the HAL status name of the failure for the last-error function, an empty receive not being a failure."}
+  - {id: AIEB-SW-REQ-0170, category: Data transmission, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface RS-422 send function shall transmit a NUL-terminated text and return false when the port does not accept it within 100 ms."}
+  - {id: AIEB-SW-REQ-0171, category: Data reception, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface RS-422 line function shall return a received line ended by CR or LF without the terminator, skip empty lines and truncate lines to the internal buffer and to the caller buffer size minus one character."}
+  - {id: AIEB-SW-REQ-0172, category: Timing, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface timer function shall return true at its first call after the timer start and then once per period."}
+  - {id: AIEB-SW-REQ-0173, category: Interface behavior, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface word print function shall print the raw word, the octal label, SDI, data, SSM and parity state of a message on one console line."}
+  - {id: AIEB-SW-REQ-0174, category: Status management, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface inventory function shall print every ARINC 429 device with its presence, channels and loopback state, every RS-422 channel with its state and baud rate and the ARINC 429 speed."}
+  - {id: AIEB-SW-REQ-0175, category: Status management, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface status function shall print the counters of every open ARINC 429 transmitter and receiver and RS-422 channel."}
+  - {id: AIEB-SW-REQ-0176, category: Resource management, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface deinitialization function shall close every channel and the HAL and return the module to the uninitialized state."}
+  - {id: AIEB-SW-REQ-0177, category: Data transmission, parent: AIEB-SW-REQ-0170, origin: DES, method: T, source: "include/bfi_aieb_hal.h",
+     text: "The simple interface RS-422 formatted send function shall format the text like the console formatter, at most 127 characters, and transmit it like the RS-422 send function."}
+  - {id: AIEB-SW-REQ-0178, category: Hardware abstraction, origin: DES, method: T, source: "src/simple/bfi_aieb_hal_sf2.c",
+     text: "The SmartFusion2 binding of the simple interface shall initialize the platform and the console RAM log once and then start the simple interface on the SmartFusion2 port."}
+  - {id: AIEB-SW-REQ-0180, category: Hardware abstraction, origin: DES, method: I, source: "src/simple/bfi_aieb_hal_sf2.c",
+     text: "The SmartFusion2 binding of the simple interface shall drive kit LEDs 0 to 7 and, on halt, print the reason with the last error, mark the console log complete and stop."}
+  - {id: AIEB-SW-REQ-0181, category: Hardware abstraction, parent: AIEB-SW-REQ-0090, origin: DES, method: I, source: "examples/",
+     text: "The example applications shall include only the simple interface header bfi_aieb_hal.h and the C standard headers and call only BFI_AIEB_HAL functions."}

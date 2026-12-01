@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+\usepackage{../common/aiebdoc}
+\docid{AIEB-SRS}
+\doctitle{Software Requirements Specification}
+\docversion{1.1.0}
+\docdate{2026-12-02}
+
+\begin{document}
+\aiebtitlepage
+\tableofcontents
+\newpage
+\input{../common/common_sections}
+
+\section{Purpose}
+This specification defines the requirements of the AIEB HAL library: the software that operates
+the ARINC 429 interfaces (three Holt HI-3593 transceivers on SPI and the ARINC 429 IP core in the
+FPGA with HI-8596 / HI-8591 line interfaces) and the two RS-422 channels of the AIEB from the
+SmartFusion2 MSS (Cortex-M3).
+
+\section{Scope}
+The requirements cover the public HAL API (\code{include/aieb\_hal*.h}), its two ARINC 429
+backends, the RS-422 module, the ARINC 429 word helpers, the receive queues and the console
+helper. The platform port (\code{src/port/sf2}) and the hardware-software interface are specified
+in AIEB-HSI; the FPGA design in AIEB-FRS; the detailed design and the low-level requirements in
+AIEB-SDD.
+
+Out of scope: an operating system, multi-thread access, the MSS SPI path of the HI-3593 (not used
+on the AIEB, P18 = 2-3), eNVM programming of applications, HI-3593 label memory and priority
+registers (not used by the baseline).
+
+\section{Requirement conventions}
+\begin{itemize}
+\item Every requirement has a unique identifier \code{AIEB-SW-REQ-nnnn} and exactly one normative
+      ``shall'' statement in active voice.
+\item Origin: \textbf{RE} reverse-engineered from the hardware-validated baseline implementation
+      and its tests (the existing behaviour is not accepted blindly: each RE requirement states
+      the observable behaviour that the baseline was verified for), \textbf{EXT} taken from an
+      external document, \textbf{DES} a design decision of this package.
+\item The authoritative source is \code{requirements/software.yaml}; the tables below and the
+      traceability matrix are generated from it (\code{scripts/gen\_docs.py},
+      \code{scripts/trace.py}).
+\end{itemize}
+
+\section{Verification methods}
+\begin{tabular}{@{}lp{0.8\linewidth}@{}}\toprule
+Method & Use \\ \midrule
+Test (T) & Host CUnit unit, integration and regression tests (device models); hardware tests on the M2S090TS kit + AIEB; FPGA testbenches \\
+Analysis (A) & Automated analyses: symbol tables, compiler warnings, static analysis, register map and pin checks, timing reports \\
+Inspection (I) & Automated source inspections (scripts/ci.py) of identifiers, includes and register accesses \\
+Demonstration (D) & Not used in version 1.0.0 \\ \bottomrule
+\end{tabular}
+
+\section{Requirements}
+\input{generated/srs_requirements}
+
+\section{Traceability}
+Every requirement is linked to its implementation (\code{@requirement} tags in the sources) and to
+at least one verification activity (\code{@verifies} tags of the tests and
+\code{requirements/verification.yaml}). The complete bidirectional matrix with the verification
+results is AIEB-TRACE (\code{docs/traceability/TRACEABILITY\_MATRIX.*}).
+
+\section{Assumptions and limitations}
+\begin{itemize}
+\item Single application thread plus interrupt handlers; the public functions are not reentrant.
+\item The receive queues are single-producer / single-consumer; flushing a queue while its
+      interrupt is enabled may lose the counter update of a concurrent interrupt (counters only).
+\item SPI backend: words received during \code{aieb\_hal\_a429\_rx\_open} whose RxINT pulse
+      occurred before the interrupt was enabled are delivered with the next word (no data loss).
+\item PL backend: a receiver accepts the first word after 1.5 bit times of NULL after enabling;
+      the application waits 3 bit times before the first word of an internal loopback.
+\item Hardware-verified RS-422 rates: 115200 and 921600 baud; the other accepted rates are
+      supported by analysis of the CoreUARTapb divider only.
+\item The HI-3593 SELFTEST loopback complements the word for receiver 2 (device behaviour).
+\end{itemize}
+\end{document}

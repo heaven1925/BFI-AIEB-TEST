@@ -1,0 +1,130 @@
+# AIEB FPGA register map: single source of truth.
+#
+# Consumers (all generated or checked by scripts/gen_regmap.py):
+#   config/generated/aieb_fpga_map.h      C header used by the drivers and the SF2 port
+#   docs/requirements/generated/regmap.tex HSI register tables
+#   check: fpga/rtl/a429_ipcore/.../a429_apb.vhd constants, fpga/project/create_project.tcl
+#
+# Addresses are byte addresses. "access": RO read only, RW read/write, WO write only,
+# W1C write one to clear, RC read with side effect (pop), SC self-clearing.
+
+document:
+  id: AIEB-REGMAP
+  version: 1.0.0
+  source: >-
+    Derived from libero/external/a429_ipcore (entity a429_apb, VHDL) and
+    libero/scripts/create_project.tcl of the validated baseline (design signature 6B0EDA7A).
+
+fabric:
+  apb_bus: FIC_0 APB3 (CoreAPB3, 4 KB slots), PCLK = 100 MHz (GL0)
+  pclk_hz: 100000000
+  slots:
+    - {slot: 0, base: 0x50000000, block: RS422_2_UART, core: CoreUARTapb, irq_rx: 0, irq_tx: 2}
+    - {slot: 1, base: 0x50001000, block: RS422_3_UART, core: CoreUARTapb, irq_rx: 1, irq_tx: 3}
+    - {slot: 2, base: 0x50002000, block: A429_SPI_1, core: CORESPI}
+    - {slot: 3, base: 0x50003000, block: A429_SPI_2, core: CORESPI}
+    - {slot: 4, base: 0x50004000, block: A429_SPI_3, core: CORESPI}
+    - {slot: 5, base: 0x50005000, block: A429_PL, core: a429_apb (a429_ip_aieb wrapper), irq: 4}
+  interrupts:   # MSS_INT_F2M[n] -> Cortex-M3 FabricIrq<n>
+    - {line: 0, source: RS422_2 RX (RXRDY level OR error-edge pulse, uart_rx_irq.v)}
+    - {line: 1, source: RS422_3 RX (RXRDY level OR error-edge pulse, uart_rx_irq.v)}
+    - {line: 2, source: RS422_2 TX (TXRDY)}
+    - {line: 3, source: RS422_3 TX (TXRDY)}
+    - {line: 4, source: A429_PL IRQ (IRQSTAT AND IRQEN, level, active high)}
+
+a429ip:
+  id_value: 0xA4290100
+  window_bytes: 4096
+  max_channels: 4
+  instance: {num_tx: 2, num_rx: 2, tx_aw: 5, rx_aw: 6, filt_clocks: 16, clk_hz: 100000000}
+  global:
+    - {name: ID,      offset: 0x000, access: RO, reset: 0xA4290100, desc: "Core identification"}
+    - name: CTRL
+      offset: 0x004
+      access: RW
+      reset: 0x00000000
+      desc: "Global control"
+      fields:
+        - {name: LOOPBACK, bits: [0, 0], desc: "1 = TXn internally connected to RXn; line outputs held at NULL"}
+    - {name: IRQSTAT, offset: 0x008, access: RO, reset: null, desc: "Interrupt status (see irq_bits)"}
+    - {name: IRQEN,   offset: 0x00C, access: RW, reset: 0x00000000, desc: "Interrupt enable (same layout as IRQSTAT)"}
+    - {name: SCRATCH, offset: 0x010, access: RW, reset: 0x00000000, desc: "Scratch register for bus tests"}
+    - name: CFG
+      offset: 0x014
+      access: RO
+      reset: null
+      desc: "Synthesis configuration"
+      fields:
+        - {name: NUM_TX, bits: [3, 0],   desc: "Number of transmitters"}
+        - {name: NUM_RX, bits: [7, 4],   desc: "Number of receivers"}
+        - {name: TX_AW,  bits: [11, 8],  desc: "TX FIFO address width (depth = 2^TX_AW)"}
+        - {name: RX_AW,  bits: [15, 12], desc: "RX FIFO address width (depth = 2^RX_AW)"}
+  tx_channel:
+    base: 0x100
+    stride: 0x40
+    registers:
+      - name: CTRL
+        offset: 0x00
+        access: RW
+        reset: 0x00000000
+        desc: "Transmitter control"
+        fields:
+          - {name: EN,  bits: [0, 0], desc: "1 = transmitter enabled"}
+          - {name: HS,  bits: [1, 1], desc: "1 = 100 kbit/s, 0 = 12.5 kbit/s; drives the HI-8596 SLP pin"}
+          - {name: PAR, bits: [2, 2], desc: "1 = core replaces bit 32 with odd parity"}
+          - {name: CLR, bits: [3, 3], access: SC, desc: "1 = empty the TX FIFO (reads back 0)"}
+          - {name: HIZ, bits: [4, 4], desc: "1 = Hi-Z when idle (not used on the AIEB)"}
+      - name: STAT
+        offset: 0x04
+        access: RO
+        reset: null
+        desc: "Transmitter status"
+        fields:
+          - {name: EMPTY, bits: [0, 0], desc: "TX FIFO empty"}
+          - {name: FULL,  bits: [1, 1], desc: "TX FIFO full"}
+          - {name: BUSY,  bits: [2, 2], desc: "Word being shifted out"}
+          - {name: OVF,   bits: [8, 8], access: W1C, desc: "Sticky: DATA written while FIFO full"}
+          - {name: COUNT, bits: [31, 16], desc: "Words in the TX FIFO"}
+      - {name: DATA, offset: 0x08, access: WO, reset: null, desc: "Write: queue one wire-order word"}
+      - name: GAP
+        offset: 0x0C
+        access: RW
+        reset: 0x00000004
+        desc: "Inter-word gap in bit times"
+        fields:
+          - {name: GAP, bits: [7, 0], desc: "Gap in bit times (driver minimum 4)"}
+  rx_channel:
+    base: 0x200
+    stride: 0x40
+    registers:
+      - name: CTRL
+        offset: 0x00
+        access: RW
+        reset: 0x00000000
+        desc: "Receiver control"
+        fields:
+          - {name: EN,   bits: [0, 0], desc: "1 = receiver enabled"}
+          - {name: HS,   bits: [1, 1], desc: "1 = 100 kbit/s, 0 = 12.5 kbit/s"}
+          - {name: PAR,  bits: [2, 2], desc: "1 = drop words with even parity and set STAT.PERR"}
+          - {name: CLR,  bits: [3, 3], access: SC, desc: "1 = empty the RX FIFO (reads back 0)"}
+          - {name: LFLT, bits: [4, 4], desc: "1 = label filter enabled (LBL0..7)"}
+      - name: STAT
+        offset: 0x04
+        access: RO
+        reset: null
+        desc: "Receiver status"
+        fields:
+          - {name: EMPTY, bits: [0, 0], desc: "RX FIFO empty"}
+          - {name: FULL,  bits: [1, 1], desc: "RX FIFO full"}
+          - {name: OVF,   bits: [8, 8],  access: W1C, desc: "Sticky: word lost, FIFO full"}
+          - {name: PERR,  bits: [9, 9],  access: W1C, desc: "Sticky: parity error (PAR = 1)"}
+          - {name: FERR,  bits: [10, 10], access: W1C, desc: "Sticky: frame error (bit timing / length)"}
+          - {name: COUNT, bits: [31, 16], desc: "Words in the RX FIFO"}
+      - {name: DATA, offset: 0x08, access: RC, reset: null, desc: "Read: pop one wire-order word"}
+      - {name: LBL0, offset: 0x10, access: RW, reset: null, desc: "Label filter bits 0..31 (index = wire-order low byte)"}
+      - {name: LBL7, offset: 0x2C, access: RW, reset: null, desc: "Label filter bits 224..255 (LBL1..LBL6 at +0x14..+0x28)"}
+  irq_bits:
+    - {name: RX_DATA, first_bit: 0,  desc: "RX n FIFO not empty (level)"}
+    - {name: RX_ERR,  first_bit: 8,  desc: "RX n OVF | PERR | FERR"}
+    - {name: TX_IDLE, first_bit: 16, desc: "TX n FIFO empty and not busy"}
+    - {name: TX_OVF,  first_bit: 24, desc: "TX n overflow"}

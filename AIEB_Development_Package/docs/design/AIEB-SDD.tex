@@ -1,0 +1,254 @@
+\documentclass[10pt]{article}
+\usepackage{../common/aiebdoc}
+\docid{AIEB-SDD}
+\doctitle{Software Design Description}
+\docversion{1.1.0}
+\docdate{2026-12-02}
+
+\begin{document}
+\aiebtitlepage
+\tableofcontents
+\newpage
+\input{../common/common_sections}
+
+\section{Purpose and scope}
+This document describes the architecture (high-level design) and the detailed design (low-level
+design) of the AIEB HAL library, its SmartFusion2 port and the relation to the FPGA design. It
+links every module and public API to the requirements of AIEB-SRS / AIEB-HSI and contains the
+low-level requirements (LLR) of the drivers.
+
+\section{Architecture overview}
+\subsection{Layers}
+\begin{center}
+\begin{tikzpicture}[node distance=3mm, box/.style={draw, rounded corners, align=center, minimum width=118mm, minimum height=8mm, font=\small}]
+\node[box, fill=blue!6] (app) {Applications: examples/ (simple interface only), tests/hardware (public API)};
+\node[box, below=of app, fill=blue!9] (bfi) {Simple interface BFI\_AIEB\_HAL (src/simple): one-call start-up, send/receive, lines, timers};
+\node[box, below=of bfi, fill=blue!12] (hal) {AIEB HAL (src/hal): aieb\_hal, aieb\_hal\_arinc429 (+ SPI / PL backends), aieb\_hal\_rs422};
+\node[box, below=of hal, fill=blue!18] (drv) {Drivers (src/drivers): hi3593, hi3593\_rxq, a429ip, a429ip\_rxq, a429\_word, ringbuf, io\_spi/io\_serial};
+\node[box, below=of drv, fill=green!10] (if) {Port interface (include/aieb\_hal\_port.h, include/io/*.h): io\_spi, io\_pin, io\_serial, io\_time};
+\node[box, below=of if, fill=orange!12] (port) {SF2 port (src/port/sf2): CORESPI, CoreUARTapb, MSS GPIO, MMUART, SysTick, interrupt routing};
+\node[box, below=of port, fill=gray!15] (ven) {Vendor platform (third\_party/microchip, not redistributed): CMSIS, HAL, MSS drivers};
+\node[box, below=of ven, fill=gray!25] (hw) {Hardware: M2S090TS MSS + FPGA design aieb\_top + AIEB};
+\end{tikzpicture}
+\end{center}
+Dependencies point downwards only. Applications may also use the HAL directly (full API). The
+simple interface, the HAL and the drivers are portable C11 (host-testable); only
+the port and the vendor platform are SmartFusion2-specific (dependency inversion through
+\code{aieb\_hal\_port\_t} and the \code{io\_*} interfaces).
+
+\subsection{Module decomposition}
+\begin{longtable}{@{}p{0.27\linewidth}p{0.42\linewidth}p{0.26\linewidth}@{}}\toprule
+Module (files) & Responsibility & Requirements \\ \midrule\endhead
+BFI\_AIEB\_HAL (bfi\_aieb\_hal.h, src/simple/bfi\_aieb\_hal.c) & simple application interface: start-up, word build/decode, line reception, timers, inventory/status print, last error & SW-0160..0177 \\
+BFI\_AIEB\_HAL SF2 binding (src/simple/\allowbreak{}bfi\_aieb\_hal\_sf2.c) & platform start, console RAM log, LEDs, halt & SW-0178, SW-0180 \\
+AIEB\_HAL (aieb\_hal.h/.c) & life cycle, version, status names, port validation & SW-0001..0009 \\
+AIEB\_HAL\_Types (aieb\_hal\_types.h) & status codes, version macros & SW-0007, SW-0008 \\
+AIEB\_HAL\_ARINC429 (aieb\_hal\_arinc429.h/.c) & channel identifiers, argument validation, open/close state, transmit counters, dispatch to the backends (strategy) & SW-0010..0045 \\
+AIEB\_HAL\_ARINC429\_SPI (aieb\_hal\_arinc429\_spi.c) & HI-3593 backend: init, TCR shadow, RxCR, transmit status check, RxINT reception & SW-0046, SW-0050..0060 \\
+AIEB\_HAL\_ARINC429\_PL (aieb\_hal\_arinc429\_pl.c) & IP core backend: probe/reset, channel enable, IRQEN, label filter, loopback & SW-0070..0081 \\
+AIEB\_HAL\_RS422 (aieb\_hal\_rs422.h/.c) & channel state, baud through the port, non-blocking / bounded transfers, error flags & SW-0100..0116 \\
+AIEB\_HAL\_Port (aieb\_hal\_port.h, io/*.h) & platform contract (dependency inversion) & IF-0001, IF-0012 \\
+AIEB\_HAL\_Config (config/*.h) & capacities, limits; board values; generated FPGA map & SW-0092, IF-0002 \\
+ARINC429 word (aieb\_a429\_word.h) & word fields, parity, BNR, BCD & SW-0130..0134 \\
+Drivers (src/drivers) & device protocols (see section 4) & LLR-0010..0062 \\
+Console (src/util/console) & formatted text for applications, formatting into a buffer & SW-0150, SW-0179 \\
+SF2 port (src/port/sf2) & bus/pin/UART objects, interrupt routing, time base & IF-0001, IF-0005..0010, IF-0012 \\ \bottomrule
+\end{longtable}
+
+\subsection{Public and private interfaces}
+Public (installed, \code{include/}): \code{bfi\_aieb\_hal.h} (simple interface), \code{aieb\_hal.h} (umbrella), \code{aieb\_hal\_types.h},
+\code{aieb\_hal\_arinc429.h}, \code{aieb\_hal\_rs422.h}, \code{aieb\_hal\_port.h},
+\code{aieb\_a429\_word.h}, \code{io/*.h}; configuration \code{config/aieb\_hal\_config.h},
+\code{config/aieb\_board\_sf2.h}, \code{config/generated/aieb\_fpga\_map.h}. Private:
+\code{src/hal/aieb\_hal\_internal.h} (backend strategy interface),
+\code{src/simple/bfi\_aieb\_hal\_internal.h} (start function of the simple interface on a given port), all driver headers under
+\code{src/drivers}, \code{src/drivers/aieb\_reg.h} (register access seam). Applications never
+include private headers (checked by AIEB-TC-0607); the examples include only \code{bfi\_aieb\_hal.h}
+(AIEB-TC-0611).
+
+\section{High-level design}
+\subsection{HAL core}
+\code{aieb\_hal\_init()} validates the port, initialises the ARINC 429 module (both backends) and
+the RS-422 module and stores the port pointer; the stored pointer is the ``initialised'' state.
+\code{aieb\_hal\_deinit()} closes all channels (RS-422, then ARINC 429 receive and transmit),
+resets the IP core and clears the state.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >=Latex]
+\foreach \x/\n in {0/Application, 3.2/aieb\_hal, 6.4/SPI backend, 9.6/PL backend}{
+  \node[draw, fill=blue!8, minimum width=28mm] at (\x,0) {\n};
+  \draw[dashed] (\x,-0.35) -- (\x,-6.2);}
+\draw[->] (0,-0.8) -- node[above]{aieb\_hal\_init(port)} (3.2,-0.8);
+\draw[->] (3.2,-1.5) -- node[above]{init(port)} (6.4,-1.5);
+\node[align=left, anchor=west, font=\scriptsize] at (6.5,-2.2) {MR pulse $\geq$2 ms; per device: soft reset,\\ACLKDIV, TCR=0x20, RXnCR=0, FLAGINT=0, read-back};
+\draw[->] (3.2,-3.2) -- node[above]{init(port)} (9.6,-3.2);
+\node[align=left, anchor=east, font=\scriptsize] at (9.5,-3.9) {ID == 0xA4290100? reset: IRQEN=0, CTRL=0,\\channels disabled, filters open; irq off};
+\draw[->] (3.2,-4.8) -- node[above]{RS-422 state reset} (3.2,-4.8);
+\draw[<-] (0,-5.6) -- node[above]{AIEB\_OK} (3.2,-5.6);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Simple application interface (BFI\_AIEB\_HAL)}
+\code{BFI\_AIEB\_HAL} is a facade over the HAL for applications that need the board functions
+with a minimum of code. It hides the backends, the channel configuration structures, the word
+format, the receiver synchronisation and the line buffering:
+
+\noindent\begin{tabular}{@{}p{0.33\linewidth}p{0.61\linewidth}@{}}\toprule
+Function & Behaviour \\ \midrule
+\code{Init(cfg)} & SF2 binding: platform and console RAM log once; then \code{aieb\_hal\_init}, loopback of every present device when configured, every TX/RX/RS-422 channel opened (absent devices skipped), 300 us receiver synchronisation, inventory print \\
+\code{A429\_Send}, \code{A429\_SendMsg} & word built with \code{a429\_make} (odd parity in software), \code{aieb\_hal\_a429\_transmit} \\
+\code{A429\_Receive} & \code{aieb\_hal\_a429\_receive}; word decoded into label, SDI, data, SSM and parity state; empty is not an error \\
+\code{RS422\_Send}, \code{RS422\_Printf} & \code{aieb\_hal\_rs422\_write\_all} with 100 ms timeout; Printf through \code{console\_vsnprintf} (127 characters) \\
+\code{RS422\_ReadLine} & non-blocking: bytes collected into a 128-byte line buffer per channel, CR or LF ends a line, empty lines skipped \\
+\code{TimerStart}, \code{TimerExpired} & periodic flag from \code{io\_time\_ms} (no busy wait) \\
+\code{PrintInventory}, \code{PrintStatus} & device information and channel counters from the HAL \\
+\code{LastError} & status name of the last failure (\code{aieb\_status\_str}) \\
+\code{Led}, \code{LedToggle}, \code{Halt} & SF2 binding: kit LEDs; halt prints the reason, marks the RAM log complete and stops \\ \bottomrule
+\end{tabular}
+
+\medskip
+The channel hardware parity is disabled and the parity is generated and checked in software, so
+both backends behave the same (decision D-18). The portable part takes the port and the console
+as parameters (\code{bfi\_aieb\_hal\_start}) and is tested on the device models
+(AIEB-TC-0170..0183); the SF2 binding is verified on hardware (AIEB-TC-0430..0434) and by
+inspection (AIEB-TC-0611). Concurrency: one application thread, like the HAL.
+
+\subsection{ARINC 429}
+\subsubsection{Front end}
+Each transmit / receive identifier maps to (device, channel) through constant tables; the front
+end validates the identifier and the configuration, checks the HAL and channel state, checks the
+device presence and dispatches through \code{aieb\_a429\_backend\_t} (strategy pattern; the two
+backends implement the same operation table). Capabilities (label filter, gap, parity behaviour,
+loopback scope, interrupt mode) are reported by the backend and drive the front-end decisions,
+so unsupported features are rejected with \code{AIEB\_ERR\_UNSUPPORTED} instead of being emulated.
+
+\begin{center}
+\begin{tikzpicture}[node distance=34mm, st/.style={draw, circle, minimum size=17mm, align=center, font=\small}, >=Latex, font=\scriptsize]
+\node[st] (u) {HAL\\uninit};
+\node[st, right=of u] (c) {closed};
+\node[st, right=of c] (o) {open};
+\draw[->] (u) -- node[above]{aieb\_hal\_init} (c);
+\draw[->] (c) to[bend left] node[above]{*\_open: OK} (o);
+\draw[->] (o) to[bend left] node[below]{*\_close} (c);
+\draw[->] (c) to[loop below] node[below]{open: PARAM / DEVICE / BUS; close: STATE} (c);
+\draw[->] (o) to[loop below] node[below]{transmit/receive/status; open: STATE} (o);
+\draw[->] (c.north) to[bend right=40] node[above]{aieb\_hal\_deinit} (u.north);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{SPI backend (HI-3593)}
+Initialisation reproduces the validated baseline sequence (MR pulse, \code{hi3593\_configure}).
+A TCR shadow per device keeps the speed/parity of the transmitter and the SELFTEST bit
+independent; every control register write is verified by read-back. Transmission reads TSR and
+loads the word only when the FIFO is not full (baseline \code{a429\_tx} behaviour). Reception uses
+\code{hi3593\_rxq}: the RxINT interrupt (or the polled receive call) drains up to 32 words of the
+device FIFO into a 128-word queue.
+
+\subsubsection{PL backend (IP core)}
+The core is probed by its ID and reset during initialisation. Channel operations use the
+validated driver functions (\code{a429ip\_tx\_enable}, \code{a429ip\_rx\_enable}, ...). In interrupt
+mode IRQEN holds the RX\_DATA bits of the open receivers and the port enables FabricIrq4 while at
+least one receiver is open; the level interrupt is serviced by \code{aieb\_hal\_a429\_pl\_isr()}
+which moves at most STAT.COUNT words per receiver and counts/clears the sticky error flags.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, >=Latex]
+\foreach \x/\n in {0/IP core, 3.4/FabricIrq4 / port, 6.8/aieb\_hal\_a429\_pl\_isr, 10.2/Application}{
+  \node[draw, fill=green!8, minimum width=30mm] at (\x,0) {\n};
+  \draw[dashed] (\x,-0.35) -- (\x,-4.4);}
+\draw[->] (0,-0.9) -- node[above]{irq\_o = 1 (RX\_DATA)} (3.4,-0.9);
+\draw[->] (3.4,-1.6) -- (6.8,-1.6);
+\draw[->] (6.8,-2.3) -- node[above]{STAT, DATA x n} (0,-2.3);
+\node[font=\scriptsize, anchor=west] at (6.9,-2.9) {push into the queue (SPSC)};
+\draw[->] (10.2,-3.7) -- node[above]{aieb\_hal\_a429\_receive: pop} (6.8,-3.7);
+\end{tikzpicture}
+\end{center}
+
+\subsection{RS-422}
+A thin, stateful layer over the \code{io\_serial\_t} of the port: channel state, baud through
+the port's function (CoreUARTapb fractional divider in the SF2 port), non-blocking write/read,
+bounded \code{write\_all} (timeout with \code{io\_time\_ms}), error flags taken and cleared from the
+port, byte counters. Interrupt handling and buffering belong to the port (sf2\_coreuart).
+
+\subsection{Port interface and SF2 port}
+\code{aieb\_port\_sf2\_init()} is the composition root of the platform. Interrupt routing:
+
+\noindent\begin{tabular}{@{}p{0.2\linewidth}p{0.17\linewidth}p{0.56\linewidth}@{}}\toprule
+Source & Vector & Handler \\ \midrule
+MSS\_INT\_F2M[0..3] & FabricIrq0..3 & sf2\_coreuart\_rx/tx\_isr (RS-422 CH2/CH3) \\
+MSS\_INT\_F2M[4] & FabricIrq4 & aieb\_hal\_a429\_pl\_isr \\
+MSS GPIO 17..22 & GPIO17..22 & rxint\_cb $\rightarrow$ aieb\_hal\_a429\_spi\_rx\_isr(device, receiver) \\
+SysTick & SysTick & 1 ms tick (io\_time\_ms) \\ \bottomrule
+\end{tabular}
+
+\subsection{Error propagation}
+Drivers return \code{io\_status\_t} (or bool for the memory-mapped IP core); backends translate
+them into \code{aieb\_status\_t}: SPI transfer errors $\rightarrow$ \code{AIEB\_ERR\_BUS}, read-back
+mismatch $\rightarrow$ \code{AIEB\_ERR\_DEVICE}, full FIFO $\rightarrow$ \code{AIEB\_ERR\_FULL}.
+Asynchronous errors (receiver parity/frame/overflow, queue overflow, interrupt-context bus
+errors) are counted in the channel status, never lost silently.
+
+\subsection{Resource ownership and concurrency}
+The HAL owns all channel state and the receive queues (static storage, no heap; AIEB-TC-0604).
+The port owns the bus, pin and UART objects and must keep the port description valid until
+\code{aieb\_hal\_deinit()}. Concurrency model: one application thread and interrupt handlers.
+The receive queues are lock-free single-producer (ISR) / single-consumer (application). SPI
+transactions are protected by the bus lock of the port (interrupts disabled for one transaction,
+about 30 us at 1.56 MHz) because the HI-3593 FIFO is also read in the RxINT interrupt.
+
+\subsection{Hardware access}
+Memory-mapped registers are accessed only through \code{AIEB\_REG\_READ32/WRITE32}
+(\code{src/drivers/aieb\_reg.h}): volatile 32-bit accesses in production, routed to the register
+model in host tests (\code{AIEB\_HAL\_HOST\_TEST}). Register offsets and bits come from the generated
+map, checked against the VHDL (AIEB-TC-0600).
+
+\section{Low-level design}
+\subsection{Low-level requirements}
+\input{generated/llr}
+\subsection{Implementation map}
+\input{generated/modules}
+
+\section{FPGA design}
+The FPGA design is specified in AIEB-FRS and built from \code{fpga/project/*.tcl}
+(\code{fpga/scripts/fpga.py}). The register map YAML is the single source for the software
+definitions. The IP core sources are used unmodified.
+
+\section{Design decisions and deviations from the baseline}
+\begin{longtable}{@{}p{0.07\linewidth}p{0.6\linewidth}p{0.28\linewidth}@{}}\toprule
+ID & Decision / deviation & Evidence \\ \midrule\endhead
+D-01 & Validated drivers reused unchanged in behaviour; HAL added as a facade with two backends (strategy). & regression AIEB-TC-0300..0307 identical to baseline traces \\
+D-02 & IP core register map generated from YAML and checked against the VHDL; drivers use the generated names. & AIEB-TC-0600, AIEB-TC-0303 \\
+D-03 & Register access seam (\code{aieb\_reg.h}) for host testing; production code unchanged (volatile access). & AIEB-TC-0608 \\
+D-04 & Corrected: \code{io\_delay\_ms} of the baseline port could return up to 1 ms early; it now waits at least the requested time. Found by the hardware stress test (first low-speed word lost when the receiver had not synchronised). & AIEB-TC-0415, AIEB-TC-0416 \\
+D-05 & Corrected: unspecified evaluation order in the front end (\code{backend(dev,\&d)->f(d,...)}); found by the MSVC build. & AIEB-TC-0109, MSVC /W4 build \\
+D-06 & SPI \code{tx\_open} writes TCR without soft reset (the baseline configured the device once); speed, parity and SELFTEST are independent through a TCR shadow. & AIEB-TC-0122, 0130, 0401..0405 \\
+D-07 & Vendor platform files not redistributed (redistribution terms not stated); imported by script with SHA-256 verification. & scripts/\allowbreak{}import\_vendor\_\allowbreak{}platform.py \\
+D-08 & Receive parity behaviour not unified: capabilities reported per backend. & AIEB-TC-0109, 0134, 0147 \\
+D-09 & RS-422 accepted baud range 1200..921600 (hardware-verified: 115200, 921600). & AIEB-TC-0160, 0412 \\
+D-10 & Dead code removed during coverage analysis (status mapping helper never used). & coverage report \\
+D-11 & Markdown documents in Turkish (technical terms in English); formal LaTeX documents and all code in English. & -- \\
+D-12 & Hardware test report also kept in RAM and read with GDB when the console port is used by another program. & reports/hardware/*.log \\
+D-13 & FPGA builds of the package are versioned as candidates; the validated baseline bitstream stays the reference until a hardware regression of a candidate passed. & fpga/bitstream/candidates \\
+D-14 & gcovr pinned to 7.2 (8.8 fails on Python 3.14). & reports/ci/coverage.log \\
+D-15 & Side-effecting calls in the regression scenarios sequenced explicitly (argument evaluation order differs between GCC and MSVC); golden traces regenerated from the baseline. & identical traces on GCC and MSVC \\
+D-17 & (1.1.0) Simple application interface BFI\_AIEB\_HAL added over the HAL; the examples use only this interface; the HAL API is unchanged. & AIEB-TC-0170..0183, 0430..0434, 0611 \\
+D-18 & (1.1.0) The simple interface generates and checks the ARINC 429 parity in software for both backends. & AIEB-TC-0175, 0177 \\
+D-19 & (1.1.0) Simple interface split into a portable part (host-tested) and an SF2 binding (hardware-tested). & coverage report, AIEB-TC-0434 \\ \bottomrule
+\end{longtable}
+
+\section{Coding standard}
+See \code{docs/design/CODING\_STANDARD.md}: C11, fixed-width types, explicit error handling, no
+heap, no recursion, warning-free with \code{-Wall -Wextra -Wpedantic -Wconversion
+-Wsign-conversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Wcast-qual} and MSVC
+\code{/W4}; MISRA C principles are followed where applicable, no MISRA compliance is claimed.
+
+\section{Traceability}
+Bidirectional: requirement $\rightarrow$ design (this document, section references in AIEB-TRACE)
+$\rightarrow$ implementation (\code{@requirement} tags) $\rightarrow$ verification
+(\code{@verifies}, verification.yaml) $\rightarrow$ results. Checked by \code{scripts/trace.py}.
+
+\section{Assumptions and limitations}
+See AIEB-SRS section 8; in addition the SF2 port is not host-testable (vendor headers, inline
+assembly) and is verified by the hardware tests only; the same holds for the SF2 binding of the
+simple interface (\code{bfi\_aieb\_hal\_sf2.c}).
+\end{document}

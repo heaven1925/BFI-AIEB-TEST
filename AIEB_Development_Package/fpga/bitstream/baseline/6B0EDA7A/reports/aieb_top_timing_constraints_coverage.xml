@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<?xml-stylesheet href="rptstyle.xsl" type="text/xsl" ?>
+<doc>
+<text>SmartTime Version 2025.2.0.14</text>
+<text>Microchip Technology Inc. - Microchip Libero Software Release 2025.2 (Version 2025.2.0.14)
+Date: Tue Dec  1 17:35:03 2026 </text>
+<table>
+<header>
+</header>
+<row>
+ <cell>Design</cell>
+ <cell>aieb_top</cell>
+</row>
+<row>
+ <cell>Family</cell>
+ <cell>SmartFusion2</cell>
+</row>
+<row>
+ <cell>Die</cell>
+ <cell>M2S090TS</cell>
+</row>
+<row>
+ <cell>Package</cell>
+ <cell>484 FBGA</cell>
+</row>
+<row>
+ <cell>Temperature Range</cell>
+ <cell>0 - 85 C</cell>
+</row>
+<row>
+ <cell>Voltage Range</cell>
+ <cell>1.14 - 1.26 V</cell>
+</row>
+<row>
+ <cell>Speed Grade</cell>
+ <cell>-1</cell>
+</row>
+</table>
+<text></text>
+<text></text>
+<section>
+<name>Coverage Summary</name>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>         5021</cell>
+ <cell>           12</cell>
+ <cell>         5033</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>         1139</cell>
+ <cell>            0</cell>
+ <cell>         1139</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>           27</cell>
+ <cell>           27</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>         6160</cell>
+ <cell>           39</cell>
+ <cell>         6199</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>         5021</cell>
+ <cell>           12</cell>
+ <cell>         5033</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>         1139</cell>
+ <cell>            0</cell>
+ <cell>         1139</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>           27</cell>
+ <cell>           27</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>         6160</cell>
+ <cell>           39</cell>
+ <cell>         6199</cell>
+</row>
+</table>
+<section>
+<name>Clock domain: </name>
+<text>aieb_sb_0/CCC_0/GL0</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>         5021</cell>
+ <cell>           12</cell>
+ <cell>         5033</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>         1139</cell>
+ <cell>            0</cell>
+ <cell>         1139</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>           27</cell>
+ <cell>           27</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>         6160</cell>
+ <cell>           39</cell>
+ <cell>         6199</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>         5021</cell>
+ <cell>           12</cell>
+ <cell>         5033</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>         1139</cell>
+ <cell>            0</cell>
+ <cell>         1139</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>           27</cell>
+ <cell>           27</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>         6160</cell>
+ <cell>           39</cell>
+ <cell>         6199</cell>
+</row>
+</table>
+<section>
+<name>Enhancement Suggestions</name>
+<text></text>
+<text> - Max input delay constraint missing on ports:</text>
+<text>   </text>
+<list>
+ <item>A429_1_R1INT</item>
+ <item>A429_1_R2INT</item>
+ <item>A429_2_R1INT</item>
+ <item>A429_2_R2INT</item>
+ <item>A429_3_R1INT</item>
+ <item>A429_3_R2INT</item>
+ <item>A429_8591_1_ROUTA</item>
+ <item>A429_8591_1_ROUTB</item>
+ <item>A429_8591_2_ROUTA</item>
+ <item>A429_8591_2_ROUTB</item>
+ <item>A429_IRQ_COMMON</item>
+ <item>PL_SPI_A429_1_MISO</item>
+ <item>PL_SPI_A429_2_MISO</item>
+ <item>PL_SPI_A429_3_MISO</item>
+ <item>RS422_2_RXD</item>
+ <item>RS422_3_RXD</item>
+</list>
+<text></text>
+<text> - Min input delay constraint missing on ports:</text>
+<text>   </text>
+<list>
+ <item>A429_1_R1INT</item>
+ <item>A429_1_R2INT</item>
+ <item>A429_2_R1INT</item>
+ <item>A429_2_R2INT</item>
+ <item>A429_3_R1INT</item>
+ <item>A429_3_R2INT</item>
+ <item>A429_8591_1_ROUTA</item>
+ <item>A429_8591_1_ROUTB</item>
+ <item>A429_8591_2_ROUTA</item>
+ <item>A429_8591_2_ROUTB</item>
+ <item>A429_IRQ_COMMON</item>
+ <item>PL_SPI_A429_1_MISO</item>
+ <item>PL_SPI_A429_2_MISO</item>
+ <item>PL_SPI_A429_3_MISO</item>
+ <item>RS422_2_RXD</item>
+ <item>RS422_3_RXD</item>
+</list>
+<text></text>
+<text></text>
+<text> - Max output delay constraint missing on ports:</text>
+<text>   </text>
+<list>
+ <item>A429_1_CS_N</item>
+ <item>A429_2_CS_N</item>
+ <item>A429_3_CS_N</item>
+ <item>A429_8596_1_SLP</item>
+ <item>A429_8596_1_TX0IN</item>
+ <item>A429_8596_1_TX1IN</item>
+ <item>A429_8596_2_SLP</item>
+ <item>A429_8596_2_TX0IN</item>
+ <item>A429_8596_2_TX1IN</item>
+ <item>A429_MR</item>
+ <item>LED0</item>
+ <item>LED1</item>
+ <item>LED2</item>
+ <item>LED3</item>
+ <item>LED4</item>
+ <item>LED5</item>
+ <item>LED6</item>
+ <item>LED7</item>
+ <item>MMUART_1_TXD</item>
+ <item>PL_SPI_A429_1_MOSI</item>
+ <item>PL_SPI_A429_1_SCK</item>
+ <item>PL_SPI_A429_2_MOSI</item>
+ <item>PL_SPI_A429_2_SCK</item>
+ <item>PL_SPI_A429_3_MOSI</item>
+ <item>PL_SPI_A429_3_SCK</item>
+ <item>RS422_2_TXD</item>
+ <item>RS422_3_TXD</item>
+</list>
+<text></text>
+<text> - Min output delay constraint missing on ports:</text>
+<text>   </text>
+<list>
+ <item>A429_1_CS_N</item>
+ <item>A429_2_CS_N</item>
+ <item>A429_3_CS_N</item>
+ <item>A429_8596_1_SLP</item>
+ <item>A429_8596_1_TX0IN</item>
+ <item>A429_8596_1_TX1IN</item>
+ <item>A429_8596_2_SLP</item>
+ <item>A429_8596_2_TX0IN</item>
+ <item>A429_8596_2_TX1IN</item>
+ <item>A429_MR</item>
+ <item>LED0</item>
+ <item>LED1</item>
+ <item>LED2</item>
+ <item>LED3</item>
+ <item>LED4</item>
+ <item>LED5</item>
+ <item>LED6</item>
+ <item>LED7</item>
+ <item>MMUART_1_TXD</item>
+ <item>PL_SPI_A429_1_MOSI</item>
+ <item>PL_SPI_A429_1_SCK</item>
+ <item>PL_SPI_A429_2_MOSI</item>
+ <item>PL_SPI_A429_2_SCK</item>
+ <item>PL_SPI_A429_3_MOSI</item>
+ <item>PL_SPI_A429_3_SCK</item>
+ <item>RS422_2_TXD</item>
+ <item>RS422_3_TXD</item>
+</list>
+<text></text>
+<text></text>
+<text> - Setup unconstrained for the following pins:</text>
+<text>   </text>
+<list>
+ <item>SPI_A429_1/a429_spi_0/USPI/UCC/data_rx_q1:D</item>
+ <item>SPI_A429_2/a429_spi_0/USPI/UCC/data_rx_q1:D</item>
+ <item>SPI_A429_3/a429_spi_0/USPI/UCC/data_rx_q1:D</item>
+ <item>UART_RS422_2/rs422_uart_0/uUART/make_RX/samples_2[0]:D</item>
+ <item>UART_RS422_3/rs422_uart_0/uUART/make_RX/samples_2[0]:D</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO15A_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO17B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO18B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO19B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO20B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO21B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO22B_F2H_GPIN</item>
+</list>
+<text></text>
+<text> - Hold unconstrained for the following pins:</text>
+<text>   </text>
+<list>
+ <item>SPI_A429_1/a429_spi_0/USPI/UCC/data_rx_q1:D</item>
+ <item>SPI_A429_2/a429_spi_0/USPI/UCC/data_rx_q1:D</item>
+ <item>SPI_A429_3/a429_spi_0/USPI/UCC/data_rx_q1:D</item>
+ <item>UART_RS422_2/rs422_uart_0/uUART/make_RX/samples_2[0]:D</item>
+ <item>UART_RS422_3/rs422_uart_0/uUART/make_RX/samples_2[0]:D</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO15A_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO17B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO18B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO19B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO20B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO21B_F2H_GPIN</item>
+ <item>aieb_sb_0/aieb_sb_MSS_0/MSS_ADLIB_INST/INST_MSS_075_IP:MGPIO22B_F2H_GPIN</item>
+</list>
+<text></text>
+</section>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>aieb_sb_0/FABOSC_0/I_RCOSC_25_50MHZ/CLKOUT</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Input to Output</name>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<separator/>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+</table>
+</section>
+</section>
+</doc>

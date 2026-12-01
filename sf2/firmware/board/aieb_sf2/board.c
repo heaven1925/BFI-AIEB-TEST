@@ -41,6 +41,16 @@ static const io_pin_t s_a429_rxint[BOARD_A429_COUNT][2] = {
 static uint32_t s_a429_rxq_mem[BOARD_A429_COUNT][2][A429_RXQ_WORDS];
 static hi3593_rxq_t s_a429_rxq[BOARD_A429_COUNT][2];
 
+/* ---- ARINC 429 IP core: one software queue per receiver, filled by the core's interrupt */
+#define A429IP_RXQ_WORDS   128u
+static a429ip_t s_a429ip;
+static uint32_t s_a429ip_rxq_mem[BOARD_A429IP_RX_COUNT][A429IP_RXQ_WORDS];
+static a429ip_rxq_t s_a429ip_rxq[BOARD_A429IP_RX_COUNT];
+static a429ip_rxq_t *const s_a429ip_rxq_list[BOARD_A429IP_RX_COUNT] = { &s_a429ip_rxq[0], &s_a429ip_rxq[1] };
+#define A429IP_IRQN        FabricIrq4_IRQn
+
+void FabricIrq4_IRQHandler(void) { (void)a429ip_rxq_service(s_a429ip_rxq_list, BOARD_A429IP_RX_COUNT); }
+
 /* ---- RS-422 (CoreUARTapb in the fabric) */
 #define RS422_RX_BUF       1024u     /* ~90 ms of buffering at 115200, ~11 ms at 921600 */
 #define RS422_TX_BUF       512u
@@ -78,6 +88,17 @@ void board_init(void)
         (void)hi3593_rxq_init(&s_a429_rxq[i][0], &s_a429[i], HI3593_RX1, s_a429_rxq_mem[i][0], A429_RXQ_WORDS);
         (void)hi3593_rxq_init(&s_a429_rxq[i][1], &s_a429[i], HI3593_RX2, s_a429_rxq_mem[i][1], A429_RXQ_WORDS);
     }
+
+    /* ARINC 429 IP: every channel off, transmitters at NULL, interrupt off */
+    a429ip_init(&s_a429ip, AIEB_A429IP_BASE);
+    if (a429ip_probe(&s_a429ip)) {
+        a429ip_reset(&s_a429ip);
+    }
+    for (uint32_t r = 0; r < BOARD_A429IP_RX_COUNT; r++) {
+        (void)a429ip_rxq_init(&s_a429ip_rxq[r], &s_a429ip, r, s_a429ip_rxq_mem[r], A429IP_RXQ_WORDS);
+    }
+    NVIC_DisableIRQ(A429IP_IRQN);
+    NVIC_ClearPendingIRQ(A429IP_IRQN);
 
     for (uint32_t ch = 0; ch < BOARD_RS422_COUNT; ch++) {
         (void)sf2_coreuart_init(&s_rs422_uart[ch], &s_rs422[ch], s_rs422_base[ch],
@@ -153,6 +174,40 @@ void board_a429_spi_restore(void)
 uint32_t board_a429_spi_hz(void)
 {
     return sf2_corespi_sck_hz(&s_a429_cspi[0]);
+}
+
+/* ---- ARINC 429 IP core */
+const a429ip_t *board_a429ip(void)
+{
+    return &s_a429ip;
+}
+
+a429ip_rxq_t *board_a429ip_rxq(uint32_t rx)
+{
+    return (rx < BOARD_A429IP_RX_COUNT) ? &s_a429ip_rxq[rx] : (a429ip_rxq_t *)0;
+}
+
+void board_a429ip_rx_irq(bool enable)
+{
+    uint32_t mask = 0u;
+
+    for (uint32_t r = 0; r < BOARD_A429IP_RX_COUNT; r++) {
+        mask |= A429IP_IRQ_RX_DATA(r);
+    }
+    if (enable) {
+        a429ip_irq_enable(&s_a429ip, mask);
+        NVIC_ClearPendingIRQ(A429IP_IRQN);
+        NVIC_EnableIRQ(A429IP_IRQN);
+    } else {
+        NVIC_DisableIRQ(A429IP_IRQN);
+        a429ip_irq_enable(&s_a429ip, 0u);
+        NVIC_ClearPendingIRQ(A429IP_IRQN);
+    }
+}
+
+IRQn_Type board_sf2_a429ip_irqn(void)
+{
+    return A429IP_IRQN;
 }
 
 const io_serial_t *board_rs422(board_rs422_t ch)

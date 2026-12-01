@@ -19,6 +19,9 @@ sf2_coreuart_t *board_sf2_rs422_uart(board_rs422_t ch);
 IRQn_Type board_sf2_rs422_rx_irqn(board_rs422_t ch);
 IRQn_Type board_sf2_rs422_tx_irqn(board_rs422_t ch);
 
+/* ARINC 429 IP core interrupt line (FPGA: MSS_INT_F2M[4] -> NVIC FabricIrq4) */
+IRQn_Type board_sf2_a429ip_irqn(void);
+
 /* MSS GPIO number of an HI-3593 RxINT pin (for the interrupt counter: sf2_gpio_irq_count) */
 uint32_t board_sf2_a429_rxint_gpio(uint32_t idx, hi3593_rx_t rx);
 

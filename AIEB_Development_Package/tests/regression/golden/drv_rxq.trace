@@ -1,0 +1,38 @@
+ipq init=1
+ipq service=5
+ipq count=5 perr=1
+ipq pop 80000081
+ipq pop 00000481
+ipq pop 00000881
+ipq pop 80000C81
+ipq pop 00001081
+hq init=1
+hq service=4
+hq pop A0000000
+hq pop A0000001
+hq pop A0000002
+hq pop A0000003
+ip R 240 00000000
+ip W 240 0000000F
+ip W 244 00000700
+ip R 244 00050200
+ip W 244 00000200
+ip R 244 00050000
+ip R 248 80000081
+ip R 244 00040000
+ip R 248 00000481
+ip R 244 00030000
+ip R 248 00000881
+ip R 244 00020000
+ip R 248 80000C81
+ip R 244 00010000
+ip R 248 00001081
+spi3 op=B0 00
+spi3 op=C0 A0 00 00 00
+spi3 op=B0 00
+spi3 op=C0 A0 00 00 01
+spi3 op=B0 00
+spi3 op=C0 A0 00 00 02
+spi3 op=B0 00
+spi3 op=C0 A0 00 00 03
+spi3 op=B0 01

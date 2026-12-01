@@ -177,7 +177,7 @@ Kullanıcının isteği: modüler, tek sorumluluk ilkesine uygun, başka projele
 - **Bağlantı:** Ballard CH12 → RIN1A/B, TXAOUT/B → Ballard CH00, GND.
 - **Yeni kod:**
   - `hi3593_configure()`: normal çalışma ayarı, kütüphanede.
-  - `examples/02_example-a429-ballard`: yayın, kesmeli alım, echo; SoftConsole projesi.
+  - `examples/02_example-a429-ic1-ballard`: yayın, kesmeli alım, echo; SoftConsole projesi.
   - `tools/ballard/`: `a429.py` (`lib/a429` karşılığı), Ballard sarmalayıcısı, öz test, dış hat testi.
   - `run.ps1 -Elf`: başka yerde derlenmiş bir ELF'i yükler.
 - **Sonuç: 36/36 geçti.**
@@ -186,9 +186,77 @@ Kullanıcının isteği: modüler, tek sorumluluk ilkesine uygun, başka projele
   - FIFO taşması, SPI hatası ve kuyruk kaybı yok.
 - **Etiket bit sırası (açık konuydu) kesinleşti:** `TFLIP = RFLIP = 0` iken HI-3593 SPI kelimesi `lib/a429`'un hat sırası biçimiyle aynı.
 
+## 11. Örnek 02'nin IC1'e göre toparlanması ve Ballard terminali (01.12.2026)
+
+- **İstek:** kart tarafındaki periyodik örnek SoftConsole'da, Ballard tarafı normal bir terminalde çalışsın. Ballard tarafına da RX, TX ve echo eklensin. Örnek HI-3593 #1'e göre toparlansın.
+- **Örnek yeniden adlandırıldı:** `examples/02_example-a429-ballard` → `examples/02_example-a429-ic1-ballard` (ELF: `a429_ic1_ballard.elf`).
+  - Kodda tek bir `IC1` sabiti var.
+  - Açılış mesajı bağlantıyı yazıyor.
+  - Echo kararı `echo_word()` içinde, sayaçları `g_echo`'da.
+- **Echo kuralı (iki uçta aynı):** kendi yayın etiketini taşıyan kelime geri gönderilmez, `own` olarak yazılır.
+  - Kartın etiketleri 201/202/310/001, Ballard'ınki 105/240/377/017.
+  - Böylece iki taraf aynı anda echo yaparken sonsuz döngü oluşmaz.
+  - Kart tarafında `a429_beacon_has_label()` eklendi.
+- **`tools/ballard/ballard_a429_terminal.py`** (yeni):
+  - CH12'den periyodik yayın; etiket 105'teki sayaç her gönderilen karede bir artar (`MsgIsAccessed`).
+  - CH00'dan alım ve `a429.py` ile çözme.
+  - Asenkron listeyle echo.
+  - Kart sayacının (201) takibi.
+  - Tuşlar kartla aynı.
+  - `ballard.py`'ye `async_list`, `send`, `set_skip`, `transmitted` eklendi.
+- **Sonuç:**
+  - `aieb_a429_link_test.py` 38/38 geçti (yeni: echo kuralı iki kontrol).
+  - Terminal, iki uçta yayın ve echo açıkken 5 s: 388 kelime, 0 hata, sayaç kaybı yok, döngü yok.
+  - Tuşlar (hız, yayın, echo, sayaç, yardım) kartla denendi.
+
+## 12. TX satırları, RX2 yolu ve HI-3593 #2 örneği (01.12.2026)
+
+- **TX görünürlüğü:** kart konsolu artık her yayın kelimesini `TX  W=… beacon` satırıyla yazıyor (`v` ile aç/kapat). Ballard terminali de gönderdiği kareleri `CH12 TX` / `CH13 TX` satırlarıyla yazıyor.
+- **RX2 yolu:** Ballard CH13 → RIN2A/RIN2B bağlandı.
+  - Ballard CH13'ten 106 (sayaç), 241, 376, 016 etiketlerini yayınlıyor.
+  - Kart RX2'ye geleni de echo'luyor; tek verici, hepsi CH00'a.
+  - Dönen kelimeler `own-ch12` / `own-ch13` olarak ayrılıyor.
+  - Dış hat testi CH13 → RX2 yolunu da sınıyor.
+- **Ortak kod:** `a429_tx`, `a429_beacon`, `a429_monitor` örnek 02'den `firmware/lib/a429link/`'e taşındı. Örneklere özel olan yalnızca `src/main.c`.
+- **`examples/03_example-a429-ic2-ballard`:** HI-3593 #2 (kart indeksi 1, PL SPI #2) için aynı uygulama. Ballard kanalları değişmez. `aieb_a429_link_test.py --ic 2`, `ballard_a429_terminal.py --ic 2`.
+- **Durum:** üç uygulama uyarısız derlendi. CH13 → RX2 ve #2 kartta henüz denenmedi.
+- **`examples/04_example-a429-ic3-ballard`:** HI-3593 #3 (kart indeksi 2, PL SPI #3) için aynı uygulama; araçlarda `--ic 3`. Uyarısız derlendi.
+- **README'ler:** dört örneğin README'si aynı yapıda yeniden yazıldı (Özet, Amaç, Wiring, Çalıştırma, Test, beklenen çıktı, Hata durumunda, Dosyalar, Son sonuç). Türkçe; teknik terimler İngilizce.
+
+## 13. FPGA ARINC 429 IP çekirdeği (HI-8596 / HI-8591 yolu) (01.12.2026)
+
+- **IP çekirdeği:** kullanıcının `libero/external/a429_ipcore` klasöründeki VHDL ARINC 429 IP'si (`a429_apb`: APB3, 2 TX + 2 RX, FIFO'lar, etiket filtresi, iç loopback, tek kesme) tasarıma alındı. IP kaynaklarına dokunulmadı.
+- **Simülasyon:** IP'nin dört testbench'i QuestaSim'de ALL TESTS PASSED.
+- **FPGA:**
+  - `libero/hdl/a429_ip_aieb.vhd` sarmalayıcısı: 100 MHz, skaler portlar. APB BIF'li HDL core olarak (`create_hdl_core` + `hdl_core_add_bif`) CoreAPB3 yuva 5'e (`0x50005000`) bağlandı.
+  - Kesme `MSS_INT_F2M[4]`.
+  - Pin CSV'sine SLP ×2 ve ROUTA/B ×4 eklendi, TX1IN/TX0IN artık IP'den sürülüyor. Belgeyle 34/34 uyumlu.
+  - Bitstream: imza `6B0ECEF9`, zamanlama karşılandı (en kötü slack +3,66 ns), pin raporu 42/42.
+- **Firmware:**
+  - `lib/a429ip` (sürücü + kesmeyle alım kuyruğu), kart katmanında `board_a429ip*()`.
+  - `tests/a429ip_tests` (varlık, iç loopback + zamanlama, parite, etiket filtresi, TX FIFO, kesmeyle alım; `aieb_test`'te `i` tuşu).
+  - `aieb_test` eSRAM'e sığmadığı için `-Og` ile derleniyor.
+  - `lib/a429link` modülleri IP ile de çalışacak şekilde genelleştirildi (`a429_tx_init_hi3593` / `_a429ip`, `a429_monitor_init_hi3593` / `_a429ip`).
+- **Örnek:** `examples/05_example-a429ip-ballard`: 2 TX + 2 RX aynı anda; yayın, alım, echo (RXn → TXn); `k` ile iç loopback.
+- **Ballard tarafı:** `ballard_a429_terminal.py --ip` (CH00/CH01 alım, echo CH00 → CH12 ve CH01 → CH13, kablo ters uyarısı) ve `aieb_a429ip_link_test.py`.
+- **Durum:** her şey derlendi. Kart programlanamadı: JTAG zinciri `FF` döndü, kit kablolama sırasında enerjisizdi. Kartta henüz denenmedi.
+
+## 14. ARINC 429 IP: kartta ilk deneme ve #1/#2 adlandırması (01.12.2026)
+
+- **Programlama:** önce JTAG "No programmer" verdi. Dünden açık Libero GUI kapatılıp USB çıkar-tak yapılınca programlama geçti.
+- **aieb_test:** IP alıcısı etkinleştirildikten sonra ilk kelimeden önce 1,5 bit boşluk bekliyor (ARINC senkronu). Testler buna göre düzeltildi; IP testlerinin 6/6'sı geçti. İç loopback zamanlaması 2884 µs (beklenen 2880 µs).
+- **Ballard ile:** dört hat iki hızda çalıştı. Ancak kanal 1 ve 2 belgeye göre yer değiştirmiş çıktı: TX1 kelimeleri CH01'e, CH12 kelimeleri RX2'ye geldi.
+- **Doğrulama:** ters eşlemeyle bütün TX, RX ve echo kontrolleri geçti; alıcı ve çerçeve hatası, taşma yok. Elektriksel ya da IP hatası yok.
+- **Karar (kullanıcı):** bağlantılar doğru; adlandırma kartın fiziksel düzenine göre yapılacak.
+  - Pin CSV'sinde TX1/RX1 artık belgedeki CH2 pinlerine (E5 D5 E4 / C1 A2), TX2/RX2 CH1 pinlerine (G6 F5 G5 / B3 B2) bağlı.
+  - `doc_signal` sütunu belgedeki adı koruyor; belge denetimi 34/34.
+
+- **Sonuç (bitstream `6B0EDA7A`, checksum `BAB2`, kart programlandı):**
+  - `aieb_test`: 35 geçti, 6 hata. IP 6/6; hatalar yalnızca dış kablosu olmayan RS-422 hatlarından.
+  - `aieb_a429ip_link_test.py`: **75/75 geçti**. Dört hat aynı anda, iki hız; echo, parite, iç loopback ve sayaçlar doğru.
+
 ## Açık konular
 
-- **HI-3593 #2 ve #3 dış hat:** Ballard ile yalnızca #1 sınandı. #2 ve #3 için Ballard kablosu o entegreye taşınmalı, örnek 02'de `A429_IDX` değiştirilmeli (1 ya da 2) ve `aieb_a429_link_test.py` çalıştırılmalı.
-- **HI-8596 / HI-8591 (FPGA ARINC IP yolu):** henüz tasarımda yok; TX girişleri sabit 0.
+- **HI-3593 #2 ve #3 dış hat:** Ballard ile yalnızca #1 sınandı. #2 (örnek 03) ve #3 (örnek 04) hazır, kartta denenecek.
 - **Saat kaynağı:** tasarım dahili 50 MHz RC osilatörden çalışıyor. Yüksek baud ve zamanlama doğruluğu için harici osilatör değerlendirilmeli.
 - **eNVM:** `flash-envm.ps1` hiç denenmedi (bilinçli olarak).

@@ -1,0 +1,46 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "host-gcc",
+      "displayName": "Host GCC: unit, integration and regression tests",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/host-gcc",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "CMAKE_C_COMPILER": "gcc" }
+    },
+    {
+      "name": "host-gcc-coverage",
+      "inherits": "host-gcc",
+      "displayName": "Host GCC with gcov instrumentation",
+      "binaryDir": "${sourceDir}/build/host-gcc-cov",
+      "cacheVariables": { "AIEB_COVERAGE": "ON" }
+    },
+    {
+      "name": "host-msvc-asan",
+      "displayName": "Host MSVC with AddressSanitizer (run from a Developer Command Prompt)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/host-msvc-asan",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "CMAKE_C_COMPILER": "cl", "AIEB_SANITIZE": "ON" }
+    },
+    {
+      "name": "target-sf2",
+      "displayName": "SmartFusion2 M2S090 (arm-none-eabi, eSRAM ELF files)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/target-sf2",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-sf2.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "host-gcc", "configurePreset": "host-gcc" },
+    { "name": "host-gcc-coverage", "configurePreset": "host-gcc-coverage" },
+    { "name": "host-msvc-asan", "configurePreset": "host-msvc-asan" },
+    { "name": "target-sf2", "configurePreset": "target-sf2" }
+  ],
+  "testPresets": [
+    { "name": "host-gcc", "configurePreset": "host-gcc", "output": { "outputOnFailure": true } },
+    { "name": "host-gcc-coverage", "configurePreset": "host-gcc-coverage", "output": { "outputOnFailure": true } },
+    { "name": "host-msvc-asan", "configurePreset": "host-msvc-asan", "output": { "outputOnFailure": true } }
+  ]
+}

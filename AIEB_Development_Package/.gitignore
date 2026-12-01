@@ -1,0 +1,17 @@
+# Build outputs and tool caches (re-created by the scripts)
+build/
+.tools/
+release/*.zip
+release/staging/
+fpga/work/
+__pycache__/
+*.pyc
+
+# Vendor files with unstated redistribution terms (imported by scripts/import_vendor_platform.py)
+third_party/microchip/
+
+# LaTeX intermediate files
+docs/pdf/*.log
+docs/pdf/*.aux
+docs/pdf/*.toc
+docs/pdf/*.out

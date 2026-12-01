@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-02 00:22:05",
+ "version": "1.1.0",
+ "seconds": 5.0,
+ "results": {
+  "AIEB-TC-0430": {
+   "status": "PASS",
+   "detail": [
+    "RX1 label 310 words 16, counter breaks 0, parity errors 0",
+    "RX2 complement words 16/16"
+   ]
+  },
+  "AIEB-TC-0431": {
+   "status": "PASS",
+   "detail": [
+    "RX1: 39/39 words with label 201, counter breaks 0, parity errors 0",
+    "RX2: 39/39 words with label 221, counter breaks 0, parity errors 0",
+    "status print present"
+   ]
+  },
+  "AIEB-TC-0432": {
+   "status": "PASS",
+   "detail": [
+    "8 reports, last: sent 70, forwarded 70, arrived 70, counters monotonic: True"
+   ]
+  },
+  "AIEB-TC-0433": {
+   "status": "PASS",
+   "detail": [
+    "RS422_2 open True, RS422_3 open True, example running True"
+   ]
+  },
+  "AIEB-TC-0434": {
+   "status": "PASS",
+   "detail": [
+    "spi_a429: banners 1, version 1.1.0 ok, devices present 4/4, STOPPED/ERROR False",
+    "pl_a429: banners 1, version 1.1.0 ok, devices present 4/4, STOPPED/ERROR False",
+    "integrated: banners 1, version 1.1.0 ok, devices present 4/4, STOPPED/ERROR False",
+    "rs422: banners 1, version 1.1.0 ok, devices present 4/4, STOPPED/ERROR False"
+   ]
+  }
+ }
+}

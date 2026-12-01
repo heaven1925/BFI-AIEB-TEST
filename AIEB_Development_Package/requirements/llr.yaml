@@ -1,0 +1,61 @@
+# Low-level requirements (detailed design of the drivers and the HAL dispatch). Each LLR refines
+# a parent requirement; implementation references come from @requirement tags in the sources.
+document:
+  id: AIEB-LLR
+  title: AIEB Low-Level Requirements (part of the SDD)
+  version: 1.0.0
+requirements:
+  - {id: AIEB-LLR-0010, parent: AIEB-SW-REQ-0131, category: Data transmission, origin: RE, method: T, source: "a429_word.c",
+     text: "The function a429_reverse8 shall return its 8-bit argument with the bit order reversed."}
+  - {id: AIEB-LLR-0011, parent: AIEB-SW-REQ-0130, category: Data transmission, origin: RE, method: T, source: "a429_word.c",
+     text: "The function a429_parity_ok shall return true if and only if the 32-bit word contains an odd number of ones."}
+  - {id: AIEB-LLR-0020, parent: AIEB-SW-REQ-0028, category: Resource management, origin: RE, method: T, source: "ringbuf.c",
+     text: "The function ringbuf_init shall return false for a NULL buffer object, NULL storage, a zero element size or a capacity that is zero or not a power of two."}
+  - {id: AIEB-LLR-0021, parent: AIEB-SW-REQ-0140, category: Data reception, origin: RE, method: T, source: "ringbuf.c",
+     text: "The ring buffer shall store and return elements in FIFO order using free-running head and tail indices masked with capacity - 1."}
+  - {id: AIEB-LLR-0022, parent: AIEB-SW-REQ-0029, category: Error handling, origin: RE, method: T, source: "ringbuf.c",
+     text: "The function ringbuf_push shall reject the element and increment the dropped counter when the buffer is full."}
+  - {id: AIEB-LLR-0023, parent: AIEB-SW-REQ-0140, category: Data transmission, origin: RE, method: T, source: "ringbuf.c",
+     text: "The ring buffer byte functions shall transfer the smaller of the requested length and the available space or data, and nothing for element sizes other than 1."}
+  - {id: AIEB-LLR-0030, parent: AIEB-IF-REQ-0004, category: SPI-based ARINC429, origin: EXT, method: T, source: "DS3593 SPI protocol",
+     text: "The HI-3593 driver shall send the op-code and the data bytes of one command, register or FIFO access within one chip-select transaction."}
+  - {id: AIEB-LLR-0031, parent: AIEB-SW-REQ-0051, category: Invalid parameter handling, origin: RE, method: T, source: "hi3593.c",
+     text: "The function hi3593_write shall return IO_ERR_PARAM for more than 4 data bytes or a NULL data pointer with a non-zero length."}
+  - {id: AIEB-LLR-0032, parent: AIEB-SW-REQ-0051, category: SPI-based ARINC429, origin: RE, method: T, source: "hi3593.c hi3593_configure",
+     text: "The function hi3593_configure shall issue a soft reset, write ACLKDIV, TCR, RX1CR, RX2CR and FLAGINT, and return IO_ERR_DEVICE when TCR, RX1CR or RX2CR reads back a different value."}
+  - {id: AIEB-LLR-0033, parent: AIEB-IF-REQ-0004, category: Data transmission, origin: RE, method: T, source: "hi3593.c",
+     text: "The function hi3593_tx_load shall write the word with op-code 0x0C, most significant byte first."}
+  - {id: AIEB-LLR-0034, parent: AIEB-SW-REQ-0024, category: Data reception, origin: RE, method: T, source: "hi3593.c",
+     text: "The function hi3593_rx_read shall read the receiver status register and read the 4-byte FIFO word only when the FIFO-empty flag is clear."}
+  - {id: AIEB-LLR-0035, parent: AIEB-SW-REQ-0050, category: Initialization, origin: RE, method: T, source: "hi3593.c",
+     text: "The function hi3593_hw_reset shall drive the master-reset pin high for 2 ms and then low followed by a 2 ms recovery delay."}
+  - {id: AIEB-LLR-0036, parent: AIEB-SW-REQ-0059, category: Loopback functionality, origin: EXT, method: T, source: "DS3593 SELFTEST",
+     text: "The HI-3593 driver shall issue the soft-reset op-code 0x44 in hi3593_soft_reset and transmit loaded words to both receivers when TCR.SELFTEST is set (device model check)."}
+  - {id: AIEB-LLR-0040, parent: AIEB-SW-REQ-0070, category: Register access, origin: RE, method: T, source: "a429ip.c",
+     text: "The IP core driver shall decode ID, NUM_TX, NUM_RX, TX_AW and RX_AW from the ID and CFG registers of the generated register map."}
+  - {id: AIEB-LLR-0041, parent: AIEB-SW-REQ-0071, category: Initialization, origin: RE, method: T, source: "a429ip.c a429ip_reset",
+     text: "The function a429ip_reset shall clear IRQEN and CTRL, disable every present transmitter with GAP = 4, disable every present receiver and open its label filter."}
+  - {id: AIEB-LLR-0042, parent: AIEB-SW-REQ-0072, category: PL-based ARINC429, origin: RE, method: T, source: "a429ip.c",
+     text: "The functions a429ip_tx_enable and a429ip_tx_disable shall write GAP (minimum 4) and CTRL with CLR set, and clear the sticky STAT.OVF flag."}
+  - {id: AIEB-LLR-0043, parent: AIEB-SW-REQ-0020, category: Data transmission, origin: RE, method: T, source: "a429ip.c",
+     text: "The function a429ip_tx_write shall write DATA only when STAT.FULL of the transmitter is clear."}
+  - {id: AIEB-LLR-0044, parent: AIEB-SW-REQ-0074, category: Data reception, origin: RE, method: T, source: "a429ip.c",
+     text: "The IP core receive functions shall keep CTRL.LFLT when enabling or disabling a receiver, read DATA only when STAT.EMPTY is clear and clear error flags by writing ones."}
+  - {id: AIEB-LLR-0045, parent: AIEB-SW-REQ-0040, category: Data reception, origin: RE, method: T, source: "a429ip.c",
+     text: "The IP core label-filter functions shall index the filter bits with the bit-reversed octal label and write LBL0..LBL7 before CTRL.LFLT."}
+  - {id: AIEB-LLR-0046, parent: AIEB-SW-REQ-0079, category: Interrupt handling, origin: RE, method: T, source: "a429ip.c",
+     text: "The IP core driver shall write CTRL.LOOPBACK and IRQEN and read IRQSTAT through the register access functions."}
+  - {id: AIEB-LLR-0050, parent: AIEB-SW-REQ-0058, category: Data reception, origin: RE, method: T, source: "hi3593_rxq.c",
+     text: "The function hi3593_rxq_service shall read receiver words until the FIFO is empty or 32 words were read, and count failed SPI accesses."}
+  - {id: AIEB-LLR-0051, parent: AIEB-SW-REQ-0076, category: Data reception, origin: RE, method: T, source: "a429ip_rxq.c",
+     text: "The IP core queue service shall count and clear the receiver error flags and move at most STAT.COUNT words into the queue."}
+  - {id: AIEB-LLR-0060, parent: AIEB-IF-REQ-0004, category: Register access, origin: RE, method: T, source: "io_spi.c",
+     text: "The function io_spi_dev_write_read shall assert chip select, write, read and release chip select also after a failed transfer, using the bus lock when provided."}
+  - {id: AIEB-LLR-0061, parent: AIEB-SW-REQ-0108, category: Timeout handling, origin: RE, method: T, source: "io_serial.c",
+     text: "The function io_serial_write_all shall return IO_ERR_TIMEOUT when not all bytes were accepted within the timeout."}
+  - {id: AIEB-LLR-0062, parent: AIEB-SW-REQ-0105, category: Data reception, origin: RE, method: T, source: "io_serial.c",
+     text: "The function io_serial_flush_rx shall read the port until no byte is left and then clear the receiver errors."}
+  - {id: AIEB-LLR-0070, parent: AIEB-SW-REQ-0010, category: Channel management, origin: DES, method: T, source: "aieb_hal_arinc429.c",
+     text: "The ARINC 429 front end shall map each channel identifier to a backend device and channel with constant tables and dispatch through the backend operation table."}
+  - {id: AIEB-LLR-0071, parent: AIEB-SW-REQ-0059, category: SPI-based ARINC429, origin: DES, method: T, source: "aieb_hal_arinc429_spi.c",
+     text: "The SPI backend shall keep a shadow of TCR per device and update it only after a verified TCR write."}

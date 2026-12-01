@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="aieb_unit_tests" tests="34" failures="0">
+  <testsuite name="a429_word" tests="6" failures="0">
+    <testcase classname="aieb_unit_tests.a429_word" name="AIEB-TC-0001 label bit reversal"/>
+    <testcase classname="aieb_unit_tests.a429_word" name="AIEB-TC-0002 label field encode/decode"/>
+    <testcase classname="aieb_unit_tests.a429_word" name="AIEB-TC-0003 SDI, data and SSM fields"/>
+    <testcase classname="aieb_unit_tests.a429_word" name="AIEB-TC-0004 word build with odd parity"/>
+    <testcase classname="aieb_unit_tests.a429_word" name="AIEB-TC-0005 BNR encode/decode"/>
+    <testcase classname="aieb_unit_tests.a429_word" name="AIEB-TC-0006 BCD encode/decode"/>
+  </testsuite>
+  <testsuite name="ringbuf" tests="4" failures="0">
+    <testcase classname="aieb_unit_tests.ringbuf" name="AIEB-TC-0020 ring buffer init validation"/>
+    <testcase classname="aieb_unit_tests.ringbuf" name="AIEB-TC-0021 ring buffer FIFO order across wrap"/>
+    <testcase classname="aieb_unit_tests.ringbuf" name="AIEB-TC-0022 ring buffer overflow drops newest and counts"/>
+    <testcase classname="aieb_unit_tests.ringbuf" name="AIEB-TC-0023 ring buffer byte bulk transfer"/>
+  </testsuite>
+  <testsuite name="hi3593" tests="8" failures="0">
+    <testcase classname="aieb_unit_tests.hi3593" name="AIEB-TC-0030 HI-3593 command and register frames"/>
+    <testcase classname="aieb_unit_tests.hi3593" name="AIEB-TC-0031 HI-3593 write rejects bad length"/>
+    <testcase classname="aieb_unit_tests.hi3593" name="AIEB-TC-0032 HI-3593 configure register sequence"/>
+    <testcase classname="aieb_unit_tests.hi3593" name="AIEB-TC-0033 HI-3593 configure detects absent/stuck/bus faults"/>
+    <testcase classname="aieb_unit_tests.hi3593" name="AIEB-TC-0034 HI-3593 TX FIFO load byte order and send"/>
+    <testcase classname="aieb_unit_tests.hi3593" name="AIEB-TC-0035 HI-3593 RX FIFO read"/>
+    <testcase classname="aieb_unit_tests.hi3593" name="AIEB-TC-0036 HI-3593 master reset pulse"/>
+    <testcase classname="aieb_unit_tests.hi3593" name="AIEB-TC-0037 HI-3593 SELFTEST loopback (model)"/>
+  </testsuite>
+  <testsuite name="a429ip" tests="7" failures="0">
+    <testcase classname="aieb_unit_tests.a429ip" name="AIEB-TC-0050 IP core identification and configuration"/>
+    <testcase classname="aieb_unit_tests.a429ip" name="AIEB-TC-0051 IP core reset state"/>
+    <testcase classname="aieb_unit_tests.a429ip" name="AIEB-TC-0052 IP core TX enable/write/disable"/>
+    <testcase classname="aieb_unit_tests.a429ip" name="AIEB-TC-0053 IP core TX FIFO full not written"/>
+    <testcase classname="aieb_unit_tests.a429ip" name="AIEB-TC-0054 IP core RX enable/read/sticky errors"/>
+    <testcase classname="aieb_unit_tests.a429ip" name="AIEB-TC-0055 IP core label filter"/>
+    <testcase classname="aieb_unit_tests.a429ip" name="AIEB-TC-0056 IP core internal loopback and interrupt"/>
+  </testsuite>
+  <testsuite name="rxq" tests="4" failures="0">
+    <testcase classname="aieb_unit_tests.rxq" name="AIEB-TC-0070 HI-3593 receive queue service is bounded"/>
+    <testcase classname="aieb_unit_tests.rxq" name="AIEB-TC-0071 HI-3593 receive queue overflow counted"/>
+    <testcase classname="aieb_unit_tests.rxq" name="AIEB-TC-0072 IP core receive queue service and error counters"/>
+    <testcase classname="aieb_unit_tests.rxq" name="AIEB-TC-0073 IP core receive queue hardware overflow"/>
+  </testsuite>
+  <testsuite name="io_console" tests="5" failures="0">
+    <testcase classname="aieb_unit_tests.io_console" name="AIEB-TC-0080 SPI device transaction helper"/>
+    <testcase classname="aieb_unit_tests.io_console" name="AIEB-TC-0081 serial write-all and flush helpers"/>
+    <testcase classname="aieb_unit_tests.io_console" name="AIEB-TC-0082 console formatter"/>
+    <testcase classname="aieb_unit_tests.io_console" name="AIEB-TC-0083 console tee: console output copied to RAM"/>
+    <testcase classname="aieb_unit_tests.io_console" name="AIEB-TC-0084 console formatting into a buffer"/>
+  </testsuite>
+</testsuites>

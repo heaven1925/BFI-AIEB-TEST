@@ -11,6 +11,7 @@ typedef enum {
     PLAN_ALL = 0,     /* everything */
     PLAN_SPI,         /* PL SPI + MSS SPI internal tests */
     PLAN_A429,        /* HI-3593 */
+    PLAN_A429IP,      /* ARINC 429 IP core (FPGA, internal loopback) */
     PLAN_RS422        /* CoreUARTapb + RS-422 lines */
 } test_plan_t;
 

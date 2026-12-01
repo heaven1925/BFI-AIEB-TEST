@@ -1,0 +1,68 @@
+% AIEB engineering document style (SRS, FRS, HSI, SDD, STS, traceability).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{aiebdoc}[2026/12/01 AIEB document style]
+
+\RequirePackage[a4paper,margin=22mm,headheight=14pt]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage{longtable}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{enumitem}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.multipart,fit,calc}
+\RequirePackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\definecolor{aiebblue}{HTML}{1F4E79}
+\setlist{nosep}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\renewcommand{\arraystretch}{1.15}
+% long identifiers in \texttt: prefer loose lines to text running into the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
+
+% Document data: \docid{AIEB-SRS} \doctitle{...} \docversion{1.0.0} \docdate{2026-12-01}
+\newcommand{\docid}[1]{\def\@docid{#1}}
+\newcommand{\doctitle}[1]{\def\@doctitle{#1}}
+\newcommand{\docversion}[1]{\def\@docversion{#1}}
+\newcommand{\docdate}[1]{\def\@docdate{#1}}
+\newcommand{\thedocid}{\@docid}
+\newcommand{\thedocversion}{\@docversion}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{aiebblue}{\@docid}}
+\fancyhead[R]{\small\@doctitle}
+\fancyfoot[L]{\small Version \@docversion}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+
+\newcommand{\aiebtitlepage}{%
+  \begin{titlepage}
+    \vspace*{30mm}
+    {\color{aiebblue}\rule{\linewidth}{1.5pt}}\par\vspace{6mm}
+    {\Huge\bfseries \@doctitle\par}\vspace{6mm}
+    {\Large AIEB Software \& FPGA Development Package\par}\vspace{4mm}
+    {\color{aiebblue}\rule{\linewidth}{1.5pt}}\par\vspace{20mm}
+    \begin{tabular}{@{}ll@{}}
+      Document identifier & \textbf{\@docid} \\
+      Version             & \@docversion \\
+      Date                & \@docdate \\
+      Hardware            & M2S090TS-EVAL-KIT (SmartFusion2 M2S090TS) + AIEB \\
+      Status              & Released for review \\
+    \end{tabular}
+    \vfill
+    {\small Generated from the package sources (requirements/*.yaml, scripts/gen\_docs.py).
+     Requirement tables, test case tables and the traceability matrix are generated; do not edit them by hand.\par}
+  \end{titlepage}}
+
+% Requirement block helpers used by the generated tables
+\newcommand{\reqid}[1]{\textbf{\texttt{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}

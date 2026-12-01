@@ -11,6 +11,9 @@
 #       slots 0-1: CoreUARTapb x2 (RS-422 channels 2 and 3); RX/TX interrupts to MSS_INT_F2M[0..3]
 #                  (RX interrupt through libero/hdl/uart_rx_irq.v)
 #       slots 2-4: CORESPI x3 (HI-3593 #1..#3 PL SPI, one bus per device, J1)
+#       slot 5:    ARINC 429 IP core (libero/external/a429_ipcore, wrapper libero/hdl/a429_ip_aieb.vhd):
+#                  2 TX -> HI-8596 #1/#2 (TX1IN, TX0IN, SLP), 2 RX <- HI-8591 #1/#2 (ROUTA, ROUTB);
+#                  interrupt to MSS_INT_F2M[4]
 #   - Top SmartDesign (aieb_top): ports and connections from pins/aieb_sf2_pins.csv
 #   - I/O constraints (PDC) generated from the same CSV.
 
@@ -125,7 +128,7 @@ set f [open [file join $prj_dir component work $sb ${sb}.v] r]; set sb_v [read $
 #   FIC_0 AHB-Lite (0x5000_0000-0x5FFF_FFFF) -> COREAHBTOAPB3 -> CoreAPB3
 #     slot 0: UART_RS422_2 @ 0x5000_0000     slot 1: UART_RS422_3 @ 0x5000_1000
 #     slot 2: SPI_A429_1   @ 0x5000_2000     slot 3: SPI_A429_2   @ 0x5000_3000
-#     slot 4: SPI_A429_3   @ 0x5000_4000
+#     slot 4: SPI_A429_3   @ 0x5000_4000     slot 5: A429_IP      @ 0x5000_5000
 #   The bridge is the only slave of FIC_0, so there is no AHB bus core (CoreAHBLite): the bridge
 #   is connected at signal level, HSEL = 1, HREADY = HREADYOUT. (CoreAHBLite's AHB interface
 #   connections fail in Libero 2025.2 batch mode with "Parameter 'to' is missing".)
@@ -133,12 +136,12 @@ set f [open [file join $prj_dir component work $sb ${sb}.v] r]; set sb_v [read $
 # TX/RX FIFOs enabled (buffer margin even in interrupt mode).
 #   Note: create_and_configure_core requires all parameters in ONE -params list; with several
 #   -params only the last one is applied (unlike sb_configure_core).
-step "Fabric peripherals: FIC_0 AHB-Lite -> APB3 -> 2 x CoreUARTapb + 3 x CORESPI"
+step "Fabric peripherals: FIC_0 AHB-Lite -> APB3 -> 2 x CoreUARTapb + 3 x CORESPI + ARINC 429 IP"
 create_and_configure_core -core_vlnv {Actel:DirectCore:COREAHBTOAPB3:3.1.100} \
     -component_name {fic0_ahb2apb} -params {}
 set apb_params [list {APB_DWIDTH:32} {IADDR_OPTION:0} {MADDR_BITS:16} {UPR_NIBBLE_POSN:3}]
 for {set s 0} {$s < 16} {incr s} {
-    lappend apb_params "APBSLOT${s}ENABLE:[expr {$s <= 4 ? {true} : {false}}]" "SC_$s:false"
+    lappend apb_params "APBSLOT${s}ENABLE:[expr {$s <= 5 ? {true} : {false}}]" "SC_$s:false"
 }
 create_and_configure_core -core_vlnv {Actel:DirectCore:CoreAPB3:4.1.100} \
     -component_name {fic0_apb3} -params $apb_params
@@ -152,7 +155,7 @@ foreach {p v} {BAUD_VAL_FRCTN_EN 1 RX_FIFO 1 TX_FIFO 1} {
     if {![regexp "\\.$p\\s*\\(\\s*$v\\s*\\)" $uv]} { fail "rs422_uart: $p = $v not applied" }
 }
 set f [open [file join $prj_dir component work fic0_apb3 fic0_apb3.v] r]; set av [read $f]; close $f
-if {![regexp {\.APBSLOT4ENABLE\s*\(\s*1\s*\)} $av] || ![regexp {\.APBSLOT5ENABLE\s*\(\s*0\s*\)} $av]} {
+if {![regexp {\.APBSLOT5ENABLE\s*\(\s*1\s*\)} $av] || ![regexp {\.APBSLOT6ENABLE\s*\(\s*0\s*\)} $av]} {
     fail "fic0_apb3: APB slot settings not applied"
 }
 
@@ -172,7 +175,27 @@ foreach {p v} {APB_DWIDTH 32 CFG_FRAME_SIZE 8 CFG_FIFO_DEPTH 32 CFG_CLK 31 CFG_M
 
 # Our own HDL modules (libero/hdl): UART RX interrupt generator
 import_files -hdl_source [file join $libero_dir hdl uart_rx_irq.v]
+
+# ARINC 429 IP core (VHDL, library work; the package must come first) and its AIEB wrapper.
+# The IP sources stay in libero/external/a429_ipcore and are not modified.
+set a429ip_dir [file join $libero_dir external a429_ipcore a429_ipcore hdl]
+foreach f {a429_pkg a429_fifo a429_tx a429_rx a429_apb} {
+    set fp [file join $a429ip_dir $f.vhd]
+    if {![file exists $fp]} { fail "ARINC 429 IP source missing: $fp" }
+    import_files -hdl_source $fp
+}
+import_files -hdl_source [file join $libero_dir hdl a429_ip_aieb.vhd]
 build_design_hierarchy
+
+# HDL core with an APB3 slave bus interface, so that it connects to a CoreAPB3 slot like the
+# DirectCore peripherals.
+create_hdl_core -file [file join $prj_dir hdl a429_ip_aieb.vhd] -module {a429_ip_aieb} -library {work}
+hdl_core_add_bif -hdl_core_name {a429_ip_aieb} -bif_definition {APB:AMBA:AMBA2:slave} -bif_name {APB_bif}
+foreach {bif_sig core_sig} {PADDR PADDR PSELx PSEL PENABLE PENABLE PWRITE PWRITE PRDATA PRDATA
+                            PWDATA PWDATA PREADY PREADY PSLVERR PSLVERR} {
+    hdl_core_assign_bif_signal -hdl_core_name {a429_ip_aieb} -bif_name {APB_bif} \
+        -bif_signal_name $bif_sig -core_signal_name $core_sig
+}
 
 # Returns pin names in the form Libero expects: {"A:x" "B:y[0:0]"}. Brackets in slice names get
 # mangled by Libero when passed as a plain Tcl list (SDCTRL05: Pin '' does not exist).
@@ -232,14 +255,21 @@ foreach s $spis slot {2 3 4} {
     }
 }
 
-# ---- Interrupts (MSS_INT_F2M -> NVIC FabricIrq0..3):
+# ---- ARINC 429 IP core: APB slot 5 (0x5000_5000)
+sd_instantiate_hdl_core -sd_name $sd -hdl_core_name {a429_ip_aieb} -instance_name {A429_IP}
+sd_connect_pins -sd_name $sd -pin_names [list "APB_0:APBmslave5" "A429_IP:APB_bif"]
+sd_connect_pins -sd_name $sd -pin_names [list "$I:FIC_0_CLK" "A429_IP:PCLK"]
+sd_connect_pins -sd_name $sd -pin_names [list "$I:MSS_READY" "A429_IP:PRESETN"]
+
+# ---- Interrupts (MSS_INT_F2M -> NVIC FabricIrq0..4):
 #   [0] RS422_2 RX: RXRDY (level) | pulse on the rising edge of the error flags (uart_rx_irq.v)
 #   [1] RS422_3 RX: same
 #       The errors cannot be wired as levels: in FIFO mode FRAMING_ERR / PARITY_ERR are only
 #       cleared by the next character; on a quiet line the interrupt would stay at 1 (storm).
 #   [2] RS422_2 TX: TXRDY (TX FIFO not full). Software enables this interrupt only while data
 #   [3] RS422_3 TX: TXRDY  is pending; TXRDY is always 1 when idle.
-sd_create_pin_slices -sd_name $sd -pin_name "$I:MSS_INT_F2M" -pin_slices {"[0:0]" "[1:1]" "[2:2]" "[3:3]" "[15:4]"}
+#   [4] ARINC 429 IP: level, IRQSTAT & IRQEN (software enables the RX "FIFO not empty" bits)
+sd_create_pin_slices -sd_name $sd -pin_name "$I:MSS_INT_F2M" -pin_slices {"[0:0]" "[1:1]" "[2:2]" "[3:3]" "[4:4]" "[15:5]"}
 foreach u $uarts n {0 1} t {2 3} {
     sd_instantiate_hdl_module -sd_name $sd -hdl_module_name {uart_rx_irq} \
         -hdl_file {hdl/uart_rx_irq.v} -instance_name "${u}_RXINT"
@@ -252,7 +282,8 @@ foreach u $uarts n {0 1} t {2 3} {
     sd_connect_pins -sd_name $sd -pin_names [qpins "${u}_RXINT:IRQ" "$I:MSS_INT_F2M\[$n:$n\]"]
     sd_connect_pins -sd_name $sd -pin_names [qpins "$u:TXRDY" "$I:MSS_INT_F2M\[$t:$t\]"]
 }
-sd_connect_pins_to_constant -sd_name $sd -pin_names "$I:MSS_INT_F2M\[15:4\]" -value {GND}
+sd_connect_pins -sd_name $sd -pin_names [qpins "A429_IP:IRQ" "$I:MSS_INT_F2M\[4:4\]"]
+sd_connect_pins_to_constant -sd_name $sd -pin_names "$I:MSS_INT_F2M\[15:5\]" -value {GND}
 
 foreach r $rows {
     set port [dict get $r port]
@@ -265,6 +296,8 @@ foreach r $rows {
     } elseif {[regexp {^CoreSPI A429_(\d) (SCK|MOSI|MISO)$} $src -> n sig]} {
         set cp [dict get {SCK SPISCLKO MOSI SPISDO MISO SPISDI} $sig]
         sd_connect_pins -sd_name $sd -pin_names [list $port "SPI_A429_$n:$cp"]
+    } elseif {[regexp {^A429 IP (TX|RX)(\d) (ONE|ZERO|SLP)$} $src -> dir_ ch sig]} {
+        sd_connect_pins -sd_name $sd -pin_names [list $port "A429_IP:${dir_}${ch}_${sig}"]
     } elseif {[regexp {^CoreUARTapb (RS422_\d)$} $src -> ch]} {
         sd_connect_pins -sd_name $sd -pin_names [list $port "UART_$ch:[expr {$dir eq {OUT} ? {TX} : {RX}}]"]
     } elseif {$src eq "const 0"} {

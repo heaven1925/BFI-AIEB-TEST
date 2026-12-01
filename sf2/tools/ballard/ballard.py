@@ -91,18 +91,39 @@ class Ballard:
         bti429.ChConfig(flags, ch, self.hcore)
         bti429.FilterDefault(bti429.MSGCRT429_DEFAULT, ch, self.hcore)
 
-    def schedule(self, ch: int, words, interval_ms: int) -> list:
+    def schedule(self, ch: int, words, interval_ms: int, max_interval_ms: int = 0) -> list:
         """Transmits every word (wire order) periodically on ch: each word once per interval.
-        Returns the message addresses (for update())."""
+        The scheduler may stretch the interval up to max_interval_ms (default: twice the
+        interval). Returns the message addresses (for update() and transmitted())."""
         addrs = [bti429.MsgCreate(bti429.MSGCRT429_DEFAULT, self.hcore) for _ in words]
         lo = max(1, interval_ms)
-        bti429.SchedBuild(addrs, [lo] * len(addrs), [lo * 2] * len(addrs), ch, self.hcore)
+        hi = max(lo, max_interval_ms) if max_interval_ms else lo * 2
+        bti429.SchedBuild(addrs, [lo] * len(addrs), [hi] * len(addrs), ch, self.hcore)
         for addr, w in zip(addrs, words):
             bti429.MsgDataWr(a429.to_ballard(w), addr, self.hcore)
         return addrs
 
     def update(self, addr, word: int) -> None:
         bti429.MsgDataWr(a429.to_ballard(word), addr, self.hcore)
+
+    def transmitted(self, addr) -> bool:
+        """True if the scheduled message was transmitted since the previous call."""
+        return bool(bti429.MsgIsAccessed(addr, self.hcore))
+
+    def set_skip(self, addrs, skip: bool) -> None:
+        """Pauses (skip=True) or resumes scheduled messages without stopping the channel."""
+        for addr in addrs:
+            bti429.MsgSkipWr(skip, addr, self.hcore)
+
+    def async_list(self, ch: int, depth: int = 64):
+        """Creates an asynchronous transmit FIFO on ch for on-demand words (send()). Must be
+        called BEFORE schedule() on the same channel: the schedule gaps are then used to send the
+        queued words. Returns the list address."""
+        return bti429.ListAsyncCreate(bti429.LISTCRT429_FIFO, depth, ch, self.hcore)
+
+    def send(self, listaddr, word: int) -> bool:
+        """Queues one wire-order word for asynchronous transmission. False if the list is full."""
+        return bool(bti429.ListDataWr(a429.to_ballard(word), listaddr, self.hcore))
 
     # ---------------------------------------------------------------- run
     def start(self) -> None:

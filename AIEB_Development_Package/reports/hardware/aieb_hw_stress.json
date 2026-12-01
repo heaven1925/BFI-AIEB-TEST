@@ -1,0 +1,15 @@
+{
+  "elf": "aieb_hw_stress.elf",
+  "date": "2026-12-02 00:20:59",
+  "port": "gdb",
+  "summary": "1 passed, 0 failed, 0 skipped -> PASSED",
+  "results": {
+    "AIEB-TC-0416": {
+      "name": "IP core loopback HS/LS pairs, 100 iterations",
+      "status": "PASS",
+      "detail": [
+        "100 iterations of (16 words HS + 4 words LS) on TX1/TX2 -> RX1/RX2"
+      ]
+    }
+  }
+}

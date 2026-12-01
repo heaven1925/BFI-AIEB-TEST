@@ -1,0 +1,58 @@
+% GENERATED FILE - DO NOT EDIT. Source: fpga/regmap/aieb_fpga_regmap.yaml
+\subsection{FIC\_0 APB address map}
+\begin{longtable}{@{}llll@{}}\toprule
+Slot & Base address & Block & Core \\ \midrule
+0 & \texttt{0x50000000} & RS422\_2\_UART & CoreUARTapb \\
+1 & \texttt{0x50001000} & RS422\_3\_UART & CoreUARTapb \\
+2 & \texttt{0x50002000} & A429\_SPI\_1 & CORESPI \\
+3 & \texttt{0x50003000} & A429\_SPI\_2 & CORESPI \\
+4 & \texttt{0x50004000} & A429\_SPI\_3 & CORESPI \\
+5 & \texttt{0x50005000} & A429\_PL & a429\_apb (a429\_ip\_aieb wrapper) \\
+\bottomrule\end{longtable}
+\subsection{Fabric interrupt lines}
+\begin{longtable}{@{}lp{0.75\linewidth}@{}}\toprule
+MSS\_INT\_F2M & Source \\ \midrule
+0 & RS422\_2 RX (RXRDY level OR error-edge pulse \\
+1 & RS422\_3 RX (RXRDY level OR error-edge pulse \\
+2 & RS422\_2 TX (TXRDY) \\
+3 & RS422\_3 TX (TXRDY) \\
+4 & A429\_PL IRQ (IRQSTAT AND IRQEN \\
+\bottomrule\end{longtable}
+\subsection{A429 IP global registers}
+Window: 4096 bytes, ID = \texttt{0xA4290100}.
+\begin{longtable}{@{}llllp{0.48\linewidth}@{}}\toprule
+Offset & Register & Access & Reset & Fields / description \\ \midrule
+\texttt{+0x000} & ID & RO & \texttt{0xA4290100} & Core identification \\
+\texttt{+0x004} & CTRL & RW & \texttt{0x00000000} & Global control\newline [0] LOOPBACK: 1 = TXn internally connected to RXn; line outputs held at NULL \\
+\texttt{+0x008} & IRQSTAT & RO & -- & Interrupt status (see irq\_bits) \\
+\texttt{+0x00C} & IRQEN & RW & \texttt{0x00000000} & Interrupt enable (same layout as IRQSTAT) \\
+\texttt{+0x010} & SCRATCH & RW & \texttt{0x00000000} & Scratch register for bus tests \\
+\texttt{+0x014} & CFG & RO & -- & Synthesis configuration\newline [3:0] NUM\_TX: Number of transmitters\newline [7:4] NUM\_RX: Number of receivers\newline [11:8] TX\_AW: TX FIFO address width (depth = 2\^{}TX\_AW)\newline [15:12] RX\_AW: RX FIFO address width (depth = 2\^{}RX\_AW) \\
+\bottomrule\end{longtable}
+\subsection{A429 IP transmitter channel registers}
+Channel n base address: \texttt{0x100} + n $\times$ \texttt{0x40}.
+\begin{longtable}{@{}llllp{0.48\linewidth}@{}}\toprule
+Offset & Register & Access & Reset & Fields / description \\ \midrule
+\texttt{+0x000} & CTRL & RW & \texttt{0x00000000} & Transmitter control\newline [0] EN: 1 = transmitter enabled\newline [1] HS: 1 = 100 kbit/s, 0 = 12.5 kbit/s; drives the HI-8596 SLP pin\newline [2] PAR: 1 = core replaces bit 32 with odd parity\newline [3] CLR (SC): 1 = empty the TX FIFO (reads back 0)\newline [4] HIZ: 1 = Hi-Z when idle (not used on the AIEB) \\
+\texttt{+0x004} & STAT & RO & -- & Transmitter status\newline [0] EMPTY: TX FIFO empty\newline [1] FULL: TX FIFO full\newline [2] BUSY: Word being shifted out\newline [8] OVF (W1C): Sticky: DATA written while FIFO full\newline [31:16] COUNT: Words in the TX FIFO \\
+\texttt{+0x008} & DATA & WO & -- & Write: queue one wire-order word \\
+\texttt{+0x00C} & GAP & RW & \texttt{0x00000004} & Inter-word gap in bit times\newline [7:0] GAP: Gap in bit times (driver minimum 4) \\
+\bottomrule\end{longtable}
+\subsection{A429 IP receiver channel registers}
+Channel n base address: \texttt{0x200} + n $\times$ \texttt{0x40}.
+\begin{longtable}{@{}llllp{0.48\linewidth}@{}}\toprule
+Offset & Register & Access & Reset & Fields / description \\ \midrule
+\texttt{+0x000} & CTRL & RW & \texttt{0x00000000} & Receiver control\newline [0] EN: 1 = receiver enabled\newline [1] HS: 1 = 100 kbit/s, 0 = 12.5 kbit/s\newline [2] PAR: 1 = drop words with even parity and set STAT.PERR\newline [3] CLR (SC): 1 = empty the RX FIFO (reads back 0)\newline [4] LFLT: 1 = label filter enabled (LBL0..7) \\
+\texttt{+0x004} & STAT & RO & -- & Receiver status\newline [0] EMPTY: RX FIFO empty\newline [1] FULL: RX FIFO full\newline [8] OVF (W1C): Sticky: word lost, FIFO full\newline [9] PERR (W1C): Sticky: parity error (PAR = 1)\newline [10] FERR (W1C): Sticky: frame error (bit timing / length)\newline [31:16] COUNT: Words in the RX FIFO \\
+\texttt{+0x008} & DATA & RC & -- & Read: pop one wire-order word \\
+\texttt{+0x010} & LBL0 & RW & -- & Label filter bits 0..31 (index = wire-order low byte) \\
+\texttt{+0x02C} & LBL7 & RW & -- & Label filter bits 224..255 (LBL1..LBL6 at +0x14..+0x28) \\
+\bottomrule\end{longtable}
+\subsection{A429 IP interrupt status bits}
+\begin{longtable}{@{}llp{0.6\linewidth}@{}}\toprule
+Bit & Name & Description \\ \midrule
+0 + n & RX\_DATA & RX n FIFO not empty (level) \\
+8 + n & RX\_ERR & RX n OVF | PERR | FERR \\
+16 + n & TX\_IDLE & TX n FIFO empty and not busy \\
+24 + n & TX\_OVF & TX n overflow \\
+\bottomrule\end{longtable}

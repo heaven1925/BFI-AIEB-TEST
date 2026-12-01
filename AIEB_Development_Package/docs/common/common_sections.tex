@@ -1,0 +1,49 @@
+% Sections shared by every document (included with \input{../common/common_sections}).
+\section*{Revision history}
+\begin{tabular}{@{}llp{0.62\linewidth}@{}}\toprule
+Version & Date & Description \\ \midrule
+1.0.0 & 2026-12-01 & First release of the AIEB Software \& FPGA Development Package, derived from the
+hardware-validated baseline project (FPGA design signature 6B0EDA7A). \\ \bottomrule
+\end{tabular}
+
+\section*{Applicable documents}
+\begin{tabular}{@{}lp{0.75\linewidth}@{}}\toprule
+ID & Document \\ \midrule
+{[A1]} & AIEB-SRS AIEB HAL Software Requirements Specification \\
+{[A2]} & AIEB-FRS AIEB FPGA Functional Requirements Specification \\
+{[A3]} & AIEB-HSI AIEB Hardware-Software Interface Specification \\
+{[A4]} & AIEB-SDD AIEB HAL Software Design Description \\
+{[A5]} & AIEB-STS AIEB Software Test Specification \\
+{[A6]} & AIEB-TRACE AIEB Traceability Matrix \\ \bottomrule
+\end{tabular}
+
+\section*{Reference documents}
+\begin{tabular}{@{}lp{0.75\linewidth}@{}}\toprule
+ID & Document \\ \midrule
+{[R1]} & Holt Integrated Circuits, HI-3593 data sheet DS3593 Rev.\ E (3.3 V ARINC 429 transceiver with SPI) \\
+{[R2]} & ARINC Specification 429 (Mark 33 Digital Information Transfer System) \\
+{[R3]} & 5001-K-AIEB Connector Pin Selection (AIEB pin selection document) \\
+{[R4]} & Microchip SmartFusion2 SoC FPGA documentation; M2S090TS-EVAL-KIT user guide \\
+{[R5]} & Microchip CoreUARTapb and CORESPI handbooks (Libero SoC 2025.2 IP catalogue) \\
+{[R6]} & Holt HI-8596 / HI-8591 data sheets (ARINC 429 line driver / line receiver) \\
+{[R7]} & Validated baseline: BFI-AIEB-SF2-TEST, snapshot AIEB\_SF2\_baseline\_2026-12-01.zip, docs/baseline/BASELINE\_MANIFEST.json \\
+{[R8]} & ARINC 429 IP core sources (user IP, fpga/rtl/a429\_ipcore, entity a429\_apb) and testbenches \\ \bottomrule
+\end{tabular}
+
+\section*{Definitions and abbreviations}
+\begin{longtable}{@{}lp{0.78\linewidth}@{}}\toprule
+Term & Definition \\ \midrule
+AIEB & Avionics Interface Extension Board \\
+APB & AMBA Advanced Peripheral Bus (FIC\_0 APB3 in the FPGA) \\
+FIC & Fabric Interface Controller of the SmartFusion2 MSS \\
+HAL & Hardware Abstraction Layer (this package: AIEB\_HAL\_*) \\
+IP core & The ARINC 429 IP core in the FPGA fabric (entity a429\_apb) \\
+LLR & Low-level requirement \\
+MSS & Microcontroller Subsystem (ARM Cortex-M3) of the SmartFusion2 \\
+NULL & ARINC 429 line state between bits and words (both line-driver inputs low) \\
+PL & Programmable logic (FPGA fabric); ``PL ARINC 429'' = the IP core path \\
+SPI ARINC 429 & The HI-3593 path (SPI-connected transceivers) \\
+RE / EXT / DES & Requirement origin: reverse-engineered from the validated baseline / external document / design decision \\
+T / A / I / D & Verification method: test / analysis / inspection / demonstration \\
+Wire order & 32-bit word layout with uint32 bit n-1 = ARINC bit n, label in bits 7..0 in transmission order \\ \bottomrule
+\end{longtable}

@@ -1,0 +1,21 @@
+init=1
+push 0=1 count=1
+push 1=1 count=2
+push 2=1 count=3
+push 3=1 count=4
+push 4=1 count=5
+push 5=1 count=6
+push 6=1 count=7
+push 7=1 count=8
+push 8=0 count=8
+push 9=0 count=8
+push 10=0 count=8
+pop 0
+pop 1
+pop 2
+pop 3
+pop 4
+pop 5
+pop 6
+pop 7
+dropped=3

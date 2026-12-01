@@ -2,6 +2,7 @@
 #include "board.h"
 #include "board_sf2.h"
 #include "console/console.h"
+#include "a429ip_tests.h"
 #include "hi3593_tests.h"
 #include "lib_tests.h"
 #include "rs422_tests.h"
@@ -116,6 +117,26 @@ static void plan_a429(tk_summary_t *sum)
     tk_run_suite("HI-3593 (ARINC 429)", cases, n, sum);
 }
 
+/* ------------------------------------------------------------------ ARINC 429 IP core */
+/* FPGA ARINC 429 IP (HI-8596 / HI-8591 path): internal tests only, no cable needed. The line
+ * outputs stay at NULL during the internal loopback. */
+static void plan_a429ip(tk_summary_t *sum)
+{
+    static a429ip_fixture_t fx;
+    fx = (a429ip_fixture_t){ board_a429ip(), BOARD_A429IP_TX_COUNT, BOARD_A429IP_RX_COUNT,
+                             { board_a429ip_rxq(0), board_a429ip_rxq(1), 0, 0 },
+                             board_a429ip_rx_irq, false };
+    static const tk_case_t cases[] = {
+        { "A429 IP presence (ID, CFG, SCRATCH)", a429ip_test_presence, &fx },
+        { "A429 IP internal loopback (TX1->RX1, TX2->RX2, 100k + 12.5k, timing)", a429ip_test_loopback, &fx },
+        { "A429 IP parity check (PERR, software parity)", a429ip_test_parity, &fx },
+        { "A429 IP label filter", a429ip_test_label_filter, &fx },
+        { "A429 IP TX FIFO depth / full", a429ip_test_tx_fifo, &fx },
+        { "A429 IP interrupt-driven RX (MSS_INT_F2M[4] -> queues)", a429ip_test_irq_rx, &fx },
+    };
+    tk_run_suite("ARINC 429 IP core (FPGA, HI-8596 / HI-8591 path)", cases, TK_COUNT(cases), sum);
+}
+
 /* ------------------------------------------------------------------ RS-422 */
 static void plan_rs422(tk_summary_t *sum)
 {
@@ -185,6 +206,9 @@ tk_summary_t test_plan_run(test_plan_t plan)
     }
     if (plan == PLAN_ALL || plan == PLAN_A429) {
         plan_a429(&sum);
+    }
+    if (plan == PLAN_ALL || plan == PLAN_A429IP) {
+        plan_a429ip(&sum);
     }
     if (plan == PLAN_ALL || plan == PLAN_RS422) {
         plan_rs422(&sum);

@@ -71,7 +71,9 @@ Her HI-3593'ün kendi TMUX1574 anahtarı ve kendi P18/P19 jumper'ı vardır. Ayr
 
 | Yol | İçerik |
 |---|---|
-| [sf2/](sf2/) | Aynı testlerin SmartFusion2 (M2S090TS kit, MSS Cortex-M3) sürümü: Libero Tcl ile FPGA tasarımı, modüler firmware, kesmeli HI-3593/RS-422 alımı. Bkz. [sf2/README.md](sf2/README.md) |
+| [sf2/](sf2/) | Aynı testlerin SmartFusion2 (M2S090TS kit, MSS Cortex-M3) sürümü: Libero Tcl ile FPGA tasarımı, modüler firmware, kesmeli HI-3593/RS-422 alımı, FPGA ARINC 429 IP core (HI-8596/HI-8591), Ballard USB 429 testleri. Donanımda doğrulanmış baseline (bitstream 6B0EDA7A). Bkz. [sf2/README.md](sf2/README.md) |
+| [AIEB_Development_Package/](AIEB_Development_Package/) | sf2 baseline'ından türetilen yeniden kullanılabilir geliştirme paketi (v1.1.0): AIEB HAL ve sade arayüz `BFI_AIEB_HAL_*`, requirements (YAML), CUnit testleri, traceability, LaTeX dokümanlar, CI, release. Bu depoda baseline yolu `sf2/`: `python scripts/ci.py --baseline ../sf2`, `python scripts/import_vendor_platform.py --from-baseline ../sf2`. Bkz. [README](AIEB_Development_Package/README.md), [GUIDE](AIEB_Development_Package/GUIDE.md) |
+| [BFI-AIEB-EXAMPLE/](BFI-AIEB-EXAMPLE/) | Paketi alt proje olarak kullanan bağımsız SmartFusion2 uygulaması: tüm kart fonksiyonlarının (HI-3593 ×3, ARINC 429 IP core, RS-422 ×2) örnekleri. Bkz. [README](BFI-AIEB-EXAMPLE/README.md) |
 | [firmware/aieb_test/](firmware/aieb_test/) | Asıl test yazılımı (CubeMX + CMake, HAL) |
 | [firmware/aieb_test/App/](firmware/aieb_test/App/) | Test kodu; CubeMX yeniden üretse de korunur |
 | [firmware/rs422-loopback/](firmware/rs422-loopback/) | RS-422 öz-loopback testinin geçtiği andaki arşiv kopyası |

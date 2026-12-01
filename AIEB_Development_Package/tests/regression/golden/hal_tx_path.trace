@@ -1,0 +1,132 @@
+send 0 spi=1 pl=1
+send 1 spi=1 pl=1
+send 2 spi=1 pl=1
+send 3 spi=1 pl=1
+send 4 spi=1 pl=1
+send 5 spi=1 pl=1
+send 6 spi=1 pl=1
+send 7 spi=1 pl=1
+send 8 spi=1 pl=1
+send 9 spi=1 pl=1
+send 10 spi=1 pl=1
+send 11 spi=1 pl=1
+send 12 spi=1 pl=1
+send 13 spi=1 pl=1
+send 14 spi=1 pl=1
+send 15 spi=1 pl=1
+send 16 spi=1 pl=1
+send 17 spi=1 pl=1
+send 18 spi=1 pl=1
+send 19 spi=1 pl=1
+send 20 spi=1 pl=1
+send 21 spi=1 pl=1
+send 22 spi=1 pl=1
+send 23 spi=1 pl=1
+send 24 spi=1 pl=1
+send 25 spi=1 pl=1
+send 26 spi=1 pl=1
+send 27 spi=1 pl=1
+send 28 spi=1 pl=1
+send 29 spi=1 pl=1
+send 30 spi=1 pl=1
+send 31 spi=1 pl=1
+send 32 spi=0 pl=0
+send 33 spi=0 pl=0
+spi1 op=80 01
+spi1 op=0C E0 00 00 81
+spi1 op=80 00
+spi1 op=0C 60 00 04 81
+spi1 op=80 00
+spi1 op=0C 60 00 08 81
+spi1 op=80 00
+spi1 op=0C E0 00 0C 81
+spi1 op=80 00
+spi1 op=0C 60 00 10 81
+spi1 op=80 00
+spi1 op=0C E0 00 14 81
+spi1 op=80 00
+spi1 op=0C E0 00 18 81
+spi1 op=80 00
+spi1 op=0C 60 00 1C 81
+spi1 op=80 00
+spi1 op=0C 60 00 20 81
+spi1 op=80 00
+spi1 op=0C E0 00 24 81
+spi1 op=80 00
+spi1 op=0C E0 00 28 81
+spi1 op=80 00
+spi1 op=0C 60 00 2C 81
+spi1 op=80 00
+spi1 op=0C E0 00 30 81
+spi1 op=80 00
+spi1 op=0C 60 00 34 81
+spi1 op=80 00
+spi1 op=0C 60 00 38 81
+spi1 op=80 00
+spi1 op=0C E0 00 3C 81
+spi1 op=80 02
+spi1 op=0C 60 00 40 81
+spi1 op=80 02
+spi1 op=0C E0 00 44 81
+spi1 op=80 02
+spi1 op=0C E0 00 48 81
+spi1 op=80 02
+spi1 op=0C 60 00 4C 81
+spi1 op=80 02
+spi1 op=0C E0 00 50 81
+spi1 op=80 02
+spi1 op=0C 60 00 54 81
+spi1 op=80 02
+spi1 op=0C 60 00 58 81
+spi1 op=80 02
+spi1 op=0C E0 00 5C 81
+spi1 op=80 02
+spi1 op=0C E0 00 60 81
+spi1 op=80 02
+spi1 op=0C 60 00 64 81
+spi1 op=80 02
+spi1 op=0C 60 00 68 81
+spi1 op=80 02
+spi1 op=0C E0 00 6C 81
+spi1 op=80 02
+spi1 op=0C 60 00 70 81
+spi1 op=80 02
+spi1 op=0C E0 00 74 81
+spi1 op=80 02
+spi1 op=0C E0 00 78 81
+spi1 op=80 02
+spi1 op=0C 60 00 7C 81
+spi1 op=80 06
+spi1 op=80 06
+ip W 108 E0000081
+ip W 108 60000481
+ip W 108 60000881
+ip W 108 E0000C81
+ip W 108 60001081
+ip W 108 E0001481
+ip W 108 E0001881
+ip W 108 60001C81
+ip W 108 60002081
+ip W 108 E0002481
+ip W 108 E0002881
+ip W 108 60002C81
+ip W 108 E0003081
+ip W 108 60003481
+ip W 108 60003881
+ip W 108 E0003C81
+ip W 108 60004081
+ip W 108 E0004481
+ip W 108 E0004881
+ip W 108 60004C81
+ip W 108 E0005081
+ip W 108 60005481
+ip W 108 60005881
+ip W 108 E0005C81
+ip W 108 E0006081
+ip W 108 60006481
+ip W 108 60006881
+ip W 108 E0006C81
+ip W 108 60007081
+ip W 108 E0007481
+ip W 108 E0007881
+ip W 108 60007C81

@@ -1,0 +1,1997 @@
+% GENERATED - do not edit
+\subsection{Host-based unit tests}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0001} label bit reversal} \\ \midrule
+Test objective & label bit reversal \\
+Requirements & AIEB-SW-REQ-0131, AIEB-LLR-0010 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c :: tc\_\allowbreak{}0001\_\allowbreak{}reverse8 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c::tc\_\allowbreak{}0001\_\allowbreak{}reverse8 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0002} label field encode/decode} \\ \midrule
+Test objective & label field encode/decode \\
+Requirements & AIEB-SW-REQ-0131, AIEB-SW-REQ-0134 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c :: tc\_\allowbreak{}0002\_\allowbreak{}label\_\allowbreak{}fields \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c::tc\_\allowbreak{}0002\_\allowbreak{}label\_\allowbreak{}fields \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0003} SDI, data and SSM fields} \\ \midrule
+Test objective & SDI, data and SSM fields \\
+Requirements & AIEB-SW-REQ-0134 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c :: tc\_\allowbreak{}0003\_\allowbreak{}sdi\_\allowbreak{}data\_\allowbreak{}ssm\_\allowbreak{}fields \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c::tc\_\allowbreak{}0003\_\allowbreak{}sdi\_\allowbreak{}data\_\allowbreak{}ssm\_\allowbreak{}fields \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0004} word build with odd parity} \\ \midrule
+Test objective & word build with odd parity \\
+Requirements & AIEB-SW-REQ-0130, AIEB-LLR-0011 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c :: tc\_\allowbreak{}0004\_\allowbreak{}make\_\allowbreak{}odd\_\allowbreak{}parity \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c::tc\_\allowbreak{}0004\_\allowbreak{}make\_\allowbreak{}odd\_\allowbreak{}parity \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0005} BNR encode/decode} \\ \midrule
+Test objective & BNR encode/decode \\
+Requirements & AIEB-SW-REQ-0132 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c :: tc\_\allowbreak{}0005\_\allowbreak{}bnr \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c::tc\_\allowbreak{}0005\_\allowbreak{}bnr \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0006} BCD encode/decode} \\ \midrule
+Test objective & BCD encode/decode \\
+Requirements & AIEB-SW-REQ-0133 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c :: tc\_\allowbreak{}0006\_\allowbreak{}bcd \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429\_\allowbreak{}word.\allowbreak{}c::tc\_\allowbreak{}0006\_\allowbreak{}bcd \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0020} ring buffer init validation} \\ \midrule
+Test objective & ring buffer init validation \\
+Requirements & AIEB-LLR-0020 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}ringbuf.\allowbreak{}c :: tc\_\allowbreak{}0020\_\allowbreak{}init\_\allowbreak{}validation \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}ringbuf.\allowbreak{}c::tc\_\allowbreak{}0020\_\allowbreak{}init\_\allowbreak{}validation \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0021} ring buffer FIFO order across wrap} \\ \midrule
+Test objective & ring buffer FIFO order across wrap \\
+Requirements & AIEB-LLR-0021, AIEB-SW-REQ-0140 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}ringbuf.\allowbreak{}c :: tc\_\allowbreak{}0021\_\allowbreak{}fifo\_\allowbreak{}order\_\allowbreak{}and\_\allowbreak{}wrap \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}ringbuf.\allowbreak{}c::tc\_\allowbreak{}0021\_\allowbreak{}fifo\_\allowbreak{}order\_\allowbreak{}and\_\allowbreak{}wrap \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0022} ring buffer overflow drops newest and counts} \\ \midrule
+Test objective & ring buffer overflow drops newest and counts \\
+Requirements & AIEB-LLR-0022 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}ringbuf.\allowbreak{}c :: tc\_\allowbreak{}0022\_\allowbreak{}overflow\_\allowbreak{}counts\_\allowbreak{}drop \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}ringbuf.\allowbreak{}c::tc\_\allowbreak{}0022\_\allowbreak{}overflow\_\allowbreak{}counts\_\allowbreak{}drop \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0023} ring buffer byte bulk transfer} \\ \midrule
+Test objective & ring buffer byte bulk transfer \\
+Requirements & AIEB-LLR-0023 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}ringbuf.\allowbreak{}c :: tc\_\allowbreak{}0023\_\allowbreak{}byte\_\allowbreak{}bulk \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}ringbuf.\allowbreak{}c::tc\_\allowbreak{}0023\_\allowbreak{}byte\_\allowbreak{}bulk \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0030} HI-3593 command and register frames} \\ \midrule
+Test objective & HI-3593 command and register frames \\
+Requirements & AIEB-LLR-0030 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c :: tc\_\allowbreak{}0030\_\allowbreak{}command\_\allowbreak{}and\_\allowbreak{}register\_\allowbreak{}frames \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c::tc\_\allowbreak{}0030\_\allowbreak{}command\_\allowbreak{}and\_\allowbreak{}register\_\allowbreak{}frames \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0031} HI-3593 write rejects bad length} \\ \midrule
+Test objective & HI-3593 write rejects bad length \\
+Requirements & AIEB-LLR-0031 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c :: tc\_\allowbreak{}0031\_\allowbreak{}write\_\allowbreak{}rejects\_\allowbreak{}bad\_\allowbreak{}length \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c::tc\_\allowbreak{}0031\_\allowbreak{}write\_\allowbreak{}rejects\_\allowbreak{}bad\_\allowbreak{}length \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0032} HI-3593 configure register sequence} \\ \midrule
+Test objective & HI-3593 configure register sequence \\
+Requirements & AIEB-LLR-0032, AIEB-SW-REQ-0051 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c :: tc\_\allowbreak{}0032\_\allowbreak{}configure\_\allowbreak{}sequence \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c::tc\_\allowbreak{}0032\_\allowbreak{}configure\_\allowbreak{}sequence \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0033} HI-3593 configure detects absent/stuck/bus faults} \\ \midrule
+Test objective & HI-3593 configure detects absent/stuck/bus faults \\
+Requirements & AIEB-LLR-0032, AIEB-SW-REQ-0052 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c :: tc\_\allowbreak{}0033\_\allowbreak{}configure\_\allowbreak{}detects\_\allowbreak{}faults \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c::tc\_\allowbreak{}0033\_\allowbreak{}configure\_\allowbreak{}detects\_\allowbreak{}faults \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0034} HI-3593 TX FIFO load byte order and send} \\ \midrule
+Test objective & HI-3593 TX FIFO load byte order and send \\
+Requirements & AIEB-LLR-0033, AIEB-IF-REQ-0004 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c :: tc\_\allowbreak{}0034\_\allowbreak{}tx\_\allowbreak{}load\_\allowbreak{}byte\_\allowbreak{}order \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c::tc\_\allowbreak{}0034\_\allowbreak{}tx\_\allowbreak{}load\_\allowbreak{}byte\_\allowbreak{}order \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0035} HI-3593 RX FIFO read} \\ \midrule
+Test objective & HI-3593 RX FIFO read \\
+Requirements & AIEB-LLR-0034 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c :: tc\_\allowbreak{}0035\_\allowbreak{}rx\_\allowbreak{}read \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c::tc\_\allowbreak{}0035\_\allowbreak{}rx\_\allowbreak{}read \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0036} HI-3593 master reset pulse} \\ \midrule
+Test objective & HI-3593 master reset pulse \\
+Requirements & AIEB-LLR-0035, AIEB-SW-REQ-0050 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c :: tc\_\allowbreak{}0036\_\allowbreak{}master\_\allowbreak{}reset\_\allowbreak{}pulse \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c::tc\_\allowbreak{}0036\_\allowbreak{}master\_\allowbreak{}reset\_\allowbreak{}pulse \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0037} HI-3593 SELFTEST loopback (model)} \\ \midrule
+Test objective & HI-3593 SELFTEST loopback (model) \\
+Requirements & AIEB-LLR-0036 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c :: tc\_\allowbreak{}0037\_\allowbreak{}selftest\_\allowbreak{}model\_\allowbreak{}loopback \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}hi3593.\allowbreak{}c::tc\_\allowbreak{}0037\_\allowbreak{}selftest\_\allowbreak{}model\_\allowbreak{}loopback \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0050} IP core identification and configuration} \\ \midrule
+Test objective & IP core identification and configuration \\
+Requirements & AIEB-LLR-0040, AIEB-SW-REQ-0070 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c :: tc\_\allowbreak{}0050\_\allowbreak{}identification \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c::tc\_\allowbreak{}0050\_\allowbreak{}identification \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0051} IP core reset state} \\ \midrule
+Test objective & IP core reset state \\
+Requirements & AIEB-LLR-0041, AIEB-SW-REQ-0071 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c :: tc\_\allowbreak{}0051\_\allowbreak{}reset\_\allowbreak{}state \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c::tc\_\allowbreak{}0051\_\allowbreak{}reset\_\allowbreak{}state \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0052} IP core TX enable/write/disable} \\ \midrule
+Test objective & IP core TX enable/write/disable \\
+Requirements & AIEB-LLR-0042 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c :: tc\_\allowbreak{}0052\_\allowbreak{}tx\_\allowbreak{}enable\_\allowbreak{}write\_\allowbreak{}disable \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c::tc\_\allowbreak{}0052\_\allowbreak{}tx\_\allowbreak{}enable\_\allowbreak{}write\_\allowbreak{}disable \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0053} IP core TX FIFO full not written} \\ \midrule
+Test objective & IP core TX FIFO full not written \\
+Requirements & AIEB-LLR-0043 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c :: tc\_\allowbreak{}0053\_\allowbreak{}tx\_\allowbreak{}full\_\allowbreak{}not\_\allowbreak{}written \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c::tc\_\allowbreak{}0053\_\allowbreak{}tx\_\allowbreak{}full\_\allowbreak{}not\_\allowbreak{}written \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0054} IP core RX enable/read/sticky errors} \\ \midrule
+Test objective & IP core RX enable/read/sticky errors \\
+Requirements & AIEB-LLR-0044 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c :: tc\_\allowbreak{}0054\_\allowbreak{}rx\_\allowbreak{}enable\_\allowbreak{}read\_\allowbreak{}errors \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c::tc\_\allowbreak{}0054\_\allowbreak{}rx\_\allowbreak{}enable\_\allowbreak{}read\_\allowbreak{}errors \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0055} IP core label filter} \\ \midrule
+Test objective & IP core label filter \\
+Requirements & AIEB-LLR-0045, AIEB-SW-REQ-0040 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c :: tc\_\allowbreak{}0055\_\allowbreak{}label\_\allowbreak{}filter \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c::tc\_\allowbreak{}0055\_\allowbreak{}label\_\allowbreak{}filter \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0056} IP core internal loopback and interrupt} \\ \midrule
+Test objective & IP core internal loopback and interrupt \\
+Requirements & AIEB-LLR-0046 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c :: tc\_\allowbreak{}0056\_\allowbreak{}loopback\_\allowbreak{}and\_\allowbreak{}irq \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}a429ip.\allowbreak{}c::tc\_\allowbreak{}0056\_\allowbreak{}loopback\_\allowbreak{}and\_\allowbreak{}irq \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0070} HI-3593 receive queue service is bounded} \\ \midrule
+Test objective & HI-3593 receive queue service is bounded \\
+Requirements & AIEB-LLR-0050, AIEB-SW-REQ-0058 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}rxq.\allowbreak{}c :: tc\_\allowbreak{}0070\_\allowbreak{}hi3593\_\allowbreak{}rxq\_\allowbreak{}service\_\allowbreak{}bounded \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}rxq.\allowbreak{}c::tc\_\allowbreak{}0070\_\allowbreak{}hi3593\_\allowbreak{}rxq\_\allowbreak{}service\_\allowbreak{}bounded \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0071} HI-3593 receive queue overflow counted} \\ \midrule
+Test objective & HI-3593 receive queue overflow counted \\
+Requirements & AIEB-LLR-0050, AIEB-SW-REQ-0029 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}rxq.\allowbreak{}c :: tc\_\allowbreak{}0071\_\allowbreak{}hi3593\_\allowbreak{}rxq\_\allowbreak{}overflow \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}rxq.\allowbreak{}c::tc\_\allowbreak{}0071\_\allowbreak{}hi3593\_\allowbreak{}rxq\_\allowbreak{}overflow \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0072} IP core receive queue service and error counters} \\ \midrule
+Test objective & IP core receive queue service and error counters \\
+Requirements & AIEB-LLR-0051, AIEB-SW-REQ-0076, AIEB-SW-REQ-0077 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}rxq.\allowbreak{}c :: tc\_\allowbreak{}0072\_\allowbreak{}a429ip\_\allowbreak{}rxq\_\allowbreak{}service \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}rxq.\allowbreak{}c::tc\_\allowbreak{}0072\_\allowbreak{}a429ip\_\allowbreak{}rxq\_\allowbreak{}service \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0073} IP core receive queue hardware overflow} \\ \midrule
+Test objective & IP core receive queue hardware overflow \\
+Requirements & AIEB-LLR-0051 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}rxq.\allowbreak{}c :: tc\_\allowbreak{}0073\_\allowbreak{}a429ip\_\allowbreak{}rxq\_\allowbreak{}hw\_\allowbreak{}overflow \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}rxq.\allowbreak{}c::tc\_\allowbreak{}0073\_\allowbreak{}a429ip\_\allowbreak{}rxq\_\allowbreak{}hw\_\allowbreak{}overflow \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0080} SPI device transaction helper} \\ \midrule
+Test objective & SPI device transaction helper \\
+Requirements & AIEB-LLR-0060 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c :: tc\_\allowbreak{}0080\_\allowbreak{}spi\_\allowbreak{}write\_\allowbreak{}read \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c::tc\_\allowbreak{}0080\_\allowbreak{}spi\_\allowbreak{}write\_\allowbreak{}read \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0081} serial write-all and flush helpers} \\ \midrule
+Test objective & serial write-all and flush helpers \\
+Requirements & AIEB-LLR-0061, AIEB-LLR-0062 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c :: tc\_\allowbreak{}0081\_\allowbreak{}serial\_\allowbreak{}helpers \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c::tc\_\allowbreak{}0081\_\allowbreak{}serial\_\allowbreak{}helpers \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0082} console formatter} \\ \midrule
+Test objective & console formatter \\
+Requirements & AIEB-SW-REQ-0150 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c :: tc\_\allowbreak{}0082\_\allowbreak{}console\_\allowbreak{}format \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c::tc\_\allowbreak{}0082\_\allowbreak{}console\_\allowbreak{}format \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0083} console tee: console output copied to RAM} \\ \midrule
+Test objective & console tee: console output copied to RAM \\
+Requirements & AIEB-SW-REQ-0151 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c :: tc\_\allowbreak{}0083\_\allowbreak{}console\_\allowbreak{}tee \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c::tc\_\allowbreak{}0083\_\allowbreak{}console\_\allowbreak{}tee \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0084} console formatting into a buffer} \\ \midrule
+Test objective & console formatting into a buffer \\
+Requirements & AIEB-SW-REQ-0179 \\
+Verification level & Unit \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c :: tc\_\allowbreak{}0084\_\allowbreak{}console\_\allowbreak{}vsnprintf \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}unit/\allowbreak{}test\_\allowbreak{}io\_\allowbreak{}console.\allowbreak{}c::tc\_\allowbreak{}0084\_\allowbreak{}console\_\allowbreak{}vsnprintf \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\subsection{Software integration tests (host)}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0100} HAL init/deinit life cycle} \\ \midrule
+Test objective & HAL init/deinit life cycle \\
+Requirements & AIEB-IF-REQ-0001, AIEB-SW-REQ-0001, AIEB-SW-REQ-0002, AIEB-SW-REQ-0003, AIEB-SW-REQ-0004 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0100\_\allowbreak{}init\_\allowbreak{}life\_\allowbreak{}cycle \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0100\_\allowbreak{}init\_\allowbreak{}life\_\allowbreak{}cycle \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0101} every operation rejected before init} \\ \midrule
+Test objective & every operation rejected before init \\
+Requirements & AIEB-SW-REQ-0004 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0101\_\allowbreak{}calls\_\allowbreak{}before\_\allowbreak{}init \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0101\_\allowbreak{}calls\_\allowbreak{}before\_\allowbreak{}init \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0102} deinit closes channels and releases interrupts} \\ \midrule
+Test objective & deinit closes channels and releases interrupts \\
+Requirements & AIEB-SW-REQ-0005, AIEB-SW-REQ-0006 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0102\_\allowbreak{}deinit\_\allowbreak{}closes\_\allowbreak{}everything \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0102\_\allowbreak{}deinit\_\allowbreak{}closes\_\allowbreak{}everything \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0103} version string and status names} \\ \midrule
+Test objective & version string and status names \\
+Requirements & AIEB-SW-REQ-0007, AIEB-SW-REQ-0008 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0103\_\allowbreak{}version\_\allowbreak{}and\_\allowbreak{}status\_\allowbreak{}names \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0103\_\allowbreak{}version\_\allowbreak{}and\_\allowbreak{}status\_\allowbreak{}names \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0104} port validation} \\ \midrule
+Test objective & port validation \\
+Requirements & AIEB-SW-REQ-0009 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0104\_\allowbreak{}port\_\allowbreak{}validation \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0104\_\allowbreak{}port\_\allowbreak{}validation \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0105} port without devices} \\ \midrule
+Test objective & port without devices \\
+Requirements & AIEB-SW-REQ-0017, AIEB-SW-REQ-0081, AIEB-SW-REQ-0116 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0105\_\allowbreak{}empty\_\allowbreak{}port \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0105\_\allowbreak{}empty\_\allowbreak{}port \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0106} invalid channel and device identifiers} \\ \midrule
+Test objective & invalid channel and device identifiers \\
+Requirements & AIEB-SW-REQ-0012, AIEB-SW-REQ-0013, AIEB-SW-REQ-0034, AIEB-SW-REQ-0101 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0106\_\allowbreak{}invalid\_\allowbreak{}identifiers \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0106\_\allowbreak{}invalid\_\allowbreak{}identifiers \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0107} invalid configuration arguments} \\ \midrule
+Test objective & invalid configuration arguments \\
+Requirements & AIEB-SW-REQ-0014, AIEB-SW-REQ-0015, AIEB-SW-REQ-0027, AIEB-SW-REQ-0044 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0107\_\allowbreak{}invalid\_\allowbreak{}arguments \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0107\_\allowbreak{}invalid\_\allowbreak{}arguments \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0108} channel open/close state machine} \\ \midrule
+Test objective & channel open/close state machine \\
+Requirements & AIEB-LLR-0070, AIEB-SW-REQ-0016, AIEB-SW-REQ-0018, AIEB-SW-REQ-0026, AIEB-SW-REQ-0038 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0108\_\allowbreak{}open\_\allowbreak{}close\_\allowbreak{}state \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0108\_\allowbreak{}open\_\allowbreak{}close\_\allowbreak{}state \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0109} device information and capabilities} \\ \midrule
+Test objective & device information and capabilities \\
+Requirements & AIEB-SW-REQ-0035, AIEB-SW-REQ-0080 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c :: tc\_\allowbreak{}0109\_\allowbreak{}device\_\allowbreak{}info \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}core.\allowbreak{}c::tc\_\allowbreak{}0109\_\allowbreak{}device\_\allowbreak{}info \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0120} SPI init: master reset and device configuration} \\ \midrule
+Test objective & SPI init: master reset and device configuration \\
+Requirements & AIEB-SW-REQ-0050, AIEB-SW-REQ-0051 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0120\_\allowbreak{}init\_\allowbreak{}configures\_\allowbreak{}devices \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0120\_\allowbreak{}init\_\allowbreak{}configures\_\allowbreak{}devices \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0121} SPI init: absent and faulty devices} \\ \midrule
+Test objective & SPI init: absent and faulty devices \\
+Requirements & AIEB-SW-REQ-0052, AIEB-SW-REQ-0017 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0121\_\allowbreak{}absent\_\allowbreak{}and\_\allowbreak{}faulty\_\allowbreak{}devices \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0121\_\allowbreak{}absent\_\allowbreak{}and\_\allowbreak{}faulty\_\allowbreak{}devices \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0122} SPI tx\_open register value and verification} \\ \midrule
+Test objective & SPI tx\_open register value and verification \\
+Requirements & AIEB-SW-REQ-0053, AIEB-SW-REQ-0055, AIEB-SW-REQ-0057 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0122\_\allowbreak{}tx\_\allowbreak{}open\_\allowbreak{}register\_\allowbreak{}value \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0122\_\allowbreak{}tx\_\allowbreak{}open\_\allowbreak{}register\_\allowbreak{}value \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0123} SPI fixed inter-word gap} \\ \midrule
+Test objective & SPI fixed inter-word gap \\
+Requirements & AIEB-SW-REQ-0045 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0123\_\allowbreak{}gap\_\allowbreak{}not\_\allowbreak{}configurable \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0123\_\allowbreak{}gap\_\allowbreak{}not\_\allowbreak{}configurable \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0124} SPI transmit word unchanged} \\ \midrule
+Test objective & SPI transmit word unchanged \\
+Requirements & AIEB-IF-REQ-0003, AIEB-SW-REQ-0019, AIEB-SW-REQ-0021, AIEB-SW-REQ-0031, AIEB-SW-REQ-0056 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0124\_\allowbreak{}transmit\_\allowbreak{}word\_\allowbreak{}unchanged \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0124\_\allowbreak{}transmit\_\allowbreak{}word\_\allowbreak{}unchanged \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0125} SPI transmit FIFO full} \\ \midrule
+Test objective & SPI transmit FIFO full \\
+Requirements & AIEB-SW-REQ-0020, AIEB-SW-REQ-0022, AIEB-SW-REQ-0056 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0125\_\allowbreak{}transmit\_\allowbreak{}fifo\_\allowbreak{}full \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0125\_\allowbreak{}transmit\_\allowbreak{}fifo\_\allowbreak{}full \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0126} SPI transmit bus errors} \\ \midrule
+Test objective & SPI transmit bus errors \\
+Requirements & AIEB-SW-REQ-0057 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0126\_\allowbreak{}transmit\_\allowbreak{}bus\_\allowbreak{}errors \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0126\_\allowbreak{}transmit\_\allowbreak{}bus\_\allowbreak{}errors \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0127} SPI rx\_open configuration and discard} \\ \midrule
+Test objective & SPI rx\_open configuration and discard \\
+Requirements & AIEB-SW-REQ-0023, AIEB-SW-REQ-0054, AIEB-SW-REQ-0055 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0127\_\allowbreak{}rx\_\allowbreak{}open\_\allowbreak{}config\_\allowbreak{}and\_\allowbreak{}discard \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0127\_\allowbreak{}rx\_\allowbreak{}open\_\allowbreak{}config\_\allowbreak{}and\_\allowbreak{}discard \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0128} SPI polled reception} \\ \midrule
+Test objective & SPI polled reception \\
+Requirements & AIEB-SW-REQ-0024, AIEB-SW-REQ-0025, AIEB-SW-REQ-0030, AIEB-SW-REQ-0037 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0128\_\allowbreak{}polled\_\allowbreak{}receive \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0128\_\allowbreak{}polled\_\allowbreak{}receive \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0129} SPI interrupt-driven reception} \\ \midrule
+Test objective & SPI interrupt-driven reception \\
+Requirements & AIEB-SW-REQ-0036, AIEB-SW-REQ-0039, AIEB-SW-REQ-0060, AIEB-SW-REQ-0141 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0129\_\allowbreak{}interrupt\_\allowbreak{}driven\_\allowbreak{}receive \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0129\_\allowbreak{}interrupt\_\allowbreak{}driven\_\allowbreak{}receive \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0130} SPI SELFTEST loopback} \\ \midrule
+Test objective & SPI SELFTEST loopback \\
+Requirements & AIEB-LLR-0071, AIEB-SW-REQ-0033, AIEB-SW-REQ-0059 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0130\_\allowbreak{}selftest\_\allowbreak{}loopback \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0130\_\allowbreak{}selftest\_\allowbreak{}loopback \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0131} SPI label filter unsupported} \\ \midrule
+Test objective & SPI label filter unsupported \\
+Requirements & AIEB-SW-REQ-0042 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0131\_\allowbreak{}label\_\allowbreak{}filter\_\allowbreak{}unsupported \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0131\_\allowbreak{}label\_\allowbreak{}filter\_\allowbreak{}unsupported \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0132} receive queue capacity, overflow and flush} \\ \midrule
+Test objective & receive queue capacity, overflow and flush \\
+Requirements & AIEB-SW-REQ-0028, AIEB-SW-REQ-0029, AIEB-SW-REQ-0032 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0132\_\allowbreak{}queue\_\allowbreak{}capacity\_\allowbreak{}overflow\_\allowbreak{}flush \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0132\_\allowbreak{}queue\_\allowbreak{}capacity\_\allowbreak{}overflow\_\allowbreak{}flush \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0133} SPI receive bus errors counted} \\ \midrule
+Test objective & SPI receive bus errors counted \\
+Requirements & AIEB-SW-REQ-0057, AIEB-SW-REQ-0030 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0133\_\allowbreak{}receive\_\allowbreak{}bus\_\allowbreak{}errors \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0133\_\allowbreak{}receive\_\allowbreak{}bus\_\allowbreak{}errors \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0134} SPI parity check flags bit 32} \\ \midrule
+Test objective & SPI parity check flags bit 32 \\
+Requirements & AIEB-SW-REQ-0046 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c :: tc\_\allowbreak{}0134\_\allowbreak{}spi\_\allowbreak{}parity\_\allowbreak{}check\_\allowbreak{}flags\_\allowbreak{}bit32 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}spi.\allowbreak{}c::tc\_\allowbreak{}0134\_\allowbreak{}spi\_\allowbreak{}parity\_\allowbreak{}check\_\allowbreak{}flags\_\allowbreak{}bit32 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0140} PL init: probe and reset} \\ \midrule
+Test objective & PL init: probe and reset \\
+Requirements & AIEB-SW-REQ-0070, AIEB-SW-REQ-0071 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0140\_\allowbreak{}init\_\allowbreak{}probe\_\allowbreak{}and\_\allowbreak{}reset \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0140\_\allowbreak{}init\_\allowbreak{}probe\_\allowbreak{}and\_\allowbreak{}reset \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0141} PL core absent or different instance} \\ \midrule
+Test objective & PL core absent or different instance \\
+Requirements & AIEB-SW-REQ-0081 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0141\_\allowbreak{}absent\_\allowbreak{}core \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0141\_\allowbreak{}absent\_\allowbreak{}core \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0142} PL tx\_open registers} \\ \midrule
+Test objective & PL tx\_open registers \\
+Requirements & AIEB-SW-REQ-0072 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0142\_\allowbreak{}tx\_\allowbreak{}open\_\allowbreak{}registers \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0142\_\allowbreak{}tx\_\allowbreak{}open\_\allowbreak{}registers \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0143} PL transmit on the line, parity generation} \\ \midrule
+Test objective & PL transmit on the line, parity generation \\
+Requirements & AIEB-IF-REQ-0003, AIEB-SW-REQ-0019, AIEB-SW-REQ-0021 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0143\_\allowbreak{}transmit\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}line \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0143\_\allowbreak{}transmit\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}line \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0144} PL transmit FIFO full} \\ \midrule
+Test objective & PL transmit FIFO full \\
+Requirements & AIEB-SW-REQ-0020, AIEB-SW-REQ-0022 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0144\_\allowbreak{}transmit\_\allowbreak{}fifo\_\allowbreak{}full \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0144\_\allowbreak{}transmit\_\allowbreak{}fifo\_\allowbreak{}full \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0145} PL tx\_close disables the transmitter} \\ \midrule
+Test objective & PL tx\_close disables the transmitter \\
+Requirements & AIEB-SW-REQ-0073 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0145\_\allowbreak{}tx\_\allowbreak{}close\_\allowbreak{}disables \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0145\_\allowbreak{}tx\_\allowbreak{}close\_\allowbreak{}disables \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0146} PL polled reception} \\ \midrule
+Test objective & PL polled reception \\
+Requirements & AIEB-SW-REQ-0074, AIEB-SW-REQ-0024, AIEB-SW-REQ-0037 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0146\_\allowbreak{}polled\_\allowbreak{}receive \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0146\_\allowbreak{}polled\_\allowbreak{}receive \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0147} PL parity, frame and overflow counters} \\ \midrule
+Test objective & PL parity, frame and overflow counters \\
+Requirements & AIEB-SW-REQ-0076, AIEB-SW-REQ-0030, AIEB-SW-REQ-0032 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0147\_\allowbreak{}error\_\allowbreak{}counters \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0147\_\allowbreak{}error\_\allowbreak{}counters \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0148} PL interrupt mask and ISR} \\ \midrule
+Test objective & PL interrupt mask and ISR \\
+Requirements & AIEB-SW-REQ-0075, AIEB-SW-REQ-0078, AIEB-SW-REQ-0036, AIEB-SW-REQ-0039, AIEB-SW-REQ-0141 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0148\_\allowbreak{}interrupt\_\allowbreak{}mask\_\allowbreak{}and\_\allowbreak{}isr \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0148\_\allowbreak{}interrupt\_\allowbreak{}mask\_\allowbreak{}and\_\allowbreak{}isr \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0149} PL internal loopback} \\ \midrule
+Test objective & PL internal loopback \\
+Requirements & AIEB-SW-REQ-0033, AIEB-SW-REQ-0079 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0149\_\allowbreak{}internal\_\allowbreak{}loopback \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0149\_\allowbreak{}internal\_\allowbreak{}loopback \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0150} PL label filter} \\ \midrule
+Test objective & PL label filter \\
+Requirements & AIEB-SW-REQ-0040, AIEB-SW-REQ-0041, AIEB-SW-REQ-0043 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0150\_\allowbreak{}label\_\allowbreak{}filter \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0150\_\allowbreak{}label\_\allowbreak{}filter \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0151} deinit resets the IP core} \\ \midrule
+Test objective & deinit resets the IP core \\
+Requirements & AIEB-SW-REQ-0005, AIEB-SW-REQ-0071 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c :: tc\_\allowbreak{}0151\_\allowbreak{}deinit\_\allowbreak{}resets\_\allowbreak{}core \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}pl.\allowbreak{}c::tc\_\allowbreak{}0151\_\allowbreak{}deinit\_\allowbreak{}resets\_\allowbreak{}core \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0160} RS-422 open parameter checks} \\ \midrule
+Test objective & RS-422 open parameter checks \\
+Requirements & AIEB-SW-REQ-0102, AIEB-SW-REQ-0111 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c :: tc\_\allowbreak{}0160\_\allowbreak{}open\_\allowbreak{}parameter\_\allowbreak{}checks \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c::tc\_\allowbreak{}0160\_\allowbreak{}open\_\allowbreak{}parameter\_\allowbreak{}checks \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0161} RS-422 open sets the baud rate} \\ \midrule
+Test objective & RS-422 open sets the baud rate \\
+Requirements & AIEB-SW-REQ-0103, AIEB-SW-REQ-0104, AIEB-SW-REQ-0106, AIEB-SW-REQ-0114 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c :: tc\_\allowbreak{}0161\_\allowbreak{}open\_\allowbreak{}sets\_\allowbreak{}baud \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c::tc\_\allowbreak{}0161\_\allowbreak{}open\_\allowbreak{}sets\_\allowbreak{}baud \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0162} RS-422 open discards pending input} \\ \midrule
+Test objective & RS-422 open discards pending input \\
+Requirements & AIEB-SW-REQ-0105 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c :: tc\_\allowbreak{}0162\_\allowbreak{}open\_\allowbreak{}discards\_\allowbreak{}pending\_\allowbreak{}input \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c::tc\_\allowbreak{}0162\_\allowbreak{}open\_\allowbreak{}discards\_\allowbreak{}pending\_\allowbreak{}input \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0163} RS-422 channel not fitted} \\ \midrule
+Test objective & RS-422 channel not fitted \\
+Requirements & AIEB-SW-REQ-0116 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c :: tc\_\allowbreak{}0163\_\allowbreak{}channel\_\allowbreak{}not\_\allowbreak{}fitted \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c::tc\_\allowbreak{}0163\_\allowbreak{}channel\_\allowbreak{}not\_\allowbreak{}fitted \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0164} RS-422 non-blocking write} \\ \midrule
+Test objective & RS-422 non-blocking write \\
+Requirements & AIEB-SW-REQ-0107, AIEB-SW-REQ-0111, AIEB-SW-REQ-0113 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c :: tc\_\allowbreak{}0164\_\allowbreak{}write\_\allowbreak{}non\_\allowbreak{}blocking \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c::tc\_\allowbreak{}0164\_\allowbreak{}write\_\allowbreak{}non\_\allowbreak{}blocking \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0165} RS-422 write-all with timeout} \\ \midrule
+Test objective & RS-422 write-all with timeout \\
+Requirements & AIEB-SW-REQ-0108 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c :: tc\_\allowbreak{}0165\_\allowbreak{}write\_\allowbreak{}all\_\allowbreak{}timeout \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c::tc\_\allowbreak{}0165\_\allowbreak{}write\_\allowbreak{}all\_\allowbreak{}timeout \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0166} RS-422 non-blocking read} \\ \midrule
+Test objective & RS-422 non-blocking read \\
+Requirements & AIEB-SW-REQ-0109, AIEB-SW-REQ-0111 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c :: tc\_\allowbreak{}0166\_\allowbreak{}read \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c::tc\_\allowbreak{}0166\_\allowbreak{}read \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0167} RS-422 receiver errors take-and-clear} \\ \midrule
+Test objective & RS-422 receiver errors take-and-clear \\
+Requirements & AIEB-SW-REQ-0110 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c :: tc\_\allowbreak{}0167\_\allowbreak{}errors\_\allowbreak{}take\_\allowbreak{}and\_\allowbreak{}clear \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c::tc\_\allowbreak{}0167\_\allowbreak{}errors\_\allowbreak{}take\_\allowbreak{}and\_\allowbreak{}clear \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0168} RS-422 flush and close} \\ \midrule
+Test objective & RS-422 flush and close \\
+Requirements & AIEB-SW-REQ-0105, AIEB-SW-REQ-0115, AIEB-SW-REQ-0113 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c :: tc\_\allowbreak{}0168\_\allowbreak{}flush\_\allowbreak{}and\_\allowbreak{}close \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}hal\_\allowbreak{}rs422.\allowbreak{}c::tc\_\allowbreak{}0168\_\allowbreak{}flush\_\allowbreak{}and\_\allowbreak{}close \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0170} BFI default configuration} \\ \midrule
+Test objective & BFI default configuration \\
+Requirements & AIEB-SW-REQ-0161 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0170\_\allowbreak{}default\_\allowbreak{}config \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0170\_\allowbreak{}default\_\allowbreak{}config \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0171} BFI init opens every channel and prints the inventory} \\ \midrule
+Test objective & BFI init opens every channel and prints the inventory \\
+Requirements & AIEB-SW-REQ-0160, AIEB-SW-REQ-0165, AIEB-SW-REQ-0174 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0171\_\allowbreak{}start\_\allowbreak{}opens\_\allowbreak{}everything \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0171\_\allowbreak{}start\_\allowbreak{}opens\_\allowbreak{}everything \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0172} BFI init with loopback and low speed} \\ \midrule
+Test objective & BFI init with loopback and low speed \\
+Requirements & AIEB-SW-REQ-0164, AIEB-SW-REQ-0160 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0172\_\allowbreak{}loopback\_\allowbreak{}and\_\allowbreak{}low\_\allowbreak{}speed \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0172\_\allowbreak{}loopback\_\allowbreak{}and\_\allowbreak{}low\_\allowbreak{}speed \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0173} BFI init failures} \\ \midrule
+Test objective & BFI init failures \\
+Requirements & AIEB-SW-REQ-0162, AIEB-SW-REQ-0169 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0173\_\allowbreak{}start\_\allowbreak{}failures \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0173\_\allowbreak{}start\_\allowbreak{}failures \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0174} BFI absent devices are skipped and reported} \\ \midrule
+Test objective & BFI absent devices are skipped and reported \\
+Requirements & AIEB-SW-REQ-0163, AIEB-SW-REQ-0174, AIEB-SW-REQ-0169 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0174\_\allowbreak{}absent\_\allowbreak{}devices \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0174\_\allowbreak{}absent\_\allowbreak{}devices \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0175} BFI A429 send builds label/data words} \\ \midrule
+Test objective & BFI A429 send builds label/data words \\
+Requirements & AIEB-SW-REQ-0166 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0175\_\allowbreak{}send\_\allowbreak{}builds\_\allowbreak{}word \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0175\_\allowbreak{}send\_\allowbreak{}builds\_\allowbreak{}word \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0176} BFI A429 send message fields} \\ \midrule
+Test objective & BFI A429 send message fields \\
+Requirements & AIEB-SW-REQ-0167 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0176\_\allowbreak{}send\_\allowbreak{}msg \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0176\_\allowbreak{}send\_\allowbreak{}msg \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0177} BFI A429 receive decodes words} \\ \midrule
+Test objective & BFI A429 receive decodes words \\
+Requirements & AIEB-SW-REQ-0168, AIEB-SW-REQ-0169 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0177\_\allowbreak{}receive\_\allowbreak{}decodes \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0177\_\allowbreak{}receive\_\allowbreak{}decodes \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0178} BFI calls before init} \\ \midrule
+Test objective & BFI calls before init \\
+Requirements & AIEB-SW-REQ-0169, AIEB-SW-REQ-0176 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0178\_\allowbreak{}not\_\allowbreak{}started \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0178\_\allowbreak{}not\_\allowbreak{}started \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0179} BFI RS-422 send and printf} \\ \midrule
+Test objective & BFI RS-422 send and printf \\
+Requirements & AIEB-SW-REQ-0170, AIEB-SW-REQ-0177 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0179\_\allowbreak{}rs422\_\allowbreak{}send \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0179\_\allowbreak{}rs422\_\allowbreak{}send \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0180} BFI RS-422 line reception} \\ \midrule
+Test objective & BFI RS-422 line reception \\
+Requirements & AIEB-SW-REQ-0171 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0180\_\allowbreak{}rs422\_\allowbreak{}read\_\allowbreak{}line \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0180\_\allowbreak{}rs422\_\allowbreak{}read\_\allowbreak{}line \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0181} BFI periodic timer} \\ \midrule
+Test objective & BFI periodic timer \\
+Requirements & AIEB-SW-REQ-0172 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0181\_\allowbreak{}timer \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0181\_\allowbreak{}timer \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0182} BFI word printing} \\ \midrule
+Test objective & BFI word printing \\
+Requirements & AIEB-SW-REQ-0173 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0182\_\allowbreak{}print\_\allowbreak{}word \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0182\_\allowbreak{}print\_\allowbreak{}word \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0183} BFI status print and deinit} \\ \midrule
+Test objective & BFI status print and deinit \\
+Requirements & AIEB-SW-REQ-0175, AIEB-SW-REQ-0176 \\
+Verification level & Sw Integration \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c :: tc\_\allowbreak{}0183\_\allowbreak{}status\_\allowbreak{}and\_\allowbreak{}deinit \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}integration/\allowbreak{}test\_\allowbreak{}bfi\_\allowbreak{}hal.\allowbreak{}c::tc\_\allowbreak{}0183\_\allowbreak{}status\_\allowbreak{}and\_\allowbreak{}deinit \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\subsection{Regression tests against the baseline}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0300} regression: ARINC 429 word helpers} \\ \midrule
+Test objective & regression: ARINC 429 word helpers \\
+Requirements & AIEB-SW-REQ-0130, AIEB-SW-REQ-0132, AIEB-SW-REQ-0133 \\
+Verification level & Regression \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c :: tc\_\allowbreak{}0300 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c::tc\_\allowbreak{}0300 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0301} regression: ring buffer} \\ \midrule
+Test objective & regression: ring buffer \\
+Requirements & AIEB-SW-REQ-0140 \\
+Verification level & Regression \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c :: tc\_\allowbreak{}0301 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c::tc\_\allowbreak{}0301 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0302} regression: HI-3593 driver SPI sequences} \\ \midrule
+Test objective & regression: HI-3593 driver SPI sequences \\
+Requirements & AIEB-SW-REQ-0051, AIEB-SW-REQ-0056 \\
+Verification level & Regression \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c :: tc\_\allowbreak{}0302 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c::tc\_\allowbreak{}0302 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0303} regression: IP core driver register sequences} \\ \midrule
+Test objective & regression: IP core driver register sequences \\
+Requirements & AIEB-SW-REQ-0071, AIEB-SW-REQ-0072, AIEB-SW-REQ-0074, AIEB-SW-REQ-0079 \\
+Verification level & Regression \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c :: tc\_\allowbreak{}0303 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c::tc\_\allowbreak{}0303 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0304} regression: receive queues} \\ \midrule
+Test objective & regression: receive queues \\
+Requirements & AIEB-SW-REQ-0058, AIEB-SW-REQ-0076, AIEB-SW-REQ-0077 \\
+Verification level & Regression \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c :: tc\_\allowbreak{}0304 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c::tc\_\allowbreak{}0304 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0305} regression: initialisation sequence (baseline board vs HAL)} \\ \midrule
+Test objective & regression: initialisation sequence (baseline board vs HAL) \\
+Requirements & AIEB-SW-REQ-0050, AIEB-SW-REQ-0051, AIEB-SW-REQ-0071 \\
+Verification level & Regression \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c :: tc\_\allowbreak{}0305 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c::tc\_\allowbreak{}0305 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0306} regression: transmit path (baseline a429\_tx vs HAL)} \\ \midrule
+Test objective & regression: transmit path (baseline a429\_tx vs HAL) \\
+Requirements & AIEB-SW-REQ-0020, AIEB-SW-REQ-0056 \\
+Verification level & Regression \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c :: tc\_\allowbreak{}0306 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c::tc\_\allowbreak{}0306 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0307} regression: receive path (baseline rxq vs HAL)} \\ \midrule
+Test objective & regression: receive path (baseline rxq vs HAL) \\
+Requirements & AIEB-SW-REQ-0024, AIEB-SW-REQ-0037 \\
+Verification level & Regression \\
+Method & Test \\
+Preconditions & Host build of the package (CMake preset host-gcc); device models reset by the fixture. \\
+Configuration & tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c :: tc\_\allowbreak{}0307 \\
+Inputs & defined in the test function \\
+Procedure & automated: tests/\allowbreak{}regression/\allowbreak{}main\_\allowbreak{}regression.\allowbreak{}c::tc\_\allowbreak{}0307 \\
+Expected results & every CUnit assertion of the test function holds \\
+Pass/fail criteria & PASS when the test function reports no failed assertion \\
+Actual result & PASS (evidence: reports/tests/*.xml) \\
+\bottomrule\end{longtable}
+\subsection{FPGA simulation}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0500} IP core transmitter testbench (tb\_a429\_tx)} \\ \midrule
+Test objective & IP core transmitter testbench (tb\_a429\_tx) \\
+Requirements & AIEB-FPGA-REQ-0006, AIEB-FPGA-REQ-0007, AIEB-FPGA-REQ-0008, AIEB-FPGA-REQ-0009, AIEB-FPGA-REQ-0010 \\
+Verification level & Fpga Simulation \\
+Method & Test \\
+Preconditions & QuestaSim (Libero) with license \\
+Configuration & fpga/\allowbreak{}rtl/\allowbreak{}a429\_\allowbreak{}ipcore/\allowbreak{}a429\_\allowbreak{}ipcore/\allowbreak{}tb/\allowbreak{}tb\_\allowbreak{}a429\_\allowbreak{}tx.\allowbreak{}vhd \\
+Inputs & testbench stimuli X1..X10 \\
+Procedure & python fpga/\allowbreak{}sim/\allowbreak{}run\_\allowbreak{}sim.\allowbreak{}py \\
+Expected results & ==== tb\_a429\_tx: ALL TESTS PASSED ==== \\
+Pass/fail criteria & PASS when the testbench reports all tests passed \\
+Actual result & PASS (evidence: reports/fpga\_sim/results.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0501} IP core receiver testbench (tb\_a429\_rx)} \\ \midrule
+Test objective & IP core receiver testbench (tb\_a429\_rx) \\
+Requirements & AIEB-FPGA-REQ-0012, AIEB-FPGA-REQ-0013, AIEB-FPGA-REQ-0016, AIEB-FPGA-REQ-0029 \\
+Verification level & Fpga Simulation \\
+Method & Test \\
+Preconditions & as AIEB-TC-0500 \\
+Configuration & tb\_\allowbreak{}a429\_\allowbreak{}rx.\allowbreak{}vhd \\
+Inputs & R1..R11 \\
+Procedure & python fpga/\allowbreak{}sim/\allowbreak{}run\_\allowbreak{}sim.\allowbreak{}py \\
+Expected results & ==== tb\_a429\_rx: ALL TESTS PASSED ==== \\
+Pass/fail criteria & as AIEB-TC-0500 \\
+Actual result & PASS (evidence: reports/fpga\_sim/results.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0502} IP core transmitter to receiver testbench (tb\_a429\_txrx)} \\ \midrule
+Test objective & IP core transmitter to receiver testbench (tb\_a429\_txrx) \\
+Requirements & AIEB-FPGA-REQ-0006, AIEB-FPGA-REQ-0007, AIEB-FPGA-REQ-0013 \\
+Verification level & Fpga Simulation \\
+Method & Test \\
+Preconditions & as AIEB-TC-0500 \\
+Configuration & tb\_\allowbreak{}a429\_\allowbreak{}txrx.\allowbreak{}vhd \\
+Inputs & random words at both speeds \\
+Procedure & python fpga/\allowbreak{}sim/\allowbreak{}run\_\allowbreak{}sim.\allowbreak{}py \\
+Expected results & ==== tb\_a429\_txrx: ALL TESTS PASSED ==== \\
+Pass/fail criteria & as AIEB-TC-0500 \\
+Actual result & PASS (evidence: reports/fpga\_sim/results.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0503} IP core APB register interface testbench (tb\_a429\_apb)} \\ \midrule
+Test objective & IP core APB register interface testbench (tb\_a429\_apb) \\
+Requirements & AIEB-FPGA-REQ-0004, AIEB-FPGA-REQ-0005, AIEB-FPGA-REQ-0011, AIEB-FPGA-REQ-0014, AIEB-FPGA-REQ-0015, AIEB-FPGA-REQ-0016, AIEB-FPGA-REQ-0017, AIEB-FPGA-REQ-0018, AIEB-FPGA-REQ-0019 \\
+Verification level & Fpga Simulation \\
+Method & Test \\
+Preconditions & as AIEB-TC-0500 \\
+Configuration & tb\_\allowbreak{}a429\_\allowbreak{}apb.\allowbreak{}vhd \\
+Inputs & T1..T13 \\
+Procedure & python fpga/\allowbreak{}sim/\allowbreak{}run\_\allowbreak{}sim.\allowbreak{}py \\
+Expected results & ==== tb\_a429\_apb: ALL TESTS PASSED ==== \\
+Pass/fail criteria & as AIEB-TC-0500 \\
+Actual result & PASS (evidence: reports/fpga\_sim/results.json) \\
+\bottomrule\end{longtable}
+\subsection{Hardware integration tests}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0400} HAL initialisation and device presence on hardware} \\ \midrule
+Test objective & HAL initialisation and device presence on hardware \\
+Requirements & AIEB-SW-REQ-0001, AIEB-SW-REQ-0051, AIEB-SW-REQ-0070, AIEB-SW-REQ-0071, AIEB-FPGA-REQ-0003, AIEB-FPGA-REQ-0004, AIEB-FPGA-REQ-0005, AIEB-IF-REQ-0001 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & M2S090TS kit programmed with the baseline bitstream 6B0EDA7A, AIEB connected (P18 = 2-3, P19 = 2-3), FlashPro5 free. \\
+Configuration & build/\allowbreak{}target-sf2/\allowbreak{}tests/\allowbreak{}hardware/\allowbreak{}aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf (eSRAM) \\
+Inputs & none \\
+Procedure & python scripts/\allowbreak{}hw\_\allowbreak{}run.\allowbreak{}py --gdb-log --elf build/\allowbreak{}target-sf2/\allowbreak{}tests/\allowbreak{}hardware/\allowbreak{}aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf --results reports/\allowbreak{}hardware/\allowbreak{}aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}json \\
+Expected results & aieb\_hal\_init returns AIEB\_OK; HI-3593 \#1..\#3 and the IP core present; IP core FIFO depths 32 / 64. \\
+Pass/fail criteria & PASS when every check of the case passes. \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0401} HI-3593} \\ \midrule
+Test objective & HI-3593 \\
+Requirements & AIEB-SW-REQ-0033, AIEB-SW-REQ-0036, AIEB-SW-REQ-0059, AIEB-SW-REQ-0060, AIEB-FPGA-REQ-0025, AIEB-FPGA-REQ-0026, AIEB-IF-REQ-0005, AIEB-IF-REQ-0006, AIEB-IF-REQ-0007 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 8 words 0x12345678, 0xA5A5A5A5, 0x5A5A5A5A, 0xFFFFFFFF, 0x00000001, 0x80000000, 0x0F0F0F0F, 0xDEADBE00 \\
+Procedure & open TX/\allowbreak{}RX1/\allowbreak{}RX2 of HI-3593 \#1 at high speed, enable loopback; transmit the 8 words; collect RX1 and RX2 within 50 ms \\
+Expected results & RX1 receives the 8 words unchanged, RX2 their complements; no queue loss, no bus error. \\
+Pass/fail criteria & PASS when 8/8 + 8/8 words are correct. \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0402} HI-3593 \#2 SELFTEST loopback at 100 kbit/s} \\ \midrule
+Test objective & HI-3593 \#2 SELFTEST loopback at 100 kbit/s \\
+Requirements & AIEB-SW-REQ-0033, AIEB-SW-REQ-0060, AIEB-IF-REQ-0007 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & as AIEB-TC-0401 \\
+Procedure & as AIEB-TC-0401 on HI-3593 \#2 \\
+Expected results & as AIEB-TC-0401 \\
+Pass/fail criteria & as AIEB-TC-0401 \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0403} HI-3593 \#3 SELFTEST loopback at 100 kbit/s} \\ \midrule
+Test objective & HI-3593 \#3 SELFTEST loopback at 100 kbit/s \\
+Requirements & AIEB-SW-REQ-0033, AIEB-SW-REQ-0060, AIEB-IF-REQ-0007 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & as AIEB-TC-0401 \\
+Procedure & as AIEB-TC-0401 on HI-3593 \#3 \\
+Expected results & as AIEB-TC-0401 \\
+Pass/fail criteria & as AIEB-TC-0401 \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0404} HI-3593 \#1 SELFTEST loopback at 12.5 kbit/s} \\ \midrule
+Test objective & HI-3593 \#1 SELFTEST loopback at 12.5 kbit/s \\
+Requirements & AIEB-SW-REQ-0053, AIEB-SW-REQ-0054 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 2 words \\
+Procedure & open HI-3593 \#1 at low speed with loopback; transmit 2 words; collect within 100 ms \\
+Expected results & 2/2 words on RX1, 2/2 complements on RX2 \\
+Pass/fail criteria & PASS when all words are correct \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0405} HI-3593 parity generation and parity check} \\ \midrule
+Test objective & HI-3593 parity generation and parity check \\
+Requirements & AIEB-SW-REQ-0046, AIEB-SW-REQ-0053, AIEB-SW-REQ-0054 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 0x7234ABCD with parity generation; 0x00000003 without \\
+Procedure & transmit with TPARITY, receive with PARITY check; transmit an even-parity word without TPARITY \\
+Expected results & first word flagged OK (bit 32 = 0) on RX1 and RX2; second word flagged as error (bit 32 = 1) \\
+Pass/fail criteria & PASS when both flags are as expected \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0406} IP core internal loopback at 100 kbit/s with timing} \\ \midrule
+Test objective & IP core internal loopback at 100 kbit/s with timing \\
+Requirements & AIEB-SW-REQ-0074, AIEB-SW-REQ-0078, AIEB-SW-REQ-0079, AIEB-FPGA-REQ-0002, AIEB-FPGA-REQ-0006, AIEB-FPGA-REQ-0009, AIEB-FPGA-REQ-0013, AIEB-FPGA-REQ-0018, AIEB-FPGA-REQ-0019, AIEB-FPGA-REQ-0023, AIEB-IF-REQ-0008 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 16 words on TX1, their complements on TX2 \\
+Procedure & enable loopback, open TX1/\allowbreak{}TX2/\allowbreak{}RX1/\allowbreak{}RX2 at high speed; wait 3 bit times (receiver synchronisation); transmit, collect, measure the time \\
+Expected results & 16/16 words on RX1 and RX2, transfer time 5760 us +-15 \% \\
+Pass/fail criteria & PASS when content and timing are within limits \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0407} IP core internal loopback at 12.5 kbit/s with timing} \\ \midrule
+Test objective & IP core internal loopback at 12.5 kbit/s with timing \\
+Requirements & AIEB-FPGA-REQ-0007, AIEB-FPGA-REQ-0012 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 4 words \\
+Procedure & as AIEB-TC-0406 at low speed \\
+Expected results & 4/4 words, 11520 us +-15 \% \\
+Pass/fail criteria & as AIEB-TC-0406 \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0408} IP core label filter on hardware} \\ \midrule
+Test objective & IP core label filter on hardware \\
+Requirements & AIEB-SW-REQ-0040, AIEB-FPGA-REQ-0017 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & labels 310, 311, 310 \\
+Procedure & filter RX1 to label 310; transmit the 3 words in loopback \\
+Expected results & 2 words (data 1 and 3) received \\
+Pass/fail criteria & PASS when exactly the 2 label-310 words arrive \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0409} IP core receive parity check on hardware} \\ \midrule
+Test objective & IP core receive parity check on hardware \\
+Requirements & AIEB-SW-REQ-0076, AIEB-FPGA-REQ-0015 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 0x00000003 (even), 0x00000007 (odd) \\
+Procedure & receiver with parity check, transmitter without parity generation; transmit both words \\
+Expected results & only 0x00000007 received, parity\_errors = 1 \\
+Pass/fail criteria & PASS when both conditions hold \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0410} IP core transmit FIFO full on hardware} \\ \midrule
+Test objective & IP core transmit FIFO full on hardware \\
+Requirements & AIEB-SW-REQ-0020, AIEB-SW-REQ-0022, AIEB-FPGA-REQ-0011 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 40 words written back-to-back at low speed \\
+Procedure & transmit 40 words without waiting \\
+Expected results & 32..34 accepted (FIFO + shifter), the rest rejected with AIEB\_ERR\_FULL and counted \\
+Pass/fail criteria & PASS when counts match \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0411} IP core inter-word gap of 16 bit times on hardware} \\ \midrule
+Test objective & IP core inter-word gap of 16 bit times on hardware \\
+Requirements & AIEB-SW-REQ-0072, AIEB-FPGA-REQ-0009 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 8 words, gap 16 \\
+Procedure & as AIEB-TC-0406 with gap\_\allowbreak{}bits = 16 \\
+Expected results & 8/8 words, 3840 us +-15 \% \\
+Pass/fail criteria & as AIEB-TC-0406 \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0412} RS-422 baud rates 115200 and 921600 on hardware} \\ \midrule
+Test objective & RS-422 baud rates 115200 and 921600 on hardware \\
+Requirements & AIEB-SW-REQ-0103, AIEB-IF-REQ-0009 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 115200, 921600 \\
+Procedure & open each channel at both rates, read the actual rate \\
+Expected results & actual rate within 1 \% of the request \\
+Pass/fail criteria & PASS for all 4 combinations \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0414} HAL deinit and re-init on hardware} \\ \midrule
+Test objective & HAL deinit and re-init on hardware \\
+Requirements & AIEB-SW-REQ-0005, AIEB-SW-REQ-0006 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & none \\
+Procedure & aieb\_\allowbreak{}hal\_\allowbreak{}deinit; aieb\_\allowbreak{}hal\_\allowbreak{}init \\
+Expected results & both succeed, devices present again \\
+Pass/fail criteria & PASS when all checks pass \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0415} Platform delay minimum duration} \\ \midrule
+Test objective & Platform delay minimum duration \\
+Requirements & AIEB-IF-REQ-0012 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 50 phases \\
+Procedure & measure io\_\allowbreak{}delay\_\allowbreak{}ms(1) and io\_\allowbreak{}delay\_\allowbreak{}us(100) with io\_\allowbreak{}time\_\allowbreak{}us at 50 phases of the 1 ms tick \\
+Expected results & no delay shorter than requested \\
+Pass/fail criteria & PASS when all 100 samples are \textgreater{}= the request \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0416} IP core loopback stress: 100 x (16 words at 100 kbit/s + 4 words at 12.5 kbit/s)} \\ \midrule
+Test objective & IP core loopback stress: 100 x (16 words at 100 kbit/s + 4 words at 12.5 kbit/s) \\
+Requirements & AIEB-FPGA-REQ-0012, AIEB-FPGA-REQ-0013 \\
+Verification level & Hw Integration \\
+Method & Test \\
+Preconditions & as AIEB-TC-0400 \\
+Configuration & build/\allowbreak{}target-sf2/\allowbreak{}tests/\allowbreak{}hardware/\allowbreak{}aieb\_\allowbreak{}hw\_\allowbreak{}stress.\allowbreak{}elf \\
+Inputs & 100 iterations \\
+Procedure & python scripts/\allowbreak{}hw\_\allowbreak{}run.\allowbreak{}py --gdb-log --elf build/\allowbreak{}target-sf2/\allowbreak{}tests/\allowbreak{}hardware/\allowbreak{}aieb\_\allowbreak{}hw\_\allowbreak{}stress.\allowbreak{}elf --results reports/\allowbreak{}hardware/\allowbreak{}aieb\_\allowbreak{}hw\_\allowbreak{}stress.\allowbreak{}json \\
+Expected results & no failing iteration \\
+Pass/fail criteria & PASS when all iterations pass \\
+Actual result & PASS (evidence: reports/hardware/aieb\_hw\_stress.json) \\
+\bottomrule\end{longtable}
+\subsection{Hardware functional tests}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0413} RS-422 external cross loopback CH2 \textless{}-\textgreater{} CH3} \\ \midrule
+Test objective & RS-422 external cross loopback CH2 \textless{}-\textgreater{} CH3 \\
+Requirements & AIEB-SW-REQ-0107, AIEB-SW-REQ-0109, AIEB-FPGA-REQ-0024, AIEB-IF-REQ-0009 \\
+Verification level & Hw Functional \\
+Method & Test \\
+Preconditions & RS-422 cross cable CH2 TX -\textgreater{} CH3 RX and CH3 TX -\textgreater{} CH2 RX fitted (otherwise reported NOT RUN) \\
+Configuration & aieb\_\allowbreak{}hw\_\allowbreak{}test.\allowbreak{}elf \\
+Inputs & 32-byte frame per direction at 115200 \\
+Procedure & send on CH2, receive on CH3; send on CH3, receive on CH2 \\
+Expected results & 32/32 bytes correct in each direction \\
+Pass/fail criteria & PASS when both directions are correct; NOT RUN when nothing is received on either path \\
+Actual result & NOT RUN (evidence: reports/hardware/aieb\_hw\_test.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0420} PL transmit lines to an ARINC 429 tester (Ballard)} \\ \midrule
+Test objective & PL transmit lines to an ARINC 429 tester (Ballard) \\
+Requirements & AIEB-SW-REQ-0019, AIEB-SW-REQ-0072, AIEB-FPGA-REQ-0006, AIEB-FPGA-REQ-0008, AIEB-FPGA-REQ-0021, AIEB-IF-REQ-0003 \\
+Verification level & Hw Functional \\
+Method & Test \\
+Preconditions & Ballard USB 429 wired: HI-8596 \#1 -\textgreater{} CH00, HI-8596 \#2 -\textgreater{} CH01, CH12 -\textgreater{} HI-8591 \#1, CH13 -\textgreater{} HI-8591 \#2, GND; BTIDriver Python API installed \\
+Configuration & build/\allowbreak{}target-sf2/\allowbreak{}examples/\allowbreak{}example\_\allowbreak{}pl\_\allowbreak{}a429\_\allowbreak{}echo.\allowbreak{}elf \\
+Inputs & firmware beacons label 201 (TX1) and 221 (TX2), 200 ms period \\
+Procedure & python tests/\allowbreak{}hardware/\allowbreak{}host/\allowbreak{}ballard\_\allowbreak{}pl\_\allowbreak{}echo\_\allowbreak{}test.\allowbreak{}py \\
+Expected results & \textgreater{}= 10 beacon words per channel, consecutive counters, odd parity, no receive errors, no cross-talk \\
+Pass/fail criteria & PASS when all conditions hold \\
+Actual result & PASS (evidence: reports/hardware/ballard\_pl\_echo.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0421} Tester lines to PL receivers and echo through the HAL} \\ \midrule
+Test objective & Tester lines to PL receivers and echo through the HAL \\
+Requirements & AIEB-SW-REQ-0024, AIEB-SW-REQ-0074, AIEB-FPGA-REQ-0013, AIEB-FPGA-REQ-0021, AIEB-FPGA-REQ-0022 \\
+Verification level & Hw Functional \\
+Method & Test \\
+Preconditions & as AIEB-TC-0420 \\
+Configuration & as AIEB-TC-0420 \\
+Inputs & 3 words on CH12, 3 other words on CH13, every 20 ms \\
+Procedure & python tests/\allowbreak{}hardware/\allowbreak{}host/\allowbreak{}ballard\_\allowbreak{}pl\_\allowbreak{}echo\_\allowbreak{}test.\allowbreak{}py \\
+Expected results & every word echoed unchanged \textgreater{}= 5 times on its own path, never on the other \\
+Pass/fail criteria & PASS when all conditions hold \\
+Actual result & PASS (evidence: reports/hardware/ballard\_pl\_echo.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0430} Example spi\_a429 on hardware (simple interface, HI-3593 SELFTEST)} \\ \midrule
+Test objective & Example spi\_a429 on hardware (simple interface, HI-3593 SELFTEST) \\
+Requirements & AIEB-SW-REQ-0160, AIEB-SW-REQ-0164, AIEB-SW-REQ-0166, AIEB-SW-REQ-0168, AIEB-SW-REQ-0173 \\
+Verification level & Hw Functional \\
+Method & Test \\
+Preconditions & AIEB board on the SmartFusion2 kit, baseline bitstream programmed, FlashPro connected; no wiring \\
+Configuration & build/\allowbreak{}target-sf2/\allowbreak{}examples/\allowbreak{}example\_\allowbreak{}spi\_\allowbreak{}a429.\allowbreak{}elf \\
+Inputs & label 310 with a counter every 500 ms on HI-3593 \#1 \\
+Procedure & python tests/\allowbreak{}hardware/\allowbreak{}host/\allowbreak{}examples\_\allowbreak{}check.\allowbreak{}py \\
+Expected results & \textgreater{}= 5 words on RX1 with consecutive data and odd parity, RX2 receives the complement of every word \\
+Pass/fail criteria & PASS when all conditions hold \\
+Actual result & PASS (evidence: reports/hardware/examples.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0431} Example pl\_a429 on hardware (simple interface, IP core loopback)} \\ \midrule
+Test objective & Example pl\_a429 on hardware (simple interface, IP core loopback) \\
+Requirements & AIEB-SW-REQ-0166, AIEB-SW-REQ-0168, AIEB-SW-REQ-0172, AIEB-SW-REQ-0175 \\
+Verification level & Hw Functional \\
+Method & Test \\
+Preconditions & as AIEB-TC-0430 \\
+Configuration & build/\allowbreak{}target-sf2/\allowbreak{}examples/\allowbreak{}example\_\allowbreak{}pl\_\allowbreak{}a429.\allowbreak{}elf \\
+Inputs & label 201 on TX1, label 221 on TX2, every 200 ms \\
+Procedure & python tests/\allowbreak{}hardware/\allowbreak{}host/\allowbreak{}examples\_\allowbreak{}check.\allowbreak{}py \\
+Expected results & \textgreater{}= 10 words per receiver, only its own label, consecutive data, odd parity, status print present \\
+Pass/fail criteria & PASS when all conditions hold \\
+Actual result & PASS (evidence: reports/hardware/examples.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0432} Example integrated on hardware (SPI -\textgreater{} PL gateway, RS-422 report)} \\ \midrule
+Test objective & Example integrated on hardware (SPI -\textgreater{} PL gateway, RS-422 report) \\
+Requirements & AIEB-SW-REQ-0166, AIEB-SW-REQ-0168, AIEB-SW-REQ-0172, AIEB-SW-REQ-0177 \\
+Verification level & Hw Functional \\
+Method & Test \\
+Preconditions & as AIEB-TC-0430 \\
+Configuration & build/\allowbreak{}target-sf2/\allowbreak{}examples/\allowbreak{}example\_\allowbreak{}integrated.\allowbreak{}elf \\
+Inputs & label 205 every 100 ms \\
+Procedure & python tests/\allowbreak{}hardware/\allowbreak{}host/\allowbreak{}examples\_\allowbreak{}check.\allowbreak{}py \\
+Expected results & sent \textgreater{}= 30, forwarded and arrived at most 2 behind, counters monotonic \\
+Pass/fail criteria & PASS when all conditions hold \\
+Actual result & PASS (evidence: reports/hardware/examples.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0433} Example rs422 on hardware (channels opened by the simple interface)} \\ \midrule
+Test objective & Example rs422 on hardware (channels opened by the simple interface) \\
+Requirements & AIEB-SW-REQ-0160, AIEB-SW-REQ-0161, AIEB-SW-REQ-0174 \\
+Verification level & Hw Functional \\
+Method & Test \\
+Preconditions & as AIEB-TC-0430 (the RS-422 data path is AIEB-TC-0413) \\
+Configuration & build/\allowbreak{}target-sf2/\allowbreak{}examples/\allowbreak{}example\_\allowbreak{}rs422.\allowbreak{}elf \\
+Inputs & default configuration (NULL) \\
+Procedure & python tests/\allowbreak{}hardware/\allowbreak{}host/\allowbreak{}examples\_\allowbreak{}check.\allowbreak{}py \\
+Expected results & RS422\_2 and RS422\_3 open at 115200 baud, example running \\
+Pass/fail criteria & PASS when all conditions hold \\
+Actual result & PASS (evidence: reports/hardware/examples.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0434} Simple interface start-up on hardware (all examples)} \\ \midrule
+Test objective & Simple interface start-up on hardware (all examples) \\
+Requirements & AIEB-SW-REQ-0160, AIEB-SW-REQ-0174, AIEB-SW-REQ-0178 \\
+Verification level & Hw Functional \\
+Method & Test \\
+Preconditions & as AIEB-TC-0430 \\
+Configuration & the four example ELF files \\
+Inputs & none \\
+Procedure & python tests/\allowbreak{}hardware/\allowbreak{}host/\allowbreak{}examples\_\allowbreak{}check.\allowbreak{}py \\
+Expected results & one start-up banner with the package version, 4/4 devices present, no STOPPED or ERROR line, console RAM log readable \\
+Pass/fail criteria & PASS when all conditions hold for every example \\
+Actual result & PASS (evidence: reports/hardware/examples.json) \\
+\bottomrule\end{longtable}
+\subsection{Analyses}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0600} Register map consistency: YAML vs VHDL vs Libero script vs generated header} \\ \midrule
+Test objective & Register map consistency: YAML vs VHDL vs Libero script vs generated header \\
+Requirements & AIEB-IF-REQ-0002, AIEB-FPGA-REQ-0003, AIEB-FPGA-REQ-0023, AIEB-SW-REQ-0092 \\
+Verification level & Analysis \\
+Method & Analysis \\
+Preconditions & none \\
+Configuration & fpga/\allowbreak{}regmap/\allowbreak{}aieb\_\allowbreak{}fpga\_\allowbreak{}regmap.\allowbreak{}yaml \\
+Inputs & VHDL, create\_project.tcl \\
+Procedure & python scripts/\allowbreak{}gen\_\allowbreak{}regmap.\allowbreak{}py --check \\
+Expected results & Register map check: PASS \\
+Pass/fail criteria & PASS on exit code 0 \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0601} Pin map vs placed design pin report} \\ \midrule
+Test objective & Pin map vs placed design pin report \\
+Requirements & AIEB-FPGA-REQ-0021, AIEB-FPGA-REQ-0022, AIEB-FPGA-REQ-0027, AIEB-IF-REQ-0011 \\
+Verification level & Analysis \\
+Method & Analysis \\
+Preconditions & baseline pin report \\
+Configuration & fpga/\allowbreak{}constraints/\allowbreak{}aieb\_\allowbreak{}sf2\_\allowbreak{}pins.\allowbreak{}csv \\
+Inputs & fpga/bitstream/baseline/6B0EDA7A/reports/aieb\_top\_pinrpt\_name.rpt \\
+Procedure & python fpga/\allowbreak{}scripts/\allowbreak{}check\_\allowbreak{}pins.\allowbreak{}py --csv fpga/\allowbreak{}constraints/\allowbreak{}aieb\_\allowbreak{}sf2\_\allowbreak{}pins.\allowbreak{}csv --report \textless{}pin report\textgreater{} \\
+Expected results & 0 errors \\
+Pass/fail criteria & PASS on exit code 0 \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0602} Timing reports of the baseline bitstream} \\ \midrule
+Test objective & Timing reports of the baseline bitstream \\
+Requirements & AIEB-FPGA-REQ-0028, AIEB-FPGA-REQ-0002 \\
+Verification level & Analysis \\
+Method & Analysis \\
+Preconditions & baseline reports \\
+Configuration & fpga/\allowbreak{}bitstream/\allowbreak{}baseline/\allowbreak{}6B0EDA7A/\allowbreak{}reports \\
+Inputs & *\_timing\_violations\_*.xml \\
+Procedure & scripts/\allowbreak{}ci.\allowbreak{}py step 'timing': parse the violation reports \\
+Expected results & no setup or hold violation \\
+Pass/fail criteria & PASS when all violation lists are empty \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0603} Bitstream metadata, signature and device} \\ \midrule
+Test objective & Bitstream metadata, signature and device \\
+Requirements & AIEB-FPGA-REQ-0001, AIEB-FPGA-REQ-0030 \\
+Verification level & Analysis \\
+Method & Analysis \\
+Preconditions & baseline bitstream \\
+Configuration & fpga/\allowbreak{}bitstream/\allowbreak{}baseline/\allowbreak{}6B0EDA7A \\
+Inputs & build\_info.json, sf2\_aieb.stp, settings.tcl \\
+Procedure & scripts/\allowbreak{}ci.\allowbreak{}py step 'bitstream': SHA-256, signature and device fields \\
+Expected results & SHA-256 equal to BASELINE\_MANIFEST.json, signature 6B0EDA7A, device M2S090TS 484 FBGA \\
+Pass/fail criteria & PASS when all fields match \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0604} No dynamic memory in the production library} \\ \midrule
+Test objective & No dynamic memory in the production library \\
+Requirements & AIEB-SW-REQ-0093 \\
+Verification level & Analysis \\
+Method & Analysis \\
+Preconditions & target build \\
+Configuration & build/\allowbreak{}target-sf2/\allowbreak{}libaieb\_\allowbreak{}hal.\allowbreak{}a \\
+Inputs & symbol table \\
+Procedure & arm-none-eabi-nm -u libaieb\_\allowbreak{}hal.\allowbreak{}a libaieb\_\allowbreak{}port\_\allowbreak{}sf2.\allowbreak{}a \\
+Expected results & no malloc, calloc, realloc or free \\
+Pass/fail criteria & PASS when none is referenced \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0605} Warning-free production builds} \\ \midrule
+Test objective & Warning-free production builds \\
+Requirements & AIEB-SW-REQ-0094 \\
+Verification level & Analysis \\
+Method & Analysis \\
+Preconditions & host gcc, MSVC, arm-none-eabi-gcc \\
+Configuration & AIEB\_\allowbreak{}WERROR=ON \\
+Inputs & production sources \\
+Procedure & scripts/\allowbreak{}ci.\allowbreak{}py steps host, sanitize, target (warnings are errors) \\
+Expected results & all three builds succeed \\
+Pass/fail criteria & PASS when all builds succeed \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0606} Static analysis of the production sources} \\ \midrule
+Test objective & Static analysis of the production sources \\
+Requirements & AIEB-SW-REQ-0094 \\
+Verification level & Analysis \\
+Method & Analysis \\
+Preconditions & MSVC /analyze; cppcheck when installed \\
+Configuration & src/\allowbreak{}hal, src/\allowbreak{}drivers, src/\allowbreak{}util, src/\allowbreak{}port/\allowbreak{}sf2 \\
+Inputs & production sources \\
+Procedure & python scripts/\allowbreak{}ci.\allowbreak{}py --steps static \\
+Expected results & no defect reported by the analysers \\
+Pass/fail criteria & PASS when no finding remains (findings are listed in reports/static) \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0610} FPGA build reproducibility: candidate fabric digest equals the baseline} \\ \midrule
+Test objective & FPGA build reproducibility: candidate fabric digest equals the baseline \\
+Requirements & AIEB-FPGA-REQ-0031, AIEB-FPGA-REQ-0028, AIEB-FPGA-REQ-0027 \\
+Verification level & Analysis \\
+Method & Analysis \\
+Preconditions & a candidate built with python fpga/scripts/fpga.py all \\
+Configuration & fpga/\allowbreak{}bitstream/\allowbreak{}candidates/\allowbreak{}\textless{}signature\textgreater{} \\
+Inputs & *.digest, timing and pin reports of candidate and baseline \\
+Procedure & scripts/\allowbreak{}ci.\allowbreak{}py step 'fpga\_\allowbreak{}repro' \\
+Expected results & identical fabric digest and checksum, no timing violation, identical pin report \\
+Pass/fail criteria & PASS when all comparisons hold \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\subsection{Inspections}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0607} Examples use only the public HAL and port interfaces} \\ \midrule
+Test objective & Examples use only the public HAL and port interfaces \\
+Requirements & AIEB-SW-REQ-0090 \\
+Verification level & Inspection \\
+Method & Inspection \\
+Preconditions & none \\
+Configuration & examples/\allowbreak{} \\
+Inputs & example sources \\
+Procedure & scripts/\allowbreak{}ci.\allowbreak{}py step 'inspect': no include of src/\allowbreak{}drivers, sf2\_\allowbreak{}*.\allowbreak{}h, CMSIS or vendor headers, no 'volatile', no '0x500' address literal \\
+Expected results & no violation \\
+Pass/fail criteria & PASS when no violation is found \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0608} Register accesses only through aieb\_reg.h} \\ \midrule
+Test objective & Register accesses only through aieb\_reg.h \\
+Requirements & AIEB-SW-REQ-0091 \\
+Verification level & Inspection \\
+Method & Inspection \\
+Preconditions & none \\
+Configuration & src/\allowbreak{}drivers/\allowbreak{}a429ip \\
+Inputs & driver sources \\
+Procedure & scripts/\allowbreak{}ci.\allowbreak{}py step 'inspect': every 'regs[' access uses AIEB\_\allowbreak{}REG\_\allowbreak{}READ32 /\allowbreak{} AIEB\_\allowbreak{}REG\_\allowbreak{}WRITE32 \\
+Expected results & no direct access \\
+Pass/fail criteria & PASS when no direct access is found \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0609} Channel identifiers and FPGA wrapper inspection} \\ \midrule
+Test objective & Channel identifiers and FPGA wrapper inspection \\
+Requirements & AIEB-SW-REQ-0010, AIEB-SW-REQ-0011, AIEB-SW-REQ-0100, AIEB-FPGA-REQ-0001, AIEB-FPGA-REQ-0020, AIEB-FPGA-REQ-0026, AIEB-IF-REQ-0010 \\
+Verification level & Inspection \\
+Method & Inspection \\
+Preconditions & none \\
+Configuration & include/\allowbreak{}, fpga/\allowbreak{}rtl/\allowbreak{}a429\_\allowbreak{}ip\_\allowbreak{}aieb.\allowbreak{}vhd, fpga/\allowbreak{}project/\allowbreak{}*.\allowbreak{}tcl, src/\allowbreak{}port/\allowbreak{}sf2 \\
+Inputs & sources \\
+Procedure & scripts/\allowbreak{}ci.\allowbreak{}py step 'inspect': enumerators present, TXn\_\allowbreak{}SLP \textless{}= tx\_\allowbreak{}hs(n), GPIO reset values, device settings, console baud \\
+Expected results & all patterns present \\
+Pass/fail criteria & PASS when all patterns are found \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}p{0.22\linewidth}p{0.75\linewidth}@{}}\toprule
+\multicolumn{2}{@{}l}{\reqid{AIEB-TC-0611} Examples use only the simple interface; LED and halt behaviour} \\ \midrule
+Test objective & Examples use only the simple interface; LED and halt behaviour \\
+Requirements & AIEB-SW-REQ-0180, AIEB-SW-REQ-0181 \\
+Verification level & Inspection \\
+Method & Inspection \\
+Preconditions & none \\
+Configuration & examples/\allowbreak{}, src/\allowbreak{}simple/\allowbreak{}bfi\_\allowbreak{}aieb\_\allowbreak{}hal\_\allowbreak{}sf2.\allowbreak{}c \\
+Inputs & sources \\
+Procedure & scripts/\allowbreak{}ci.\allowbreak{}py step 'inspect': examples include only bfi\_\allowbreak{}aieb\_\allowbreak{}hal.\allowbreak{}h (and \textless{}.\allowbreak{}.\allowbreak{}.\allowbreak{}\textgreater{} headers) and call no aieb\_\allowbreak{}/\allowbreak{}console\_\allowbreak{}/\allowbreak{}io\_\allowbreak{}/\allowbreak{}a429\_\allowbreak{}/\allowbreak{}sf2\_\allowbreak{}/\allowbreak{}MSS\_\allowbreak{} function; Halt prints, marks the log and loops; Led checks 0.\allowbreak{}.\allowbreak{}7 and drives the port \\
+Expected results & no violation \\
+Pass/fail criteria & PASS when no violation is found \\
+Actual result & PASS (evidence: reports/ci/checks.json) \\
+\bottomrule\end{longtable}

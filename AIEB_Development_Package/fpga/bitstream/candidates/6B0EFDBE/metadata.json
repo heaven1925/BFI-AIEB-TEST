@@ -1,0 +1,27 @@
+{
+  "bitstream_version": "6B0EFDBE",
+  "signature_usercode": "6B0EFDBE",
+  "file": "sf2_aieb.stp",
+  "sha256": "8d70532a3ea52f7bc8a1a8984d2725a832f9527b6d47bebeb6d6253bbb623842",
+  "target_device": "SmartFusion2 M2S090TS, 484 FBGA, -1, 1.2 V, COM",
+  "libero": "Libero SoC 2025.2",
+  "source_revision": "AIEB_Development_Package (fpga/ sources, see RELEASE_MANIFEST.json)",
+  "build_configuration": "fpga/project/create_project.tcl + build.tcl (batch)",
+  "generation_date": "2026-12-01T20:07:13",
+  "hardware_compatibility": "M2S090TS-EVAL-KIT + AIEB (pin map fpga/constraints/aieb_sf2_pins.csv)",
+  "verification_status": "CANDIDATE - fabric identical to the hardware-validated baseline 6B0EDA7A; this bitstream file itself was not programmed or hardware tested",
+  "pin_check": "PASS",
+  "comparison_with_baseline_6B0EDA7A": {
+    "fabric_component_bitstream_digest": "identical (2516b9f61d6ba436704b6d286145f718e2bc87b4ce8303a2e9d3192427360077)",
+    "design_checksum": "identical (BAB2)",
+    "entire_bitstream_digest": "differs (USERCODE / silicon signature 6B0EFDBE)",
+    "timing_GL0_worst_slack_ns": {
+      "setup": 3.702,
+      "hold": 0.297,
+      "baseline_setup": 3.702,
+      "baseline_hold": 0.297
+    },
+    "pin_report": "identical (dates excluded)",
+    "exported_sys_config": "identical (generation timestamp excluded)"
+  }
+}

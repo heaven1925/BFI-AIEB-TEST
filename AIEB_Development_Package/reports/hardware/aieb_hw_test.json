@@ -1,0 +1,117 @@
+{
+  "elf": "aieb_hw_test.elf",
+  "date": "2026-12-02 00:20:29",
+  "port": "gdb",
+  "summary": "15 passed, 0 failed, 1 skipped -> PASSED",
+  "results": {
+    "AIEB-TC-0400": {
+      "name": "HAL init and device presence",
+      "status": "PASS",
+      "detail": [
+        "AIEB HAL 1.1.0, FPGA register map 1.0.0",
+        "HI-3593 #1: present, TX FIFO 32, RX FIFO 32, RX interrupt yes",
+        "HI-3593 #2: present, TX FIFO 32, RX FIFO 32, RX interrupt yes",
+        "HI-3593 #3: present, TX FIFO 32, RX FIFO 32, RX interrupt yes",
+        "ARINC 429 IP core: present, TX FIFO 32, RX FIFO 64, RX interrupt yes"
+      ]
+    },
+    "AIEB-TC-0401": {
+      "name": "HI-3593 #1 SELFTEST loopback, high speed, RxINT",
+      "status": "PASS",
+      "detail": [
+        "high speed: RX1 8/8, RX2 8/8 (interrupt-driven: words delivered by RxINT)"
+      ]
+    },
+    "AIEB-TC-0402": {
+      "name": "HI-3593 #2 SELFTEST loopback, high speed, RxINT",
+      "status": "PASS",
+      "detail": [
+        "high speed: RX1 8/8, RX2 8/8 (interrupt-driven: words delivered by RxINT)"
+      ]
+    },
+    "AIEB-TC-0403": {
+      "name": "HI-3593 #3 SELFTEST loopback, high speed, RxINT",
+      "status": "PASS",
+      "detail": [
+        "high speed: RX1 8/8, RX2 8/8 (interrupt-driven: words delivered by RxINT)"
+      ]
+    },
+    "AIEB-TC-0404": {
+      "name": "HI-3593 #1 SELFTEST loopback, low speed",
+      "status": "PASS",
+      "detail": [
+        "low speed: RX1 2/2, RX2 2/2 (interrupt-driven: words delivered by RxINT)"
+      ]
+    },
+    "AIEB-TC-0405": {
+      "name": "HI-3593 parity generation and check",
+      "status": "PASS",
+      "detail": []
+    },
+    "AIEB-TC-0406": {
+      "name": "IP core internal loopback, high speed, timing",
+      "status": "PASS",
+      "detail": [
+        "16 words: 5748 us measured, 5760 us expected (36 bit times per word)",
+        "TX1 sent 16 full 0 idle 1 | RX1 received 16 frame_err 0 parity_err 0 ovf 0"
+      ]
+    },
+    "AIEB-TC-0407": {
+      "name": "IP core internal loopback, low speed, timing",
+      "status": "PASS",
+      "detail": [
+        "4 words: 11261 us measured, 11520 us expected (36 bit times per word)",
+        "TX1 sent 4 full 0 idle 1 | RX1 received 4 frame_err 0 parity_err 0 ovf 0"
+      ]
+    },
+    "AIEB-TC-0408": {
+      "name": "IP core label filter",
+      "status": "PASS",
+      "detail": []
+    },
+    "AIEB-TC-0409": {
+      "name": "IP core receive parity check",
+      "status": "PASS",
+      "detail": []
+    },
+    "AIEB-TC-0410": {
+      "name": "IP core transmit FIFO full",
+      "status": "PASS",
+      "detail": [
+        "low speed, 40 words written back-to-back: 33 accepted, 7 rejected with AIEB_ERR_FULL"
+      ]
+    },
+    "AIEB-TC-0411": {
+      "name": "IP core inter-word gap 16 bit times",
+      "status": "PASS",
+      "detail": [
+        "8 words: 3710 us measured, 3840 us expected (48 bit times per word)",
+        "TX1 sent 8 full 0 idle 1 | RX1 received 8 frame_err 0 parity_err 0 ovf 0"
+      ]
+    },
+    "AIEB-TC-0412": {
+      "name": "RS-422 baud rates 115200 / 921600",
+      "status": "PASS",
+      "detail": []
+    },
+    "AIEB-TC-0413": {
+      "name": "RS-422 external cross loopback CH2 <-> CH3",
+      "status": "NOT RUN",
+      "detail": [
+        "skipped: no data on either path: RS-422 cross cable (CH2 <-> CH3) not fitted"
+      ]
+    },
+    "AIEB-TC-0414": {
+      "name": "HAL deinit and re-init on hardware",
+      "status": "PASS",
+      "detail": []
+    },
+    "AIEB-TC-0415": {
+      "name": "platform delay minimum duration",
+      "status": "PASS",
+      "detail": [
+        "io_delay_ms(1): shortest 1001 us; io_delay_us(100): shortest 101 us (50 samples)"
+      ]
+    }
+  }
+}

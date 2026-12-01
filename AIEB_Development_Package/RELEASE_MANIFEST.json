@@ -1,0 +1,145 @@
+{
+  "package": "AIEB_Development_Package",
+  "version": "1.1.0",
+  "release_date": "2026-12-02",
+  "source_revision": {
+    "vcs": "none (package working tree)",
+    "content_sha256": "9bc162425ed22d6048627d3c7d3b256796e4bbe71840d3910ccbd2a9f5c930fa",
+    "baseline": {
+      "name": "BFI-AIEB-SF2-TEST",
+      "snapshot_sha256": "fd7740725fb8027d4c1076c8a3e22ed25f8faaaf141146f83b6e6116959e5505",
+      "public_repository_commit": "1f39796 (older copy)"
+    }
+  },
+  "supported_hardware": [
+    "M2S090TS-EVAL-KIT (SmartFusion2 M2S090TS, 484 FBGA, -1) + AIEB (P18=2-3, P19=2-3)"
+  ],
+  "fpga_bitstream": {
+    "validated_baseline": {
+      "path": "fpga/bitstream/baseline/6B0EDA7A/bitstream/sf2_aieb.stp",
+      "signature": "6B0EDA7A",
+      "checksum": "BAB2",
+      "sha256": "d60cc2785a7d4de1179738f43694177e8637d4d79c8e5527836c14223a531bba",
+      "verification_status": "hardware verified (baseline and this package's hardware tests)"
+    },
+    "candidates": [
+      {
+        "path": "fpga/bitstream/candidates/6B0EFDBE",
+        "signature": "6B0EFDBE",
+        "sha256": "8d70532a3ea52f7bc8a1a8984d2725a832f9527b6d47bebeb6d6253bbb623842",
+        "verification_status": "CANDIDATE - fabric identical to the hardware-validated baseline 6B0EDA7A; this bitstream file itself was not programmed or hardware tested"
+      }
+    ]
+  },
+  "toolchain": {
+    "host_gcc": "gcc.exe (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.5.0",
+    "arm_none_eabi_gcc": "arm-none-eabi-gcc.exe (xPack GNU Arm Embedded GCC, 64-bit) 9.2.1 20191025 (release) [ARM/arm-9-branch revision 277599]",
+    "cmake": "cmake version 4.2.3-msvc3",
+    "python": "3.14.3",
+    "libero_soc": "2025.2 (FPGA build, simulation)",
+    "softconsole": "v2021.1",
+    "cunit": "2.1-3",
+    "gcovr": "7.2"
+  },
+  "external_dependencies": [
+    {
+      "name": "Microchip SmartFusion2 platform firmware",
+      "included": false,
+      "reason": "redistribution terms not stated",
+      "obtain": "scripts/import_vendor_platform.py"
+    },
+    {
+      "name": "CMSIS core V4.5",
+      "included": false,
+      "obtain": "SoftConsole v2021.1"
+    },
+    {
+      "name": "CUnit 2.1-3",
+      "license": "LGPL-2.0",
+      "included": false,
+      "obtain": "CMake download (SHA-256 pinned) or .tools/cunit"
+    },
+    {
+      "name": "gcovr 7.2",
+      "license": "BSD-3-Clause",
+      "included": false,
+      "obtain": "pip"
+    },
+    {
+      "name": "Libero SoC IP cores",
+      "included": false,
+      "obtain": "fpga/scripts/fpga.py cores"
+    },
+    {
+      "name": "ARINC 429 IP core (user IP)",
+      "included": true,
+      "note": "public publication not yet confirmed by the owner"
+    },
+    {
+      "name": "Ballard BTIDriver Python API",
+      "included": false,
+      "obtain": "Ballard USB5G API"
+    }
+  ],
+  "included_artifacts": 492,
+  "artifact_checksums": "SHA256SUMS",
+  "verification_results": {
+    "ci_steps": {
+      "regmap": "PASS",
+      "pins": "PASS",
+      "timing": "PASS",
+      "bitstream": "PASS",
+      "inspect_examples": "PASS",
+      "inspect_simple": "PASS",
+      "inspect_regs": "PASS",
+      "inspect_design": "PASS",
+      "fpga_repro": "PASS",
+      "host": "PASS",
+      "coverage": "PASS",
+      "sanitize": "PASS",
+      "target": "PASS",
+      "no_heap": "PASS",
+      "warnings": "PASS",
+      "static": "PASS",
+      "baseline": "PASS",
+      "sim": "PASS",
+      "hw": "PASS",
+      "trace": "PASS"
+    },
+    "coverage": {
+      "line": 99.9,
+      "branch": 96.6,
+      "function": 100.0
+    },
+    "traceability": {
+      "requirements": 191,
+      "test_cases": 142,
+      "test_status": {
+        "PASS": 141,
+        "FAIL": 0,
+        "NOT RUN": 1,
+        "INCOMPLETE": 0
+      },
+      "requirement_status": {
+        "VERIFIED": 187,
+        "VERIFIED (PARTIAL)": 3,
+        "NOT VERIFIED": 1,
+        "FAILED": 0
+      }
+    },
+    "hardware_test": "15 passed, 0 failed, 1 skipped -> PASSED",
+    "hardware_stress": "1 passed, 0 failed, 0 skipped -> PASSED",
+    "ballard": {
+      "AIEB-TC-0420": "PASS",
+      "AIEB-TC-0421": "PASS"
+    },
+    "fpga_simulation": {
+      "AIEB-TC-0500": "PASS",
+      "AIEB-TC-0501": "PASS",
+      "AIEB-TC-0502": "PASS",
+      "AIEB-TC-0503": "PASS"
+    }
+  },
+  "hardware_verification_status": "partial: HAL verified on the board (AIEB-TC-0400..0416, 0420, 0421); AIEB-TC-0413 (RS-422 cable) NOT RUN; candidate bitstream not programmed",
+  "known_limitations": "docs/DECISIONS.md (K\u0131s\u0131tlar), RELEASE_NOTES.md"
+}

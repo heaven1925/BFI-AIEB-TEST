@@ -54,6 +54,16 @@
  * RS422_2: TXD D1 (J1-55), RXD B1 (J1-56)   RS422_3: TXD D3 (J1-60), RXD D4 (J1-62) */
 #define AIEB_RS422_2_BASE       0x50000000u     /* FIC_0 APB slot 0 */
 #define AIEB_RS422_3_BASE       0x50001000u     /* FIC_0 APB slot 1 */
-#define AIEB_FABRIC_PCLK_HZ     100000000u      /* CoreUARTapb / CORESPI clock (FIC_0, GL0) */
+#define AIEB_FABRIC_PCLK_HZ     100000000u      /* CoreUARTapb / CORESPI / A429 IP clock (FIC_0, GL0) */
+
+/* ---- ARINC 429 IP core in the fabric (FIC_0 APB slot 5) + HI-8596 / HI-8591
+ *   TX1 -> HI-8596 #1: TX1IN E5 (J1-44), TX0IN D5 (J1-45), SLP E4 (J1-42)
+ *   TX2 -> HI-8596 #2: TX1IN G6 (J1-38), TX0IN F5 (J1-37), SLP G5 (J1-36)
+ *   RX1 <- HI-8591 #1: ROUTA C1 (J1-54), ROUTB A2 (J1-51)
+ *   RX2 <- HI-8591 #2: ROUTA B3 (J1-50), ROUTB B2 (J1-49)
+ * #1 / #2 follow the AIEB board (verified with the Ballard on 01.12.2026). The pin selection
+ * document names these pins the other way round (its CH1 = HI-8596 / HI-8591 #2 on the board).
+ * SLP follows the TX speed setting of the core (1 = 100 kbit/s). Interrupt: MSS_INT_F2M[4]. */
+#define AIEB_A429IP_BASE        0x50005000u
 
 #endif /* AIEB_PINS_H */

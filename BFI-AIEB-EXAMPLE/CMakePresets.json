@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "sf2",
+      "displayName": "SmartFusion2 M2S090 (arm-none-eabi, eSRAM) with the AIEB Development Package",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/sf2",
+      "toolchainFile": "${sourceDir}/../AIEB_Development_Package/cmake/arm-none-eabi-sf2.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "AIEB_PACKAGE_DIR": "${sourceDir}/../AIEB_Development_Package"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "sf2", "configurePreset": "sf2" }
+  ]
+}

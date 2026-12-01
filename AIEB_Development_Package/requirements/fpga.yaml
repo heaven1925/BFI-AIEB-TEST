@@ -1,0 +1,103 @@
+# FPGA functional requirements (FRS) - single authoritative source.
+# The behaviour of the ARINC 429 IP core is derived (RE) from its VHDL and testbenches
+# (fpga/rtl/a429_ipcore, user IP, not modified); the integration from fpga/project/*.tcl and
+# fpga/constraints/aieb_sf2_pins.csv. "implementation" lists the HDL/script elements (the
+# IP sources carry no tags because they are not modified by this package).
+document:
+  id: AIEB-FRS
+  title: AIEB FPGA Functional Requirements Specification
+  version: 1.0.0
+requirements:
+  - {id: AIEB-FPGA-REQ-0001, category: Configuration, origin: RE, method: I, source: "fpga/project/settings.tcl",
+     implementation: ["fpga/project/settings.tcl"],
+     text: "The FPGA design shall target the SmartFusion2 M2S090TS device in the 484 FBGA package, speed grade -1, 1.2 V core, commercial range."}
+  - {id: AIEB-FPGA-REQ-0002, category: Clock and reset, origin: RE, method: A, source: "create_project.tcl (FIC_0, GL0)",
+     implementation: ["fpga/project/create_project.tcl"],
+     text: "The FPGA design shall clock the FIC_0 APB peripherals with a 100 MHz clock."}
+  - {id: AIEB-FPGA-REQ-0003, category: Register access, origin: RE, method: A, source: "create_project.tcl slots 0-5",
+     implementation: ["fpga/project/create_project.tcl", "fpga/regmap/aieb_fpga_regmap.yaml"],
+     text: "The FPGA design shall map the RS-422 UARTs, the three HI-3593 SPI controllers and the ARINC 429 IP core to the FIC_0 APB slots 0 to 5 at 0x50000000 + slot x 0x1000."}
+  - {id: AIEB-FPGA-REQ-0004, category: Register access, origin: RE, method: T, source: "a429_apb.vhd IP_ID",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_apb.vhd"],
+     text: "The ARINC 429 IP core shall return 0xA4290100 when its ID register is read."}
+  - {id: AIEB-FPGA-REQ-0005, category: Configuration, origin: RE, method: T, source: "a429_ip_aieb.vhd generics",
+     implementation: ["fpga/rtl/a429_ip_aieb.vhd"],
+     text: "The ARINC 429 IP core instance shall provide 2 transmitters with 32-word FIFOs and 2 receivers with 64-word FIFOs."}
+  - {id: AIEB-FPGA-REQ-0006, category: Data transmission, origin: RE, method: T, source: "a429_tx.vhd; tb_a429_tx X2",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_tx.vhd"],
+     text: "An enabled IP core transmitter shall transmit each 32-bit word starting with bit 0 at 100 kbit/s when CTRL.HS is 1."}
+  - {id: AIEB-FPGA-REQ-0007, category: Data transmission, origin: RE, method: T, source: "tb_a429_tx X6",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_tx.vhd"],
+     text: "An enabled IP core transmitter shall transmit at 12.5 kbit/s when CTRL.HS is 0."}
+  - {id: AIEB-FPGA-REQ-0008, category: Data transmission, origin: RE, method: T, source: "tb_a429_tx X1, X10; AIEB document (NULL default)",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_tx.vhd"],
+     text: "An IP core transmitter shall drive both line-driver inputs low (NULL) after reset and while it has no word to send."}
+  - {id: AIEB-FPGA-REQ-0009, category: Data transmission, origin: RE, method: T, source: "tb_a429_tx X3, X5",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_tx.vhd"],
+     text: "An IP core transmitter shall insert the number of NULL bit times given by its GAP register between consecutive words."}
+  - {id: AIEB-FPGA-REQ-0010, category: Data transmission, origin: RE, method: T, source: "tb_a429_tx X4",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_tx.vhd"],
+     text: "An IP core transmitter shall replace bit 32 with odd parity when CTRL.PAR is 1."}
+  - {id: AIEB-FPGA-REQ-0011, category: Error handling, origin: RE, method: T, source: "tb_a429_apb T9",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_apb.vhd"],
+     text: "The IP core shall set the sticky STAT.OVF flag of a transmitter and discard the word when DATA is written while the transmit FIFO is full."}
+  - {id: AIEB-FPGA-REQ-0012, category: Data reception, origin: RE, method: T, source: "a429ip.h note; tb_a429_rx R9",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_rx.vhd"],
+     text: "An IP core receiver shall accept a word only after at least 1.5 bit times of NULL on its inputs."}
+  - {id: AIEB-FPGA-REQ-0013, category: Data reception, origin: RE, method: T, source: "tb_a429_rx R1, R2, R10",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_rx.vhd"],
+     text: "An enabled IP core receiver shall store each correctly framed 32-bit word in its FIFO in reception order."}
+  - {id: AIEB-FPGA-REQ-0014, category: Error handling, origin: RE, method: T, source: "tb_a429_apb T8",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_apb.vhd"],
+     text: "The IP core shall set the sticky STAT.OVF flag of a receiver and discard the word when a word arrives while the receive FIFO is full."}
+  - {id: AIEB-FPGA-REQ-0015, category: Error handling, origin: RE, method: T, source: "tb_a429_apb T6, T6b",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_apb.vhd"],
+     text: "An IP core receiver with CTRL.PAR set shall discard a word with even parity and set the sticky STAT.PERR flag."}
+  - {id: AIEB-FPGA-REQ-0016, category: Error handling, origin: RE, method: T, source: "tb_a429_rx R3-R8; tb_a429_apb T5",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_rx.vhd"],
+     text: "An IP core receiver shall set the sticky STAT.FERR flag and discard the word when the bit timing, the word length or the line state sequence is invalid."}
+  - {id: AIEB-FPGA-REQ-0017, category: Data reception, origin: RE, method: T, source: "tb_a429_apb T7",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_apb.vhd"],
+     text: "An IP core receiver with CTRL.LFLT set shall store only words whose wire-order low byte has its bit set in LBL0..LBL7."}
+  - {id: AIEB-FPGA-REQ-0018, category: Loopback functionality, origin: RE, method: T, source: "tb_a429_apb T11; HW test 2026-12-01",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_apb.vhd"],
+     text: "The IP core shall route transmitter n to receiver n and hold the line outputs at NULL while CTRL.LOOPBACK is 1."}
+  - {id: AIEB-FPGA-REQ-0019, category: Interrupt handling, origin: RE, method: T, source: "a429_apb.vhd irq_o; tb_a429_apb T10",
+     implementation: ["fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_apb.vhd"],
+     text: "The IP core shall drive its interrupt output high while (IRQSTAT AND IRQEN) is non-zero."}
+  - {id: AIEB-FPGA-REQ-0020, category: Interface behavior, origin: RE, method: I, source: "a429_ip_aieb.vhd",
+     implementation: ["fpga/rtl/a429_ip_aieb.vhd"],
+     text: "The FPGA design shall drive the SLP input of each HI-8596 with the CTRL.HS bit of the corresponding IP core transmitter."}
+  - {id: AIEB-FPGA-REQ-0021, category: Interface behavior, origin: RE, method: A, source: "aieb_sf2_pins.csv (verified with the Ballard 01.12.2026)",
+     implementation: ["fpga/constraints/aieb_sf2_pins.csv", "fpga/rtl/a429_ip_aieb.vhd"],
+     text: "The FPGA design shall connect IP core TX1/TX2 to HI-8596 #1/#2 (TX1IN, TX0IN, SLP) and RX1/RX2 to HI-8591 #1/#2 (ROUTA, ROUTB) at the pins of the pin map."}
+  - {id: AIEB-FPGA-REQ-0022, category: Interface behavior, origin: RE, method: A, source: "aieb_sf2_pins.csv (pull Down)",
+     implementation: ["fpga/constraints/aieb_sf2_pins.csv"],
+     text: "The FPGA design shall enable a pull-down on each HI-8591 receiver output input pin."}
+  - {id: AIEB-FPGA-REQ-0023, category: Interrupt handling, origin: RE, method: A, source: "create_project.tcl MSS_INT_F2M",
+     implementation: ["fpga/project/create_project.tcl"],
+     text: "The FPGA design shall connect the RS-422 RX and TX interrupts to MSS_INT_F2M[0..3] and the IP core interrupt to MSS_INT_F2M[4]."}
+  - {id: AIEB-FPGA-REQ-0024, category: Interrupt handling, origin: RE, method: T, source: "uart_rx_irq.v; baseline RS-422 tests",
+     implementation: ["fpga/rtl/uart_rx_irq.v"],
+     text: "The RS-422 receive interrupt shall be the CoreUARTapb RXRDY level combined with a pulse on the rising edge of each receiver error flag."}
+  - {id: AIEB-FPGA-REQ-0025, category: SPI-based ARINC429, origin: RE, method: T, source: "create_project.tcl a429_spi",
+     implementation: ["fpga/project/create_project.tcl"],
+     text: "Each HI-3593 SPI controller shall operate as SPI master in mode 0 with 8-bit frames and 32-frame FIFOs."}
+  - {id: AIEB-FPGA-REQ-0026, category: Configuration, origin: RE, method: T, source: "create_project.tcl GPIO reset values",
+     implementation: ["fpga/project/create_project.tcl"],
+     text: "The FPGA design shall reset the HI-3593 chip-select outputs to 1, the HI-3593 master-reset output to 0 and the kit LED outputs to 1."}
+  - {id: AIEB-FPGA-REQ-0027, category: Configuration, origin: RE, method: A, source: "check_pins.py",
+     implementation: ["fpga/constraints/aieb_sf2_pins.csv", "fpga/scripts/check_pins.py"],
+     text: "The placed design shall assign every port of the pin map to the package pin, I/O standard and pull setting given in the pin map."}
+  - {id: AIEB-FPGA-REQ-0028, category: Clock and reset, origin: RE, method: A, source: "timing reports",
+     implementation: ["fpga/project/build.tcl"],
+     text: "The placed and routed design shall meet the setup and hold timing constraints at 100 MHz in all analysed corners."}
+  - {id: AIEB-FPGA-REQ-0029, category: Data reception, origin: RE, method: T, source: "a429_ip_aieb.vhd FILT=16; tb_a429_rx R5",
+     implementation: ["fpga/rtl/a429_ip_aieb.vhd", "fpga/rtl/a429_ipcore/a429_ipcore/hdl/a429_rx.vhd"],
+     text: "The IP core receivers shall ignore input pulses shorter than 16 clock periods (160 ns)."}
+  - {id: AIEB-FPGA-REQ-0030, category: Configuration, origin: RE, method: A, source: "build.tcl USERCODE",
+     implementation: ["fpga/project/build.tcl"],
+     text: "The FPGA build shall store a build signature in the device USERCODE."}
+  - {id: AIEB-FPGA-REQ-0031, category: Configuration, origin: DES, method: A, source: "package build reproducibility",
+     implementation: ["fpga/project/create_project.tcl", "fpga/project/build.tcl", "fpga/scripts/fpga.py"],
+     text: "The FPGA build scripts of the package shall reproduce the fabric component bitstream digest of the validated baseline bitstream 6B0EDA7A."}

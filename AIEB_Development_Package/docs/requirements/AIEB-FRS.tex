@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+\usepackage{../common/aiebdoc}
+\docid{AIEB-FRS}
+\doctitle{FPGA Functional Requirements Specification}
+\docversion{1.1.0}
+\docdate{2026-12-02}
+
+\begin{document}
+\aiebtitlepage
+\tableofcontents
+\newpage
+\input{../common/common_sections}
+
+\section{Purpose}
+This specification defines the functional requirements of the SmartFusion2 FPGA design
+\code{aieb\_top} used with the AIEB: the FIC\_0 APB peripherals (two CoreUARTapb for RS-422, three
+CORESPI for the HI-3593 transceivers, the ARINC 429 IP core), their interrupts, the MSS GPIO
+safe states, the pin assignment and the timing closure.
+
+\section{Scope}
+The ARINC 429 IP core (\code{fpga/rtl/a429\_ipcore}, entity \code{a429\_apb}) is user IP and is not
+modified by this package; its behaviour is specified here as observed in its VHDL and verified by
+its testbenches and by hardware tests. The integration (wrapper \code{a429\_ip\_aieb.vhd}, UART
+interrupt generator \code{uart\_rx\_irq.v}, Libero Tcl project, pin map CSV) is part of this
+package. The validated bitstream is \code{fpga/bitstream/baseline/6B0EDA7A}.
+
+\section{Design overview}
+\begin{center}
+\begin{tikzpicture}[node distance=6mm and 10mm, box/.style={draw, rounded corners, align=center, minimum height=9mm, font=\small}]
+\node[box, minimum width=28mm] (mss) {MSS\\Cortex-M3};
+\node[box, right=of mss] (bridge) {COREAHBTOAPB3\\+ CoreAPB3};
+\node[box, right=of bridge, yshift=18mm] (u) {CoreUARTapb x2\\slots 0-1};
+\node[box, right=of bridge] (s) {CORESPI x3\\slots 2-4};
+\node[box, right=of bridge, yshift=-18mm] (ip) {ARINC 429 IP\\slot 5};
+\node[box, right=of u] (rs) {SN65HVD33 x2};
+\node[box, right=of s] (hi) {HI-3593 x3};
+\node[box, right=of ip] (hl) {HI-8596 x2\\HI-8591 x2};
+\draw[-Latex] (mss) -- node[above, font=\scriptsize]{FIC\_0} (bridge);
+\draw[-Latex] (bridge) -- (u); \draw[-Latex] (bridge) -- (s); \draw[-Latex] (bridge) -- (ip);
+\draw[Latex-Latex] (u) -- (rs); \draw[Latex-Latex] (s) -- (hi); \draw[Latex-Latex] (ip) -- (hl);
+\draw[-Latex, dashed] (ip.west) -| node[pos=0.25, below, font=\scriptsize]{MSS\_INT\_F2M[4]} (mss.south);
+\end{tikzpicture}
+\end{center}
+
+\section{Verification methods}
+FPGA simulation (QuestaSim, testbenches of the IP core), hardware tests through the HAL on the
+M2S090TS kit + AIEB, analysis of the Libero reports (timing, pin report) and automated
+inspection of the HDL wrapper and Tcl project (\code{scripts/ci.py}).
+
+\section{Requirements}
+\input{generated/frs_requirements}
+
+\section{Traceability}
+Implementation references are the HDL and Tcl files listed with each requirement; verification
+links and results are in AIEB-TRACE.
+
+\section{Assumptions and limitations}
+\begin{itemize}
+\item The candidate bitstreams built from this package (\code{fpga/bitstream/candidates}) are not
+      hardware verified until a hardware regression run on the board passed; the baseline
+      bitstream 6B0EDA7A is the validated one.
+\item The HI-8596 / HI-8591 device numbering follows the physical AIEB wiring, which is the
+      reverse of the pin selection document [R3]; the CSV keeps both names.
+\item RS-422 interrupt behaviour with line traffic (AIEB-FPGA-REQ-0024) needs an external
+      cross cable for verification.
+\end{itemize}
+\end{document}

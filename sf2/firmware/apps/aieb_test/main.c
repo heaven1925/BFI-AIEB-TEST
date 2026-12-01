@@ -1,9 +1,9 @@
 /*
  * aieb_test: verification tests of the AIEB interfaces (PL SPI (CORESPI) -> HI-3593,
- * CoreUARTapb -> RS-422).
+ * ARINC 429 IP core -> HI-8596 / HI-8591, CoreUARTapb -> RS-422).
  *
  * All tests run once at start-up; results are written to the MMUART_1 console (115200 8N1).
- * Re-run from the console:  a = all, s = SPI, h = HI-3593, r = RS-422
+ * Re-run from the console:  a = all, s = SPI, h = HI-3593, i = ARINC 429 IP, r = RS-422
  * LED0 heartbeat; LED7 on = the last run had failures, LED6 on = all passed.
  */
 #include "board.h"
@@ -19,7 +19,7 @@ static void run(test_plan_t plan)
 
     tk_print_summary(&s);
     g_last_summary = s;
-    console_puts("Re-run: a=all s=SPI h=HI-3593 r=RS-422\r\n");
+    console_puts("Re-run: a=all s=SPI h=HI-3593 i=A429 IP r=RS-422\r\n");
 }
 
 int main(void)
@@ -39,6 +39,7 @@ int main(void)
             case 'a': run(PLAN_ALL);   break;
             case 's': run(PLAN_SPI);   break;
             case 'h': run(PLAN_A429);  break;
+            case 'i': run(PLAN_A429IP); break;
             case 'r': run(PLAN_RS422); break;
             default:                   break;
             }

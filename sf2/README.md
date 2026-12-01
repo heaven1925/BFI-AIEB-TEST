@@ -1,8 +1,8 @@
 # BFI-AIEB SF2 Test
 
-BFI-AIEB kartının SmartFusion2 (M2S090TS Security Evaluation Kit) ile doğrulama testleri. STM32 ile yapılan testlerin ([BFI-AIEB-TEST](../README.md)) SmartFusion2 MSS (Cortex-M3) karşılığıdır. HI-3593'ler FPGA'daki PL SPI (CORESPI) ile, RS-422 kanalları FPGA'daki UART'larla (CoreUARTapb) sürülür.
+BFI-AIEB kartının SmartFusion2 (M2S090TS Security Evaluation Kit) ile doğrulama testleri. STM32 ile yapılan testlerin ([BFI-AIEB-TEST](../BFI-AIEB-TEST/README.md)) SmartFusion2 MSS (Cortex-M3) karşılığıdır. HI-3593'ler FPGA'daki PL SPI (CORESPI) ile, RS-422 kanalları FPGA'daki UART'larla (CoreUARTapb) sürülür.
 
-Son güncelleme: 01.12.2026. Şu anki durum: kitte AIEB FPGA tasarımı (`aieb_top`, PL SPI'li, imza `6B0EA334`) yüklü ve AIEB bağlı.
+Son güncelleme: 01.12.2026. Şu anki durum: kitte AIEB FPGA tasarımı (`aieb_top`, PL SPI ve ARINC 429 IP çekirdeği, imza `6B0EDA7A`, checksum `BAB2`) yüklü ve AIEB bağlı. IP çekirdeği Ballard ile 75/75 doğrulandı (örnek 05).
 
 - **Kart içi testler:** PL SPI, MSS SPI, üç HI-3593 (varlık, yazmaçlar, SELFTEST, kesmeli alım) ve FPGA UART'ların hepsi geçti.
 - **RS-422:** iki kanal öz loopback'te, kanal 2 ↔ kanal 3 çapraz bağlantıda ve bir MOXA USB-RS422 çeviriciyle (yayın, alım, echo) çalıştı.
@@ -72,8 +72,8 @@ Kit LED'leri (LED0–7: E1, F4, F3, G7, H7, J6, H6, H5) yalnızca fabric pinleri
 | [firmware/board/aieb_sf2/](firmware/board/aieb_sf2/) | Kart + FPGA tasarımı: hangi cihaz hangi SPI/CS/UART'ta (`board.h`) |
 | [firmware/tests/](firmware/tests/) | Test senaryoları (taşınabilir); `tests/sf2/` SF2'ye özgü olanlar |
 | [firmware/apps/](firmware/apps/) | Uygulamalar; her klasör bir uygulama (`blink`, `aieb_test`) |
-| [examples/](examples/) | SoftConsole'da açılan örnek projeler (Makefile projesi; kütüphaneleri `firmware/`'den derler). [01_example-rs422-moxa](examples/01_example-rs422-moxa/README.md): iki RS-422 kanalından yayın + alım + echo, MOXA ile. [02_example-a429-ballard](examples/02_example-a429-ballard/README.md): HI-3593 #1 ARINC 429 yayın + alım + echo, Ballard USB 429 ile |
-| [tools/ballard/](tools/ballard/README.md) | Bilgisayar tarafı ARINC 429 araçları (Python): `a429.py` (`lib/a429`'un Python karşılığı), Ballard sarmalayıcısı, Ballard öz testi, AIEB ↔ Ballard dış hat testi |
+| [examples/](examples/) | SoftConsole'da açılan örnek projeler (Makefile projesi; kütüphaneleri `firmware/`'den derler). [01_example-rs422-moxa](examples/01_example-rs422-moxa/README.md): iki RS-422 kanalından yayın + alım + echo, MOXA ile. [02_example-a429-ic1-ballard](examples/02_example-a429-ic1-ballard/README.md) / [03_example-a429-ic2-ballard](examples/03_example-a429-ic2-ballard/README.md) / [04_example-a429-ic3-ballard](examples/04_example-a429-ic3-ballard/README.md): HI-3593 #1 / #2 / #3 ARINC 429 yayın + alım + echo, Ballard USB 429 ile (ortak modüller `firmware/lib/a429link`). [05_example-a429ip-ballard](examples/05_example-a429ip-ballard/README.md): FPGA ARINC 429 IP çekirdeği + HI-8596 / HI-8591, 2 TX + 2 RX aynı anda |
+| [tools/ballard/](tools/ballard/README.md) | Bilgisayar tarafı ARINC 429 araçları (Python): `a429.py` (`lib/a429`'un Python karşılığı), Ballard sarmalayıcısı, Ballard öz testi, AIEB ↔ Ballard dış hat testleri (HI-3593: `aieb_a429_link_test.py`, IP çekirdeği: `aieb_a429ip_link_test.py`), örneklerin Ballard tarafı olan etkileşimli terminal (`ballard_a429_terminal.py`, IP için `--ip`) |
 | [scripts/](scripts/) | Derleme, yükleme, yoklama betikleri |
 | [build/](build/) | Derleme çıktıları: `build/<uygulama>-<bellek>/<uygulama>.elf`, `.map`, `.lst` |
 | [backup/](backup/) | eNVM yedekleri (`envm-2026-11-30.bin`: karttaki özgün uygulama) |
@@ -175,7 +175,7 @@ platform/              Libero çıktısı: CMSIS, MSS/Core sürücüleri, sys_co
 
 ## AIEB testleri
 
-`firmware/apps/aieb_test`: açılışta tüm testler bir kez çalışır, sonuç MMUART_1 konsoluna yazılır. Konsoldan tekrar: `a` hepsi, `s` SPI, `h` HI-3593, `r` RS-422. LED0 kalp atışı; LED6 = hepsi geçti, LED7 = hata var.
+`firmware/apps/aieb_test`: açılışta tüm testler bir kez çalışır, sonuç MMUART_1 konsoluna yazılır. Konsoldan tekrar: `a` hepsi, `s` SPI, `h` HI-3593, `i` ARINC 429 IP çekirdeği, `r` RS-422. LED0 kalp atışı; LED6 = hepsi geçti, LED7 = hata var.
 
 ```powershell
 scripts\test.ps1          # derle + eSRAM'e yükle + çıktıyı özet satırına kadar göster
@@ -207,7 +207,7 @@ Bağlantısı olmayan testler `FAIL` verir (RS-422, HI-3593); çıktıda nedeni 
 
 - **`aieb_test`: 29 geçti, 6 hata.** Kütüphaneler, PL SPI ×3, MSS SPI, HI-3593 ×3 (dördü de) ve CoreUARTapb testlerinin hepsi geçti.
 - 6 hatanın hepsi RS-422 hat testinde. RS-422 kabloları o sırada MOXA'ya bağlıydı, kanallar arasında dış bağlantı yoktu; bu beklenen bir durum.
-- **Ballard ↔ HI-3593 #1:** 36/36 geçti (`tools/ballard/aieb_a429_link_test.py`). Ayrıntı: [Ballard ile ARINC 429 dış hat testi](#ballard-ile-arinc-429-dış-hat-testi).
+- **Ballard ↔ HI-3593 #1:** 38/38 geçti (`tools/ballard/aieb_a429_link_test.py`). Ayrıntı: [Ballard ile ARINC 429 dış hat testi](#ballard-ile-arinc-429-dış-hat-testi).
 
 #### RS-422 çapraz ve öz loopback (aynı gün, imza `6B0E7F9F`)
 
@@ -267,6 +267,7 @@ Ballard USB 429 (UA1420, S/N 3216: alıcılar CH0–CH3, vericiler CH12–CH13) 
 ```powershell
 python tools\ballard\ballard_selftest.py         # Ballard'ın kendi doğrulaması (dış hat kullanılmaz)
 python tools\ballard\aieb_a429_link_test.py      # örnek 02'yi yükler, iki yönü ve iki hızı sınar
+python tools\ballard\ballard_a429_terminal.py    # etkileşimli Ballard terminali (kart örnek 02'yi SoftConsole'da çalıştırırken)
 ```
 
 **Sonuçlar (01.12.2026):**
@@ -278,9 +279,10 @@ python tools\ballard\aieb_a429_link_test.py      # örnek 02'yi yükler, iki yö
 | Ballard CH12 → HI-3593 #1 RX1 (100 / 12,5 kbit/s) | 4 test kelimesi (105, 240, 377, 017) `lib/a429` ile birebir çözüldü, parite doğru. Beklenmeyen kelime yok. RX2 (bağlı değil) sessiz |
 | Echo (RX1 → TX → Ballard) | 4 kelime değişmeden geri döndü |
 | Parite hatası | Ballard'ın hatalı paritede gönderdiği kelime `P=BAD` olarak işaretlendi, alanları yine çözüldü, geri gönderilmedi |
+| Echo kuralı | Kartın kendi yayın etiketini (202) taşıyan kelime `own` olarak işaretlendi, geri gönderilmedi. İki uçta echo açıkken sonsuz döngü yok |
 | Firmware sayaçları | TX FIFO taşması, SPI hatası ve kuyruk kaybı yok |
 
-Toplam: 36/36 kontrol geçti.
+Toplam: 38/38 kontrol geçti.
 
 **Etiket bit sırası kesinleşti.** HI-3593 `TFLIP = 0` / `RFLIP = 0` iken, SPI'dan okunan ve yazılan 32 bitlik kelime `lib/a429`'un hat sırası biçimiyle (uint32 bit n−1 = ARINC bit n, etiket baytı ters) birebir aynı. Simetrik olmayan etiketler (001, 201, 202, 105, 240) iki yönde de doğru çözüldü. Kütüphanede `a429_label()` / `a429_set_label()` kullanılmalı; `a429_label_raw()` yalnızca FLIP açıkken gerekir.
 
@@ -344,11 +346,18 @@ Lisans: `LM_LICENSE_FILE` bu oturumda tanımlı değilse betik kullanıcının k
   - TX/RX FIFO açık: kesmeli çalışmada da tampon payı sağlar; FIFO'suz çekirdekte tek bayt tampon vardır.
   - Kesirli baud açık (1/8 adım, `CTRL3` yazmacı): 100 MHz'de 921600 baud tamsayı bölenle %3 hatalı, kesirle %0.5.
 - **FIC_0 ve kesmeler:** System Builder "doğrudan FIC" modunda; FIC_0'ın AHB-Lite ana arayüzü ve `MSS_INT_F2M[15:0]` dışarıda.
-  - Zincir: FIC_0 → COREAHBTOAPB3 → CoreAPB3 → yuva 0–1 UART'lar, yuva 2–4 CORESPI'ler.
-  - Kesmeler: `MSS_INT_F2M[0]` = RS422_2 RX, `[1]` = RS422_3 RX, `[2]` = RS422_2 TX, `[3]` = RS422_3 TX (NVIC `FabricIrq0..3`). RX hatları [libero/hdl/uart_rx_irq.v](libero/hdl/uart_rx_irq.v) üzerinden: `RXRDY | hata kenarı darbesi (16 saat)`.
+  - Zincir: FIC_0 → COREAHBTOAPB3 → CoreAPB3 → yuva 0–1 UART'lar, yuva 2–4 CORESPI'ler, yuva 5 ARINC 429 IP çekirdeği.
+  - Kesmeler: `MSS_INT_F2M[0]` = RS422_2 RX, `[1]` = RS422_3 RX, `[2]` = RS422_2 TX, `[3]` = RS422_3 TX, `[4]` = ARINC 429 IP (NVIC `FabricIrq0..4`). RX hatları [libero/hdl/uart_rx_irq.v](libero/hdl/uart_rx_irq.v) üzerinden: `RXRDY | hata kenarı darbesi (16 saat)`.
   - Neden: SB, kendi içindeki CoreUARTapb'nin kesmesini `RXRDY | TXRDY | hatalar` olarak OR'luyor ve bu değiştirilemiyor. TXRDY boşta hep 1 olduğundan bu kesme kullanılamaz.
-- **HI-8596 TX0IN/TX1IN (×2):** sabit 0 (CSV'de `const 0`; G6 F5 E5 D5). AIEB pin belgesi açılışta LOW istiyor; kart üzerindeki pull-down'a güvenmek yerine açıkça sürülüyor. A429 IP çekirdeği gelince bunlar onun çıkışları olacak.
-- Kullanılmayan AIEB pinleri (MSS SPI yolu J38, HI-8591 çıkışları, SLP, ACLK) bu tasarımda bağlı değil.
+- **ARINC 429 IP çekirdeği (HI-8596 / HI-8591 yolu):** `libero/external/a429_ipcore` (VHDL, `a429_apb`; kaynaklara dokunulmadı) ve AIEB sarmalayıcısı [libero/hdl/a429_ip_aieb.vhd](libero/hdl/a429_ip_aieb.vhd). Yerleşim:
+  - **Adres ve kesme:** `0x50005000` (yuva 5), kesme `MSS_INT_F2M[4]`.
+  - **Kanallar:** 2 TX, 2 RX; FIFO'lar TX 32, RX 64 kelime.
+  - **TX1 / TX2 → HI-8596 #1 / #2:** TX1IN, TX0IN ve SLP (E5 D5 E4 / G6 F5 G5). SLP, çekirdeğin TX hız ayarını izler.
+  - **RX1 / RX2 ← HI-8591 #1 / #2:** ROUTA, ROUTB (C1 A2 / B3 B2).
+  - **Adlandırma:** #1 / #2 karttaki entegrelerdir (Ballard ile doğrulandı). Pin belgesi bu kanalları ters adlandırıyor: belgedeki CH1 kartta #2. Pinler belgeyle aynı.
+  - **Varsayılan çıkış:** reset sonrası vericiler kapalı ve NULL'da (TX1IN = TX0IN = 0), belgedeki gibi.
+  - **Sürücü ve testler:** `firmware/lib/a429ip`, `aieb_test` içinde kablosuz testler, [örnek 05](examples/05_example-a429ip-ballard/README.md).
+- Kullanılmayan AIEB pinleri (MSS SPI yolu J38, ACLK) bu tasarımda bağlı değil.
 - I/O: tümü LVCMOS33; Bank 2, 3, 5, 8 = 3.3 V (kit kılavuzu Tablo 6). Girişlerde zayıf pull: RXD ve MISO yukarı, kesmeler aşağı (AIEB takılı değilken boşta kalmasın diye).
 
 ### Doğrulama

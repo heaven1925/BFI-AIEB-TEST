@@ -1,0 +1,59 @@
+mr 1
+mr 0
+spi1 op=44
+spi1 op=38 04
+spi1 op=08 20
+spi1 op=10 00
+spi1 op=24 00
+spi1 op=34 00
+spi1 op=84 20
+spi1 op=94 00
+spi1 op=B4 00
+spi2 op=44
+spi2 op=38 04
+spi2 op=08 20
+spi2 op=10 00
+spi2 op=24 00
+spi2 op=34 00
+spi2 op=84 20
+spi2 op=94 00
+spi2 op=B4 00
+spi3 op=44
+spi3 op=38 04
+spi3 op=08 20
+spi3 op=10 00
+spi3 op=24 00
+spi3 op=34 00
+spi3 op=84 20
+spi3 op=94 00
+spi3 op=B4 00
+ip W 00C 00000000
+ip W 004 00000000
+ip W 100 00000008
+ip W 104 00000100
+ip W 10C 00000004
+ip W 200 00000008
+ip W 204 00000700
+ip W 210 FFFFFFFF
+ip W 214 FFFFFFFF
+ip W 218 FFFFFFFF
+ip W 21C FFFFFFFF
+ip W 220 FFFFFFFF
+ip W 224 FFFFFFFF
+ip W 228 FFFFFFFF
+ip W 22C FFFFFFFF
+ip W 200 00000000
+ip W 140 00000008
+ip W 144 00000100
+ip W 14C 00000004
+ip W 240 00000008
+ip W 244 00000700
+ip W 250 FFFFFFFF
+ip W 254 FFFFFFFF
+ip W 258 FFFFFFFF
+ip W 25C FFFFFFFF
+ip W 260 FFFFFFFF
+ip W 264 FFFFFFFF
+ip W 268 FFFFFFFF
+ip W 26C FFFFFFFF
+ip W 240 00000000

@@ -1,0 +1,35 @@
+% GENERATED - do not edit
+\begin{tabular}{@{}ll@{}}\toprule
+Test cases PASS & 141 \\
+Test cases FAIL & 0 \\
+Test cases NOT RUN & 1 \\
+Test cases INCOMPLETE & 0 \\
+Requirements VERIFIED & 187 \\
+Requirements VERIFIED (PARTIAL) & 3 \\
+Requirements NOT VERIFIED & 1 \\
+Requirements FAILED & 0 \\
+\bottomrule\end{tabular}
+\par\medskip
+\begin{longtable}{@{}p{0.16\linewidth}p{0.1\linewidth}p{0.7\linewidth}@{}}\toprule
+CI step & Status & Detail \\ \midrule\endhead
+regmap & PASS & {\footnotesize Register map check: PASS (0 error(s))} \\
+pins & PASS & {\footnotesize Pin report check: 42 ports, 0 errors} \\
+timing & PASS & {\footnotesize GL0 100 MHz, worst setup slack 3.\allowbreak{}702 ns, no violations (multi-corner max/\allowbreak{}min)} \\
+bitstream & PASS & {\footnotesize sf2\_\allowbreak{}aieb.\allowbreak{}stp SHA-256 d60cc2785a7d4de1.\allowbreak{}.\allowbreak{}.\allowbreak{}, signature 6B0EDA7A, M2S090TS 484 FBGA -1} \\
+inspect\_examples & PASS & {\footnotesize examples use only public interfaces} \\
+inspect\_simple & PASS & {\footnotesize examples include only bfi\_\allowbreak{}aieb\_\allowbreak{}hal.\allowbreak{}h and call only BFI\_\allowbreak{}AIEB\_\allowbreak{}HAL\_\allowbreak{}*; LED and halt behaviour present} \\
+inspect\_regs & PASS & {\footnotesize all IP core register accesses use AIEB\_\allowbreak{}REG\_\allowbreak{}READ32/\allowbreak{}WRITE32} \\
+inspect\_design & PASS & {\footnotesize identifiers, SLP \textless{}= HS, device, console, GPIO safe states present} \\
+fpga\_repro & PASS & {\footnotesize candidate 6B0EFDBE: fabric digest and checksum BAB2 identical to baseline 6B0EDA7A, pin report identical, no timing violation} \\
+host & PASS & {\footnotesize GCC 8.\allowbreak{}5.\allowbreak{}0: 100\% tests passed, 0 tests failed out of 3} \\
+coverage & PASS & {\footnotesize line 99.\allowbreak{}9\%, branch 96.\allowbreak{}6\%, function 100.\allowbreak{}0\%} \\
+sanitize & PASS & {\footnotesize MSVC AddressSanitizer: 100\% tests passed, 0 tests failed out of 3 (UBSan: not available on MSVC/\allowbreak{}MinGW)} \\
+target & PASS & {\footnotesize built: 7 ELF files (reports/\allowbreak{}build/\allowbreak{}target\_\allowbreak{}sizes.\allowbreak{}txt)} \\
+no\_heap & PASS & {\footnotesize no malloc/\allowbreak{}calloc/\allowbreak{}realloc/\allowbreak{}free/\allowbreak{}\_\allowbreak{}sbrk reference in libaieb\_\allowbreak{}hal.\allowbreak{}a, libbfi\_\allowbreak{}aieb\_\allowbreak{}hal.\allowbreak{}a, libaieb\_\allowbreak{}port\_\allowbreak{}sf2.\allowbreak{}a, libbfi\_\allowbreak{}aieb\_\allowbreak{}hal\_\allowbreak{}sf2.\allowbreak{}a} \\
+warnings & PASS & {\footnotesize warnings-as-errors builds: \{'host': 'PASS', 'sanitize': 'PASS', 'target': 'PASS'\}} \\
+static & PASS & {\footnotesize MSVC /\allowbreak{}analyze, cppcheck: no finding} \\
+baseline & PASS & {\footnotesize Baseline verification: 283/\allowbreak{}283 files unchanged -\textgreater{} PASS} \\
+sim & PASS & {\footnotesize AIEB-TC-0503 tb\_\allowbreak{}a429\_\allowbreak{}apb: PASS (51 checks ok, 0 failed)} \\
+hw & PASS & {\footnotesize hw\_\allowbreak{}test rc=0, stress rc=0, ballard rc=0, examples rc=0} \\
+trace & PASS & {\footnotesize Traceability check: PASS (0 error(s))} \\
+\bottomrule\end{longtable}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="aieb_regression_tests" tests="8" failures="0">
+  <testsuite name="regression_vs_baseline" tests="8" failures="0">
+    <testcase classname="aieb_regression_tests.regression_vs_baseline" name="AIEB-TC-0300 regression: ARINC 429 word helpers"/>
+    <testcase classname="aieb_regression_tests.regression_vs_baseline" name="AIEB-TC-0301 regression: ring buffer"/>
+    <testcase classname="aieb_regression_tests.regression_vs_baseline" name="AIEB-TC-0302 regression: HI-3593 driver SPI sequences"/>
+    <testcase classname="aieb_regression_tests.regression_vs_baseline" name="AIEB-TC-0303 regression: IP core driver register sequences"/>
+    <testcase classname="aieb_regression_tests.regression_vs_baseline" name="AIEB-TC-0304 regression: receive queues"/>
+    <testcase classname="aieb_regression_tests.regression_vs_baseline" name="AIEB-TC-0305 regression: initialisation sequence (baseline board vs HAL)"/>
+    <testcase classname="aieb_regression_tests.regression_vs_baseline" name="AIEB-TC-0306 regression: transmit path (baseline a429_tx vs HAL)"/>
+    <testcase classname="aieb_regression_tests.regression_vs_baseline" name="AIEB-TC-0307 regression: receive path (baseline rxq vs HAL)"/>
+  </testsuite>
+</testsuites>

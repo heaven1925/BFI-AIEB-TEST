@@ -1,0 +1,57 @@
+\documentclass[10pt]{article}
+\usepackage{../common/aiebdoc}
+\docid{AIEB-STS}
+\doctitle{Software Test Specification}
+\docversion{1.1.0}
+\docdate{2026-12-02}
+
+\begin{document}
+\aiebtitlepage
+\tableofcontents
+\newpage
+\input{../common/common_sections}
+
+\section{Purpose and scope}
+This specification defines the verification activities of the AIEB development package: test
+cases with objective, requirements, level, preconditions, configuration, inputs, procedure,
+expected results, pass/fail criteria and the actual result of the last execution.
+
+\section{Verification levels and environment}
+\begin{longtable}{@{}p{0.2\linewidth}p{0.75\linewidth}@{}}\toprule
+Level & Environment \\ \midrule\endhead
+Host unit tests & CUnit 2.1-3, GCC 8.5 (MinGW) and MSVC 14.50 with AddressSanitizer; device models: HI-3593 (SPI op-code protocol), ARINC 429 IP core (register behaviour from the VHDL), serial port, pins, time base \\
+Software integration & the production HAL with the production drivers on the device models (tests/integration) \\
+Regression & package code versus golden traces recorded from the validated baseline sources (tests/regression, scripts/gen\_regression\_golden.py) \\
+FPGA simulation & QuestaSim (Libero SoC 2025.2) testbenches of the IP core (fpga/sim/run\_sim.py) \\
+Hardware integration & M2S090TS-EVAL-KIT with the baseline bitstream 6B0EDA7A and the AIEB; aieb\_hw\_test.elf in eSRAM (scripts/hw\_run.py --gdb-log) \\
+Hardware functional & as above plus a Ballard USB 429 tester (tests/hardware/host) or an RS-422 cross cable \\
+Analysis / inspection & automated by scripts/ci.py \\ \bottomrule
+\end{longtable}
+
+\section{Execution}
+\begin{tabular}{@{}lp{0.65\linewidth}@{}}\toprule
+Activity & Command (package root) \\ \midrule
+All host steps & \code{python scripts/ci.py} \\
+FPGA simulation & \code{python scripts/ci.py --steps sim} \\
+Hardware & \code{python scripts/ci.py --steps target --with-hw} \\
+Traceability & \code{python scripts/trace.py} \\ \bottomrule
+\end{tabular}
+
+Status values: \textbf{PASS}, \textbf{FAIL}, \textbf{NOT RUN} (precondition not met, e.g.\ missing
+wiring: hardware required), \textbf{BLOCKED}, \textbf{NOT APPLICABLE}.
+
+\section{Results summary}
+\input{generated/results}
+
+\section{Test cases}
+\input{generated/test_cases}
+
+\section{Assumptions and limitations}
+\begin{itemize}
+\item Device models reproduce the documented and observed behaviour of the HI-3593 and the IP
+      core; analogue line behaviour and timing are verified on hardware only.
+\item AIEB-TC-0413 needs an RS-422 cross cable (CH2 $\leftrightarrow$ CH3) and is NOT RUN without it.
+\item Historical baseline evidence (user hardware runs before this package) is listed in
+      \code{requirements/verification.yaml} and is not used as verification of this package.
+\end{itemize}
+\end{document}

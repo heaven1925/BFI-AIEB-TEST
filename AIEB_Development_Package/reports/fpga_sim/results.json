@@ -1,0 +1,38 @@
+{
+  "simulator": "win64",
+  "date": "2026-12-02 00:19:59",
+  "results": {
+    "AIEB-TC-0500": {
+      "testbench": "tb_a429_tx",
+      "status": "PASS",
+      "checks_ok": 34,
+      "checks_failed": 0,
+      "seconds": 5.0,
+      "log": "reports/fpga_sim/tb_a429_tx.log"
+    },
+    "AIEB-TC-0501": {
+      "testbench": "tb_a429_rx",
+      "status": "PASS",
+      "checks_ok": 17,
+      "checks_failed": 0,
+      "seconds": 4.8,
+      "log": "reports/fpga_sim/tb_a429_rx.log"
+    },
+    "AIEB-TC-0502": {
+      "testbench": "tb_a429_txrx",
+      "status": "PASS",
+      "checks_ok": 5,
+      "checks_failed": 0,
+      "seconds": 13.7,
+      "log": "reports/fpga_sim/tb_a429_txrx.log"
+    },
+    "AIEB-TC-0503": {
+      "testbench": "tb_a429_apb",
+      "status": "PASS",
+      "checks_ok": 51,
+      "checks_failed": 0,
+      "seconds": 3.6,
+      "log": "reports/fpga_sim/tb_a429_apb.log"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+------------------------------------------------------------------------------
+                           GCC Code Coverage Report
+Directory: .
+------------------------------------------------------------------------------
+File                                       Lines    Exec  Cover   Missing
+------------------------------------------------------------------------------
+src/drivers/a429/a429_word.c                  84      84   100%
+src/drivers/a429ip/a429ip.c                   93      93   100%
+src/drivers/a429ip/a429ip_rxq.c               43      42    97%   31
+src/drivers/hi3593/hi3593.c                   65      65   100%
+src/drivers/hi3593/hi3593_rxq.c               34      34   100%
+src/drivers/io/io_serial.c                    12      12   100%
+src/drivers/io/io_spi.c                       16      16   100%
+src/drivers/ringbuf/ringbuf.c                 69      69   100%
+src/hal/aieb_hal.c                            39      39   100%
+src/hal/aieb_hal_arinc429.c                  184     184   100%
+src/hal/aieb_hal_arinc429_pl.c               118     118   100%
+src/hal/aieb_hal_arinc429_spi.c              123     123   100%
+src/hal/aieb_hal_rs422.c                     121     121   100%
+src/simple/bfi_aieb_hal.c                    176     176   100%
+src/util/console/console.c                   133     133   100%
+src/util/console/console_tee.c                20      20   100%
+------------------------------------------------------------------------------
+TOTAL                                       1330    1329    99%
+------------------------------------------------------------------------------

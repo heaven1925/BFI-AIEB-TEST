@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-02 00:21:07",
+  "records": 631,
+  "elf": "example_pl_a429_echo.elf",
+  "results": {
+    "AIEB-TC-0420": {
+      "status": "PASS",
+      "detail": [
+        "CH00: 14 beacon words (label 201), counter gaps 0, parity errors 0, receive errors 0, seen on CH01: 0",
+        "CH01: 14 beacon words (label 221), counter gaps 0, parity errors 0, receive errors 0, seen on CH00: 0"
+      ]
+    },
+    "AIEB-TC-0421": {
+      "status": "PASS",
+      "detail": [
+        "CH12 -> CH00: 648D15A2 label 105 SDI 1 data 12345 SSM 3 parity ok echoed 101x, on CH01 0x",
+        "CH12 -> CH00: 03C3C205 label 240 SDI 2 data 0F0F0 SSM 0 parity ok echoed 101x, on CH01 0x",
+        "CH12 -> CH00: DFFFFFFF label 377 SDI 3 data 7FFFF SSM 2 parity ok echoed 101x, on CH01 0x",
+        "CH13 -> CH01: 750C8662 label 106 SDI 2 data 54321 SSM 3 parity ok echoed 100x, on CH00 0x",
+        "CH13 -> CH01: 82828185 label 241 SDI 1 data 0A0A0 SSM 0 parity ok echoed 100x, on CH00 0x",
+        "CH13 -> CH01: D555547F label 376 SDI 0 data 55555 SSM 2 parity ok echoed 100x, on CH00 0x"
+      ]
+    }
+  }
+}

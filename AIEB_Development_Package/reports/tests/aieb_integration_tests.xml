@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="aieb_integration_tests" tests="60" failures="0">
+  <testsuite name="hal_core" tests="10" failures="0">
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0100 HAL init/deinit life cycle"/>
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0101 every operation rejected before init"/>
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0102 deinit closes channels and releases interrupts"/>
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0103 version string and status names"/>
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0104 port validation"/>
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0105 port without devices"/>
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0106 invalid channel and device identifiers"/>
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0107 invalid configuration arguments"/>
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0108 channel open/close state machine"/>
+    <testcase classname="aieb_integration_tests.hal_core" name="AIEB-TC-0109 device information and capabilities"/>
+  </testsuite>
+  <testsuite name="hal_arinc429_spi" tests="15" failures="0">
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0120 SPI init: master reset and device configuration"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0121 SPI init: absent and faulty devices"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0122 SPI tx_open register value and verification"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0123 SPI fixed inter-word gap"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0124 SPI transmit word unchanged"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0125 SPI transmit FIFO full"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0126 SPI transmit bus errors"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0127 SPI rx_open configuration and discard"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0128 SPI polled reception"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0129 SPI interrupt-driven reception"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0130 SPI SELFTEST loopback"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0131 SPI label filter unsupported"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0132 receive queue capacity, overflow and flush"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0133 SPI receive bus errors counted"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_spi" name="AIEB-TC-0134 SPI parity check flags bit 32"/>
+  </testsuite>
+  <testsuite name="hal_arinc429_pl" tests="12" failures="0">
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0140 PL init: probe and reset"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0141 PL core absent or different instance"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0142 PL tx_open registers"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0143 PL transmit on the line, parity generation"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0144 PL transmit FIFO full"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0145 PL tx_close disables the transmitter"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0146 PL polled reception"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0147 PL parity, frame and overflow counters"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0148 PL interrupt mask and ISR"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0149 PL internal loopback"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0150 PL label filter"/>
+    <testcase classname="aieb_integration_tests.hal_arinc429_pl" name="AIEB-TC-0151 deinit resets the IP core"/>
+  </testsuite>
+  <testsuite name="hal_rs422" tests="9" failures="0">
+    <testcase classname="aieb_integration_tests.hal_rs422" name="AIEB-TC-0160 RS-422 open parameter checks"/>
+    <testcase classname="aieb_integration_tests.hal_rs422" name="AIEB-TC-0161 RS-422 open sets the baud rate"/>
+    <testcase classname="aieb_integration_tests.hal_rs422" name="AIEB-TC-0162 RS-422 open discards pending input"/>
+    <testcase classname="aieb_integration_tests.hal_rs422" name="AIEB-TC-0163 RS-422 channel not fitted"/>
+    <testcase classname="aieb_integration_tests.hal_rs422" name="AIEB-TC-0164 RS-422 non-blocking write"/>
+    <testcase classname="aieb_integration_tests.hal_rs422" name="AIEB-TC-0165 RS-422 write-all with timeout"/>
+    <testcase classname="aieb_integration_tests.hal_rs422" name="AIEB-TC-0166 RS-422 non-blocking read"/>
+    <testcase classname="aieb_integration_tests.hal_rs422" name="AIEB-TC-0167 RS-422 receiver errors take-and-clear"/>
+    <testcase classname="aieb_integration_tests.hal_rs422" name="AIEB-TC-0168 RS-422 flush and close"/>
+  </testsuite>
+  <testsuite name="bfi_aieb_hal" tests="14" failures="0">
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0170 BFI default configuration"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0171 BFI init opens every channel and prints the inventory"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0172 BFI init with loopback and low speed"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0173 BFI init failures"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0174 BFI absent devices are skipped and reported"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0175 BFI A429 send builds label/data words"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0176 BFI A429 send message fields"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0177 BFI A429 receive decodes words"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0178 BFI calls before init"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0179 BFI RS-422 send and printf"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0180 BFI RS-422 line reception"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0181 BFI periodic timer"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0182 BFI word printing"/>
+    <testcase classname="aieb_integration_tests.bfi_aieb_hal" name="AIEB-TC-0183 BFI status print and deinit"/>
+  </testsuite>
+</testsuites>

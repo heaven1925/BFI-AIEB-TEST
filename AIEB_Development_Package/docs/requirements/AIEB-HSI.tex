@@ -1,0 +1,70 @@
+\documentclass[10pt]{article}
+\usepackage{../common/aiebdoc}
+\docid{AIEB-HSI}
+\doctitle{Hardware-Software Interface Specification}
+\docversion{1.1.0}
+\docdate{2026-12-02}
+
+\begin{document}
+\aiebtitlepage
+\tableofcontents
+\newpage
+\input{../common/common_sections}
+
+\section{Purpose}
+This specification defines the interface between the AIEB HAL software and the hardware: the
+platform port contract, the FPGA register map, the interrupt lines, the ARINC 429 word format,
+the SPI protocol of the HI-3593 and the board configuration values.
+
+\section{Scope}
+SmartFusion2 M2S090TS MSS with the FPGA design \code{aieb\_top} (signature 6B0EDA7A) and the AIEB.
+The register map is generated from \code{fpga/regmap/aieb\_fpga\_regmap.yaml}, which
+\code{scripts/gen\_regmap.py --check} verifies against the IP core VHDL and the Libero project.
+
+\section{Platform port contract}
+The HAL receives an \code{aieb\_hal\_port\_t} (\code{include/aieb\_hal\_port.h}): SPI devices of the
+HI-3593 (bus + chip select), the shared master-reset pin, the ACLKDIV value, the IP core base
+address, the RS-422 serial ports, the baud-rate function and optional interrupt control functions.
+The port forwards interrupts to \code{aieb\_hal\_a429\_spi\_rx\_isr()} and
+\code{aieb\_hal\_a429\_pl\_isr()} and provides the time base \code{io\_time\_*}.
+
+\section{ARINC 429 word format}
+Words are exchanged in wire order: uint32 bit $n-1$ holds ARINC bit $n$; bits 7..0 hold the label
+in transmission order (most significant label bit first on the line, i.e.\ bit-reversed with
+respect to the octal value). Bit 32 is the parity bit (odd parity). The HI-3593 SPI frames carry
+the word most significant byte first after the op-code; the Ballard BTIDriver uses the
+``reversed label'' format (low byte bit-reversed).
+
+\section{FPGA register map}
+\input{generated/regmap}
+
+\section{Board configuration}
+\begin{tabular}{@{}lp{0.65\linewidth}@{}}\toprule
+Item & Value (config/aieb\_board\_sf2.h) \\ \midrule
+HI-3593 SPI & CORESPI mode 0, 8 bit, SCK 1.5625 MHz, CS\_N on MSS GPIO 8/9/10 \\
+HI-3593 MR & MSS GPIO 16, active high, shared \\
+HI-3593 RxINT & MSS GPIO 17..22 (R1INT/R2INT of \#1..\#3), rising edge \\
+HI-3593 ACLKDIV & 0x04 (4 MHz AIEB oscillator) \\
+RS-422 & CoreUARTapb at 0x50000000 / 0x50001000, 8N1, RX 1024 B / TX 512 B buffers \\
+Console & MMUART\_1 (FlashPro5 channel D), 115200 8N1 \\
+LEDs & MSS GPIO 0..7, active low \\ \bottomrule
+\end{tabular}
+
+\section{Verification methods}
+Tests (host integration tests of the port contract with device models, hardware tests), analysis
+(register map and pin checks) and inspection.
+
+\section{Requirements}
+\input{generated/hsi_requirements}
+
+\section{Traceability}
+See AIEB-TRACE for the verification of each interface requirement.
+
+\section{Assumptions and limitations}
+\begin{itemize}
+\item The FPGA addresses and interrupt lines are valid for the \code{aieb\_top} design only;
+      a different FPGA design needs a new register map YAML and board header.
+\item \code{io\_delay\_ms}/\code{io\_delay\_us} are busy waits of at least the requested time
+      (the baseline \code{io\_delay\_ms} could return up to 1 ms early; corrected, see AIEB-SDD).
+\end{itemize}
+\end{document}

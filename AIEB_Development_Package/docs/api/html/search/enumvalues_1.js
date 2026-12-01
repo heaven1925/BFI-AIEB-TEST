@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['bfi_5fa429_5frx_5fcount_0',['BFI_A429_RX_COUNT',['../bfi__aieb__hal_8h.html#a0a101ba9816c44deca7f56aaae5f3f74a563ecc24f6a997e6fc246424bb7220f2',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5frx_5fpl1_1',['BFI_A429_RX_PL1',['../bfi__aieb__hal_8h.html#a0a101ba9816c44deca7f56aaae5f3f74a210bd3bba641ef71932531100ce7a8bd',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5frx_5fpl2_2',['BFI_A429_RX_PL2',['../bfi__aieb__hal_8h.html#a0a101ba9816c44deca7f56aaae5f3f74a1e1509d42832a2eac6413440a2f7d51c',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5frx_5fspi1_5f1_3',['BFI_A429_RX_SPI1_1',['../bfi__aieb__hal_8h.html#a0a101ba9816c44deca7f56aaae5f3f74a3bcb6a02ce64956d1a4f7807de8d641d',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5frx_5fspi1_5f2_4',['BFI_A429_RX_SPI1_2',['../bfi__aieb__hal_8h.html#a0a101ba9816c44deca7f56aaae5f3f74a08603f18937895fec6990f28535ee97a',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5frx_5fspi2_5f1_5',['BFI_A429_RX_SPI2_1',['../bfi__aieb__hal_8h.html#a0a101ba9816c44deca7f56aaae5f3f74a7f7d8c4ca46f85317d7fb35dec14c920',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5frx_5fspi2_5f2_6',['BFI_A429_RX_SPI2_2',['../bfi__aieb__hal_8h.html#a0a101ba9816c44deca7f56aaae5f3f74a6a5f06545fa6caa1051e425f24029630',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5frx_5fspi3_5f1_7',['BFI_A429_RX_SPI3_1',['../bfi__aieb__hal_8h.html#a0a101ba9816c44deca7f56aaae5f3f74a1cd5de49337bebce5405bc95386bc524',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5frx_5fspi3_5f2_8',['BFI_A429_RX_SPI3_2',['../bfi__aieb__hal_8h.html#a0a101ba9816c44deca7f56aaae5f3f74a9bbf05b1fc96728741621c8619689a30',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5ftx_5fcount_9',['BFI_A429_TX_COUNT',['../bfi__aieb__hal_8h.html#af635f99d5363b15be265a70fb41daf37aba683d6e60306e23955dbb5c2c4f81eb',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5ftx_5fpl1_10',['BFI_A429_TX_PL1',['../bfi__aieb__hal_8h.html#af635f99d5363b15be265a70fb41daf37a50e3342d745cf24f06d2bc29bcce38c4',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5ftx_5fpl2_11',['BFI_A429_TX_PL2',['../bfi__aieb__hal_8h.html#af635f99d5363b15be265a70fb41daf37a24e12769d4830f432f965358a330652b',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5ftx_5fspi1_12',['BFI_A429_TX_SPI1',['../bfi__aieb__hal_8h.html#af635f99d5363b15be265a70fb41daf37abe7a5d6cc7cfe5441298a2255ab1f856',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5ftx_5fspi2_13',['BFI_A429_TX_SPI2',['../bfi__aieb__hal_8h.html#af635f99d5363b15be265a70fb41daf37a4496beab490d8251d9b2bb2963bdd312',1,'bfi_aieb_hal.h']]],
+  ['bfi_5fa429_5ftx_5fspi3_14',['BFI_A429_TX_SPI3',['../bfi__aieb__hal_8h.html#af635f99d5363b15be265a70fb41daf37a5dd9a72bb6623279fb034897a0f67e4a',1,'bfi_aieb_hal.h']]],
+  ['bfi_5frs422_5fch2_15',['BFI_RS422_CH2',['../bfi__aieb__hal_8h.html#abfde1b59a280c6ab711f07d44844f590a31c05cc54d9edf54636b766d43167298',1,'bfi_aieb_hal.h']]],
+  ['bfi_5frs422_5fch3_16',['BFI_RS422_CH3',['../bfi__aieb__hal_8h.html#abfde1b59a280c6ab711f07d44844f590ae68c6e4e7d459c9d7853757d6b07cf0a',1,'bfi_aieb_hal.h']]],
+  ['bfi_5frs422_5fcount_17',['BFI_RS422_COUNT',['../bfi__aieb__hal_8h.html#abfde1b59a280c6ab711f07d44844f590a67c2cb6971584497c4e904c9a230f11e',1,'bfi_aieb_hal.h']]]
+];

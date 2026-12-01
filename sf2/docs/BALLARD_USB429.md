@@ -91,6 +91,9 @@ bticard.CardStop(hcore); bticard.CardClose(hcard)             # CardClose zorunl
 - **Cihaz:** UA1420, S/N 3216, kart 0. ARINC 429 alıcıları CH0–CH3, vericileri CH12–CH13.
 - **Sürücü:** kurulu. Aygıt Yöneticisi'nde "Ballard USB 1553/EBR/429/708/717" (sınıf BTI_AVDBI), durum OK.
 - **Ballard öz testi** (`tools/ballard/ballard_selftest.py`): `CardTest` 0–3 geçti. İç self-test yolunda iki verici → dört alıcı, iki hızda 8/8 etiket, 0 hata. Parite hatası ekleme dört alıcıda da yakalandı.
-- **AIEB HI-3593 #1 ↔ Ballard** (`tools/ballard/aieb_a429_link_test.py`, örnek 02): 36/36 geçti. Etiket bit sırası doğrulandı: `TFLIP = RFLIP = 0` iken HI-3593 SPI kelimesi `lib/a429` biçimiyle aynı.
+- **AIEB HI-3593 #1 ↔ Ballard** (`tools/ballard/aieb_a429_link_test.py`, örnek 02): 38/38 geçti; son iki kontrol kendi etiketini taşıyan kelimenin geri gönderilmemesi. Etiket bit sırası doğrulandı: `TFLIP = RFLIP = 0` iken HI-3593 SPI kelimesi `lib/a429` biçimiyle aynı.
 
 Araçlar ve kullanım: [tools/ballard/README.md](../tools/ballard/README.md).
+- **Etkileşimli kullanım:** kart tarafı örnek 02 SoftConsole'da, Ballard tarafı `tools/ballard/ballard_a429_terminal.py` normal terminalde. İki uçta yayın ve echo açıkken 5 s: hata yok, sayaç kaybı yok, her kelime en fazla bir kez geri döndü.
+- **Anlık gönderim:** `ListAsyncCreate(LISTCRT429_FIFO, …)` ile kurulan asenkron liste, `SchedBuild`'den **önce** kurulmalı. Kuyruğa yazılan kelimeleri zamanlayıcı boşluklarda gönderir.
+- **`SchedBuild(min, max)`:** gerçek periyot bu aralıkta herhangi bir değer olabilir. `[100, 200]` ms'de ~150 ms ölçüldü; dar aralık (`[100, 110]`) ~107 ms verdi. Sayaç kelimesi `MsgIsAccessed` ile gerçekten gönderildikten sonra güncellenir, böylece her karede bir artar.

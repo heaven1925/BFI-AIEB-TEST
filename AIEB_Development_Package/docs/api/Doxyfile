@@ -1,0 +1,25 @@
+# Doxygen configuration of the public AIEB HAL API.
+# Run from the package root:  doxygen docs/api/Doxyfile   (output: docs/api/html)
+PROJECT_NAME           = "AIEB HAL"
+PROJECT_NUMBER         = 1.1.0
+PROJECT_BRIEF          = "AIEB Software & FPGA Development Package - public API"
+OUTPUT_DIRECTORY       = docs/api
+CREATE_SUBDIRS         = NO
+INPUT                  = include config/aieb_hal_config.h config/aieb_board_sf2.h src/port/sf2/aieb_port_sf2.h
+FILE_PATTERNS          = *.h
+RECURSIVE              = YES
+OPTIMIZE_OUTPUT_FOR_C  = YES
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = NO
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = NO
+WARN_LOGFILE           = docs/api/doxygen_warnings.txt
+ALIASES                = "requirement=@par Requirement:^^"
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+GENERATE_XML           = NO
+QUIET                  = YES
+SOURCE_BROWSER         = NO
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = NO

@@ -1,0 +1,25 @@
+make 000 -> 96969400 label=000 raw=00 sdi=0 data=5A5A5 ssm=0 par=1
+make 001 -> B692D180 label=001 raw=80 sdi=1 data=5A4B4 ssm=1 par=1
+make 105 -> D69E1EA2 label=105 raw=A2 sdi=2 data=5A787 ssm=2 par=1
+make 201 -> F69A5B81 label=201 raw=81 sdi=3 data=5A696 ssm=3 par=1
+make 240 -> 16878405 label=240 raw=05 sdi=0 data=5A1E1 ssm=0 par=1
+make 310 -> 3683C113 label=310 raw=13 sdi=1 data=5A0F0 ssm=1 par=1
+make 377 -> D68F0EFF label=377 raw=FF sdi=2 data=5A3C3 ssm=2 par=1
+bnr 0 -> 00000000 -> 0
+bnr 1 -> 00000800 -> 1
+bnr -1 -> 1FFFF800 -> -1
+bnr 12345 -> 0181C800 -> 12345
+bnr -16384 -> 1E000000 -> -16384
+bnr 65535 -> 07FFF800 -> 65535
+bnr -65536 -> 18000000 -> -65536
+bcd 0 -> 00000000 -> 0 ok=1
+bcd 7919 -> 01E46400 -> 7919 ok=1
+bcd 15838 -> 0560E000 -> 15838 ok=1
+bcd 23757 -> 08DD5C00 -> 23757 ok=1
+bcd 31676 -> 0C59D800 -> 31676 ok=1
+bcd 39595 -> 0E565400 -> 39595 ok=1
+bcd 47514 -> 11D45000 -> 47514 ok=1
+bcd 55433 -> 1550CC00 -> 55433 ok=1
+bcd 63352 -> 18CD4800 -> 63352 ok=1
+bcd 71271 -> 1C49C400 -> 71271 ok=1
+bcd 79190 -> 1E464000 -> 79190 ok=1

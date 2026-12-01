@@ -1,0 +1,214 @@
+# Verification activities that are not host CUnit tests (those are discovered from the @test /
+# @verifies tags of tests/unit, tests/integration and tests/regression).
+# level: HW_INTEGRATION | HW_FUNCTIONAL | FPGA_SIMULATION | ANALYSIS | INSPECTION
+# result: where scripts/trace.py reads the actual result
+#   {file: <json>, key: <tc id>}   JSON written by the executing script (results.<id>.status)
+#   {check: <name>}                automated analysis/inspection step of scripts/ci.py
+document:
+  id: AIEB-VER
+  version: 1.1.0
+activities:
+  # ------------------------------------------------------------------ hardware (target)
+  - id: AIEB-TC-0400
+    title: HAL initialisation and device presence on hardware
+    level: HW_INTEGRATION
+    method: T
+    verifies: [AIEB-SW-REQ-0001, AIEB-SW-REQ-0051, AIEB-SW-REQ-0070, AIEB-SW-REQ-0071, AIEB-FPGA-REQ-0003, AIEB-FPGA-REQ-0004, AIEB-FPGA-REQ-0005, AIEB-IF-REQ-0001]
+    preconditions: "M2S090TS kit programmed with the baseline bitstream 6B0EDA7A, AIEB connected (P18 = 2-3, P19 = 2-3), FlashPro5 free."
+    configuration: "build/target-sf2/tests/hardware/aieb_hw_test.elf (eSRAM)"
+    inputs: "none"
+    procedure: ["python scripts/hw_run.py --gdb-log --elf build/target-sf2/tests/hardware/aieb_hw_test.elf --results reports/hardware/aieb_hw_test.json"]
+    expected: "aieb_hal_init returns AIEB_OK; HI-3593 #1..#3 and the IP core present; IP core FIFO depths 32 / 64."
+    pass_fail: "PASS when every check of the case passes."
+    result: {file: reports/hardware/aieb_hw_test.json}
+  - id: AIEB-TC-0401
+    title: HI-3593 #1 SELFTEST loopback at 100 kbit/s, interrupt-driven reception
+    level: HW_INTEGRATION
+    method: T
+    verifies: [AIEB-SW-REQ-0033, AIEB-SW-REQ-0036, AIEB-SW-REQ-0059, AIEB-SW-REQ-0060, AIEB-FPGA-REQ-0025, AIEB-FPGA-REQ-0026, AIEB-IF-REQ-0005, AIEB-IF-REQ-0006, AIEB-IF-REQ-0007]
+    preconditions: "as AIEB-TC-0400"
+    configuration: "aieb_hw_test.elf"
+    inputs: "8 words 0x12345678, 0xA5A5A5A5, 0x5A5A5A5A, 0xFFFFFFFF, 0x00000001, 0x80000000, 0x0F0F0F0F, 0xDEADBE00"
+    procedure: ["open TX/RX1/RX2 of HI-3593 #1 at high speed, enable loopback", "transmit the 8 words", "collect RX1 and RX2 within 50 ms"]
+    expected: "RX1 receives the 8 words unchanged, RX2 their complements; no queue loss, no bus error."
+    pass_fail: "PASS when 8/8 + 8/8 words are correct."
+    result: {file: reports/hardware/aieb_hw_test.json}
+  - {id: AIEB-TC-0402, title: "HI-3593 #2 SELFTEST loopback at 100 kbit/s", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0033, AIEB-SW-REQ-0060, AIEB-IF-REQ-0007], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "as AIEB-TC-0401", procedure: ["as AIEB-TC-0401 on HI-3593 #2"], expected: "as AIEB-TC-0401", pass_fail: "as AIEB-TC-0401",
+     result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0403, title: "HI-3593 #3 SELFTEST loopback at 100 kbit/s", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0033, AIEB-SW-REQ-0060, AIEB-IF-REQ-0007], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "as AIEB-TC-0401", procedure: ["as AIEB-TC-0401 on HI-3593 #3"], expected: "as AIEB-TC-0401", pass_fail: "as AIEB-TC-0401",
+     result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0404, title: "HI-3593 #1 SELFTEST loopback at 12.5 kbit/s", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0053, AIEB-SW-REQ-0054], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "2 words", procedure: ["open HI-3593 #1 at low speed with loopback", "transmit 2 words", "collect within 100 ms"],
+     expected: "2/2 words on RX1, 2/2 complements on RX2", pass_fail: "PASS when all words are correct", result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0405, title: "HI-3593 parity generation and parity check", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0046, AIEB-SW-REQ-0053, AIEB-SW-REQ-0054], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "0x7234ABCD with parity generation; 0x00000003 without", procedure: ["transmit with TPARITY, receive with PARITY check", "transmit an even-parity word without TPARITY"],
+     expected: "first word flagged OK (bit 32 = 0) on RX1 and RX2; second word flagged as error (bit 32 = 1)", pass_fail: "PASS when both flags are as expected",
+     result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0406, title: "IP core internal loopback at 100 kbit/s with timing", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0074, AIEB-SW-REQ-0078, AIEB-SW-REQ-0079, AIEB-FPGA-REQ-0002, AIEB-FPGA-REQ-0006, AIEB-FPGA-REQ-0009, AIEB-FPGA-REQ-0013, AIEB-FPGA-REQ-0018, AIEB-FPGA-REQ-0019, AIEB-FPGA-REQ-0023, AIEB-IF-REQ-0008],
+     preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf", inputs: "16 words on TX1, their complements on TX2",
+     procedure: ["enable loopback, open TX1/TX2/RX1/RX2 at high speed", "wait 3 bit times (receiver synchronisation)", "transmit, collect, measure the time"],
+     expected: "16/16 words on RX1 and RX2, transfer time 5760 us +-15 %", pass_fail: "PASS when content and timing are within limits",
+     result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0407, title: "IP core internal loopback at 12.5 kbit/s with timing", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-FPGA-REQ-0007, AIEB-FPGA-REQ-0012], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "4 words", procedure: ["as AIEB-TC-0406 at low speed"], expected: "4/4 words, 11520 us +-15 %", pass_fail: "as AIEB-TC-0406",
+     result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0408, title: "IP core label filter on hardware", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0040, AIEB-FPGA-REQ-0017], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "labels 310, 311, 310", procedure: ["filter RX1 to label 310", "transmit the 3 words in loopback"], expected: "2 words (data 1 and 3) received",
+     pass_fail: "PASS when exactly the 2 label-310 words arrive", result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0409, title: "IP core receive parity check on hardware", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0076, AIEB-FPGA-REQ-0015], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "0x00000003 (even), 0x00000007 (odd)", procedure: ["receiver with parity check, transmitter without parity generation", "transmit both words"],
+     expected: "only 0x00000007 received, parity_errors = 1", pass_fail: "PASS when both conditions hold", result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0410, title: "IP core transmit FIFO full on hardware", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0020, AIEB-SW-REQ-0022, AIEB-FPGA-REQ-0011], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "40 words written back-to-back at low speed", procedure: ["transmit 40 words without waiting"],
+     expected: "32..34 accepted (FIFO + shifter), the rest rejected with AIEB_ERR_FULL and counted", pass_fail: "PASS when counts match", result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0411, title: "IP core inter-word gap of 16 bit times on hardware", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0072, AIEB-FPGA-REQ-0009], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "8 words, gap 16", procedure: ["as AIEB-TC-0406 with gap_bits = 16"], expected: "8/8 words, 3840 us +-15 %", pass_fail: "as AIEB-TC-0406", result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0412, title: "RS-422 baud rates 115200 and 921600 on hardware", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0103, AIEB-IF-REQ-0009], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf",
+     inputs: "115200, 921600", procedure: ["open each channel at both rates, read the actual rate"], expected: "actual rate within 1 % of the request",
+     pass_fail: "PASS for all 4 combinations", result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0413, title: "RS-422 external cross loopback CH2 <-> CH3", level: HW_FUNCTIONAL, method: T,
+     verifies: [AIEB-SW-REQ-0107, AIEB-SW-REQ-0109, AIEB-FPGA-REQ-0024, AIEB-IF-REQ-0009],
+     preconditions: "RS-422 cross cable CH2 TX -> CH3 RX and CH3 TX -> CH2 RX fitted (otherwise reported NOT RUN)", configuration: "aieb_hw_test.elf",
+     inputs: "32-byte frame per direction at 115200", procedure: ["send on CH2, receive on CH3", "send on CH3, receive on CH2"],
+     expected: "32/32 bytes correct in each direction", pass_fail: "PASS when both directions are correct; NOT RUN when nothing is received on either path",
+     result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0414, title: "HAL deinit and re-init on hardware", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-SW-REQ-0005, AIEB-SW-REQ-0006], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf", inputs: "none",
+     procedure: ["aieb_hal_deinit", "aieb_hal_init"], expected: "both succeed, devices present again", pass_fail: "PASS when all checks pass", result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0415, title: "Platform delay minimum duration", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-IF-REQ-0012], preconditions: "as AIEB-TC-0400", configuration: "aieb_hw_test.elf", inputs: "50 phases",
+     procedure: ["measure io_delay_ms(1) and io_delay_us(100) with io_time_us at 50 phases of the 1 ms tick"], expected: "no delay shorter than requested",
+     pass_fail: "PASS when all 100 samples are >= the request", result: {file: reports/hardware/aieb_hw_test.json}}
+  - {id: AIEB-TC-0416, title: "IP core loopback stress: 100 x (16 words at 100 kbit/s + 4 words at 12.5 kbit/s)", level: HW_INTEGRATION, method: T,
+     verifies: [AIEB-FPGA-REQ-0012, AIEB-FPGA-REQ-0013], preconditions: "as AIEB-TC-0400", configuration: "build/target-sf2/tests/hardware/aieb_hw_stress.elf",
+     inputs: "100 iterations", procedure: ["python scripts/hw_run.py --gdb-log --elf build/target-sf2/tests/hardware/aieb_hw_stress.elf --results reports/hardware/aieb_hw_stress.json"],
+     expected: "no failing iteration", pass_fail: "PASS when all iterations pass", result: {file: reports/hardware/aieb_hw_stress.json}}
+  - {id: AIEB-TC-0420, title: "PL transmit lines to an ARINC 429 tester (Ballard)", level: HW_FUNCTIONAL, method: T,
+     verifies: [AIEB-SW-REQ-0019, AIEB-SW-REQ-0072, AIEB-FPGA-REQ-0006, AIEB-FPGA-REQ-0008, AIEB-FPGA-REQ-0021, AIEB-IF-REQ-0003],
+     preconditions: "Ballard USB 429 wired: HI-8596 #1 -> CH00, HI-8596 #2 -> CH01, CH12 -> HI-8591 #1, CH13 -> HI-8591 #2, GND; BTIDriver Python API installed",
+     configuration: "build/target-sf2/examples/example_pl_a429_echo.elf", inputs: "firmware beacons label 201 (TX1) and 221 (TX2), 200 ms period",
+     procedure: ["python tests/hardware/host/ballard_pl_echo_test.py"], expected: ">= 10 beacon words per channel, consecutive counters, odd parity, no receive errors, no cross-talk",
+     pass_fail: "PASS when all conditions hold", result: {file: reports/hardware/ballard_pl_echo.json}}
+  - {id: AIEB-TC-0421, title: "Tester lines to PL receivers and echo through the HAL", level: HW_FUNCTIONAL, method: T,
+     verifies: [AIEB-SW-REQ-0024, AIEB-SW-REQ-0074, AIEB-FPGA-REQ-0013, AIEB-FPGA-REQ-0021, AIEB-FPGA-REQ-0022],
+     preconditions: "as AIEB-TC-0420", configuration: "as AIEB-TC-0420", inputs: "3 words on CH12, 3 other words on CH13, every 20 ms",
+     procedure: ["python tests/hardware/host/ballard_pl_echo_test.py"], expected: "every word echoed unchanged >= 5 times on its own path, never on the other",
+     pass_fail: "PASS when all conditions hold", result: {file: reports/hardware/ballard_pl_echo.json}}
+  - {id: AIEB-TC-0430, title: "Example spi_a429 on hardware (simple interface, HI-3593 SELFTEST)", level: HW_FUNCTIONAL, method: T,
+     verifies: [AIEB-SW-REQ-0160, AIEB-SW-REQ-0164, AIEB-SW-REQ-0166, AIEB-SW-REQ-0168, AIEB-SW-REQ-0173],
+     preconditions: "AIEB board on the SmartFusion2 kit, baseline bitstream programmed, FlashPro connected; no wiring",
+     configuration: "build/target-sf2/examples/example_spi_a429.elf", inputs: "label 310 with a counter every 500 ms on HI-3593 #1",
+     procedure: ["python tests/hardware/host/examples_check.py"], expected: ">= 5 words on RX1 with consecutive data and odd parity, RX2 receives the complement of every word",
+     pass_fail: "PASS when all conditions hold", result: {file: reports/hardware/examples.json}}
+  - {id: AIEB-TC-0431, title: "Example pl_a429 on hardware (simple interface, IP core loopback)", level: HW_FUNCTIONAL, method: T,
+     verifies: [AIEB-SW-REQ-0166, AIEB-SW-REQ-0168, AIEB-SW-REQ-0172, AIEB-SW-REQ-0175],
+     preconditions: "as AIEB-TC-0430", configuration: "build/target-sf2/examples/example_pl_a429.elf", inputs: "label 201 on TX1, label 221 on TX2, every 200 ms",
+     procedure: ["python tests/hardware/host/examples_check.py"], expected: ">= 10 words per receiver, only its own label, consecutive data, odd parity, status print present",
+     pass_fail: "PASS when all conditions hold", result: {file: reports/hardware/examples.json}}
+  - {id: AIEB-TC-0432, title: "Example integrated on hardware (SPI -> PL gateway, RS-422 report)", level: HW_FUNCTIONAL, method: T,
+     verifies: [AIEB-SW-REQ-0166, AIEB-SW-REQ-0168, AIEB-SW-REQ-0172, AIEB-SW-REQ-0177],
+     preconditions: "as AIEB-TC-0430", configuration: "build/target-sf2/examples/example_integrated.elf", inputs: "label 205 every 100 ms",
+     procedure: ["python tests/hardware/host/examples_check.py"], expected: "sent >= 30, forwarded and arrived at most 2 behind, counters monotonic",
+     pass_fail: "PASS when all conditions hold", result: {file: reports/hardware/examples.json}}
+  - {id: AIEB-TC-0433, title: "Example rs422 on hardware (channels opened by the simple interface)", level: HW_FUNCTIONAL, method: T,
+     verifies: [AIEB-SW-REQ-0160, AIEB-SW-REQ-0161, AIEB-SW-REQ-0174],
+     preconditions: "as AIEB-TC-0430 (the RS-422 data path is AIEB-TC-0413)", configuration: "build/target-sf2/examples/example_rs422.elf",
+     inputs: "default configuration (NULL)", procedure: ["python tests/hardware/host/examples_check.py"],
+     expected: "RS422_2 and RS422_3 open at 115200 baud, example running", pass_fail: "PASS when all conditions hold", result: {file: reports/hardware/examples.json}}
+  - {id: AIEB-TC-0434, title: "Simple interface start-up on hardware (all examples)", level: HW_FUNCTIONAL, method: T,
+     verifies: [AIEB-SW-REQ-0160, AIEB-SW-REQ-0174, AIEB-SW-REQ-0178],
+     preconditions: "as AIEB-TC-0430", configuration: "the four example ELF files", inputs: "none",
+     procedure: ["python tests/hardware/host/examples_check.py"],
+     expected: "one start-up banner with the package version, 4/4 devices present, no STOPPED or ERROR line, console RAM log readable",
+     pass_fail: "PASS when all conditions hold for every example", result: {file: reports/hardware/examples.json}}
+  # ------------------------------------------------------------------ FPGA simulation
+  - {id: AIEB-TC-0500, title: "IP core transmitter testbench (tb_a429_tx)", level: FPGA_SIMULATION, method: T,
+     verifies: [AIEB-FPGA-REQ-0006, AIEB-FPGA-REQ-0007, AIEB-FPGA-REQ-0008, AIEB-FPGA-REQ-0009, AIEB-FPGA-REQ-0010],
+     preconditions: "QuestaSim (Libero) with license", configuration: "fpga/rtl/a429_ipcore/a429_ipcore/tb/tb_a429_tx.vhd", inputs: "testbench stimuli X1..X10",
+     procedure: ["python fpga/sim/run_sim.py"], expected: "==== tb_a429_tx: ALL TESTS PASSED ====", pass_fail: "PASS when the testbench reports all tests passed",
+     result: {file: reports/fpga_sim/results.json}}
+  - {id: AIEB-TC-0501, title: "IP core receiver testbench (tb_a429_rx)", level: FPGA_SIMULATION, method: T,
+     verifies: [AIEB-FPGA-REQ-0012, AIEB-FPGA-REQ-0013, AIEB-FPGA-REQ-0016, AIEB-FPGA-REQ-0029],
+     preconditions: "as AIEB-TC-0500", configuration: "tb_a429_rx.vhd", inputs: "R1..R11", procedure: ["python fpga/sim/run_sim.py"],
+     expected: "==== tb_a429_rx: ALL TESTS PASSED ====", pass_fail: "as AIEB-TC-0500", result: {file: reports/fpga_sim/results.json}}
+  - {id: AIEB-TC-0502, title: "IP core transmitter to receiver testbench (tb_a429_txrx)", level: FPGA_SIMULATION, method: T,
+     verifies: [AIEB-FPGA-REQ-0006, AIEB-FPGA-REQ-0007, AIEB-FPGA-REQ-0013],
+     preconditions: "as AIEB-TC-0500", configuration: "tb_a429_txrx.vhd", inputs: "random words at both speeds", procedure: ["python fpga/sim/run_sim.py"],
+     expected: "==== tb_a429_txrx: ALL TESTS PASSED ====", pass_fail: "as AIEB-TC-0500", result: {file: reports/fpga_sim/results.json}}
+  - {id: AIEB-TC-0503, title: "IP core APB register interface testbench (tb_a429_apb)", level: FPGA_SIMULATION, method: T,
+     verifies: [AIEB-FPGA-REQ-0004, AIEB-FPGA-REQ-0005, AIEB-FPGA-REQ-0011, AIEB-FPGA-REQ-0014, AIEB-FPGA-REQ-0015, AIEB-FPGA-REQ-0016, AIEB-FPGA-REQ-0017, AIEB-FPGA-REQ-0018, AIEB-FPGA-REQ-0019],
+     preconditions: "as AIEB-TC-0500", configuration: "tb_a429_apb.vhd", inputs: "T1..T13", procedure: ["python fpga/sim/run_sim.py"],
+     expected: "==== tb_a429_apb: ALL TESTS PASSED ====", pass_fail: "as AIEB-TC-0500", result: {file: reports/fpga_sim/results.json}}
+  # ------------------------------------------------------------------ analysis / inspection (automated by scripts/ci.py)
+  - {id: AIEB-TC-0600, title: "Register map consistency: YAML vs VHDL vs Libero script vs generated header", level: ANALYSIS, method: A,
+     verifies: [AIEB-IF-REQ-0002, AIEB-FPGA-REQ-0003, AIEB-FPGA-REQ-0023, AIEB-SW-REQ-0092],
+     preconditions: "none", configuration: "fpga/regmap/aieb_fpga_regmap.yaml", inputs: "VHDL, create_project.tcl", procedure: ["python scripts/gen_regmap.py --check"],
+     expected: "Register map check: PASS", pass_fail: "PASS on exit code 0", result: {check: regmap}}
+  - {id: AIEB-TC-0601, title: "Pin map vs placed design pin report", level: ANALYSIS, method: A,
+     verifies: [AIEB-FPGA-REQ-0021, AIEB-FPGA-REQ-0022, AIEB-FPGA-REQ-0027, AIEB-IF-REQ-0011],
+     preconditions: "baseline pin report", configuration: "fpga/constraints/aieb_sf2_pins.csv", inputs: "fpga/bitstream/baseline/6B0EDA7A/reports/aieb_top_pinrpt_name.rpt",
+     procedure: ["python fpga/scripts/check_pins.py --csv fpga/constraints/aieb_sf2_pins.csv --report <pin report>"], expected: "0 errors", pass_fail: "PASS on exit code 0", result: {check: pins}}
+  - {id: AIEB-TC-0602, title: "Timing reports of the baseline bitstream", level: ANALYSIS, method: A,
+     verifies: [AIEB-FPGA-REQ-0028, AIEB-FPGA-REQ-0002],
+     preconditions: "baseline reports", configuration: "fpga/bitstream/baseline/6B0EDA7A/reports", inputs: "*_timing_violations_*.xml",
+     procedure: ["scripts/ci.py step 'timing': parse the violation reports"], expected: "no setup or hold violation", pass_fail: "PASS when all violation lists are empty", result: {check: timing}}
+  - {id: AIEB-TC-0603, title: "Bitstream metadata, signature and device", level: ANALYSIS, method: A,
+     verifies: [AIEB-FPGA-REQ-0001, AIEB-FPGA-REQ-0030],
+     preconditions: "baseline bitstream", configuration: "fpga/bitstream/baseline/6B0EDA7A", inputs: "build_info.json, sf2_aieb.stp, settings.tcl",
+     procedure: ["scripts/ci.py step 'bitstream': SHA-256, signature and device fields"], expected: "SHA-256 equal to BASELINE_MANIFEST.json, signature 6B0EDA7A, device M2S090TS 484 FBGA",
+     pass_fail: "PASS when all fields match", result: {check: bitstream}}
+  - {id: AIEB-TC-0604, title: "No dynamic memory in the production library", level: ANALYSIS, method: A,
+     verifies: [AIEB-SW-REQ-0093], preconditions: "target build", configuration: "build/target-sf2/libaieb_hal.a", inputs: "symbol table",
+     procedure: ["arm-none-eabi-nm -u libaieb_hal.a libaieb_port_sf2.a"], expected: "no malloc, calloc, realloc or free", pass_fail: "PASS when none is referenced", result: {check: no_heap}}
+  - {id: AIEB-TC-0605, title: "Warning-free production builds", level: ANALYSIS, method: A,
+     verifies: [AIEB-SW-REQ-0094], preconditions: "host gcc, MSVC, arm-none-eabi-gcc", configuration: "AIEB_WERROR=ON",
+     inputs: "production sources", procedure: ["scripts/ci.py steps host, sanitize, target (warnings are errors)"], expected: "all three builds succeed",
+     pass_fail: "PASS when all builds succeed", result: {check: warnings}}
+  - {id: AIEB-TC-0606, title: "Static analysis of the production sources", level: ANALYSIS, method: A,
+     verifies: [AIEB-SW-REQ-0094], preconditions: "MSVC /analyze; cppcheck when installed", configuration: "src/hal, src/drivers, src/util, src/port/sf2",
+     inputs: "production sources", procedure: ["python scripts/ci.py --steps static"], expected: "no defect reported by the analysers",
+     pass_fail: "PASS when no finding remains (findings are listed in reports/static)", result: {check: static}}
+  - {id: AIEB-TC-0607, title: "Examples use only the public HAL and port interfaces", level: INSPECTION, method: I,
+     verifies: [AIEB-SW-REQ-0090], preconditions: "none", configuration: "examples/", inputs: "example sources",
+     procedure: ["scripts/ci.py step 'inspect': no include of src/drivers, sf2_*.h, CMSIS or vendor headers, no 'volatile', no '0x500' address literal"],
+     expected: "no violation", pass_fail: "PASS when no violation is found", result: {check: inspect_examples}}
+  - {id: AIEB-TC-0608, title: "Register accesses only through aieb_reg.h", level: INSPECTION, method: I,
+     verifies: [AIEB-SW-REQ-0091], preconditions: "none", configuration: "src/drivers/a429ip", inputs: "driver sources",
+     procedure: ["scripts/ci.py step 'inspect': every 'regs[' access uses AIEB_REG_READ32 / AIEB_REG_WRITE32"], expected: "no direct access",
+     pass_fail: "PASS when no direct access is found", result: {check: inspect_regs}}
+  - {id: AIEB-TC-0609, title: "Channel identifiers and FPGA wrapper inspection", level: INSPECTION, method: I,
+     verifies: [AIEB-SW-REQ-0010, AIEB-SW-REQ-0011, AIEB-SW-REQ-0100, AIEB-FPGA-REQ-0001, AIEB-FPGA-REQ-0020, AIEB-FPGA-REQ-0026, AIEB-IF-REQ-0010],
+     preconditions: "none", configuration: "include/, fpga/rtl/a429_ip_aieb.vhd, fpga/project/*.tcl, src/port/sf2",
+     inputs: "sources", procedure: ["scripts/ci.py step 'inspect': enumerators present, TXn_SLP <= tx_hs(n), GPIO reset values, device settings, console baud"],
+     expected: "all patterns present", pass_fail: "PASS when all patterns are found", result: {check: inspect_design}}
+  - {id: AIEB-TC-0611, title: "Examples use only the simple interface; LED and halt behaviour", level: INSPECTION, method: I,
+     verifies: [AIEB-SW-REQ-0180, AIEB-SW-REQ-0181], preconditions: "none", configuration: "examples/, src/simple/bfi_aieb_hal_sf2.c",
+     inputs: "sources", procedure: ["scripts/ci.py step 'inspect': examples include only bfi_aieb_hal.h (and <...> headers) and call no aieb_/console_/io_/a429_/sf2_/MSS_ function; Halt prints, marks the log and loops; Led checks 0..7 and drives the port"],
+     expected: "no violation", pass_fail: "PASS when no violation is found", result: {check: inspect_simple}}
+
+  - {id: AIEB-TC-0610, title: "FPGA build reproducibility: candidate fabric digest equals the baseline", level: ANALYSIS, method: A,
+     verifies: [AIEB-FPGA-REQ-0031, AIEB-FPGA-REQ-0028, AIEB-FPGA-REQ-0027],
+     preconditions: "a candidate built with python fpga/scripts/fpga.py all", configuration: "fpga/bitstream/candidates/<signature>",
+     inputs: "*.digest, timing and pin reports of candidate and baseline", procedure: ["scripts/ci.py step 'fpga_repro'"],
+     expected: "identical fabric digest and checksum, no timing violation, identical pin report", pass_fail: "PASS when all comparisons hold",
+     result: {check: fpga_repro}}
+
+# Historical evidence from the validated baseline (not verification of this package).
+baseline_evidence:
+  - {ref: "build/_log/test-20261201-173851.log", summary: "aieb_test: 35 passed, 6 failed (RS-422 lines without cable), IP core 6/6"}
+  - {ref: "build/_log/test-20261201-113502.log", summary: "aieb_test with RS-422 ch2<->ch3 cross cable: 35/35 PASS"}
+  - {ref: "user report 2026-12-01", summary: "aieb_a429ip_link_test.py 75/75 PASS (4 lines, both speeds, Ballard); HI-3593 #1 Ballard link test 38/38 PASS"}
+  - {ref: "user screenshot 2026-12-01", summary: "example 05 (A429 IP + Ballard terminal) running in SoftConsole: beacons, RX and echo on all four lines"}
