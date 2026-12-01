@@ -1,13 +1,13 @@
 #include "sf2/sf2_coreuart.h"
 
-/* CoreUARTapb 5.x yazmaclari (surucunun coreuartapb_regs.h'inde CTRL3 yok). */
+/* CoreUARTapb 5.x registers (the driver's coreuartapb_regs.h lacks CTRL3). */
 #define REG(base, off)        (*(volatile uint32_t *)((base) + (off)))
 #define CUART_TXDATA          0x00u
 #define CUART_RXDATA          0x04u
 #define CUART_CTRL1           0x08u   /* BAUD_VALUE[7:0] */
-#define CUART_CTRL2           0x0Cu   /* [7:3] BAUD_VALUE[12:8], [2] tek/cift, [1] parite, [0] 8 bit */
+#define CUART_CTRL2           0x0Cu   /* [7:3] BAUD_VALUE[12:8], [2] odd/even, [1] parity, [0] 8 bit */
 #define CUART_STATUS          0x10u
-#define CUART_CTRL3           0x14u   /* [2:0] BAUD_VALUE kesri (1/8) */
+#define CUART_CTRL3           0x14u   /* [2:0] BAUD_VALUE fraction (1/8) */
 #define CUART_BAUD_MAX        8191u
 
 #define ST_TXRDY              0x01u
@@ -27,7 +27,7 @@ static uint32_t status_to_errors(uint32_t st)
     return e;
 }
 
-/* ---------------------------------------------------------------- yoklamali */
+/* ---------------------------------------------------------------- polled */
 static size_t poll_write(sf2_coreuart_t *u, const uint8_t *buf, size_t len)
 {
     size_t n = 0u;
@@ -53,13 +53,13 @@ static size_t poll_read(sf2_coreuart_t *u, uint8_t *buf, size_t len)
     return n;
 }
 
-/* ---------------------------------------------------------------- kesmeli */
+/* ---------------------------------------------------------------- interrupt-driven */
 static size_t irq_write(sf2_coreuart_t *u, const uint8_t *buf, size_t len)
 {
     uint32_t n = ringbuf_write_bytes(&u->txq, buf, (uint32_t)len);
 
     if (n != 0u) {
-        NVIC_EnableIRQ(u->tx_irqn);       /* TXRDY = 1 oldugu icin hemen kesme gelir */
+        NVIC_EnableIRQ(u->tx_irqn);       /* TXRDY = 1, so the interrupt fires at once */
     }
     return n;
 }
@@ -73,7 +73,7 @@ void sf2_coreuart_tx_isr(sf2_coreuart_t *u)
         REG(u->base, CUART_TXDATA) = b;
     }
     if (ringbuf_empty(&u->txq)) {
-        /* Once kapat, sonra yeniden bak: arada uygulama veri ekleyip kesmeyi actiysa kaybolmasin. */
+        /* Disable first, then re-check: data queued by the application meanwhile must not stall. */
         NVIC_DisableIRQ(u->tx_irqn);
         if (!ringbuf_empty(&u->txq)) {
             NVIC_EnableIRQ(u->tx_irqn);
@@ -81,26 +81,22 @@ void sf2_coreuart_tx_isr(sf2_coreuart_t *u)
     }
 }
 
+/* Interrupt line (FPGA, libero/hdl/uart_rx_irq.v): RXRDY level | short pulse on the rising
+ * edge of an error flag. In FIFO mode the error flags are not cleared by reading RX data but by
+ * the next character, so they are only recorded here. An interrupt caused by an error pulse may
+ * see RXRDY = 0: the loop records the error and returns at once. */
 void sf2_coreuart_rx_isr(sf2_coreuart_t *u)
 {
-    uint32_t guard = 0u;
-
     u->rx_isr_count++;
     for (;;) {
         uint32_t st = REG(u->base, CUART_STATUS);
-        if ((st & ST_ERRORS) != 0u) {
-            u->err_flags |= status_to_errors(st);
-        }
+        u->err_flags |= status_to_errors(st);
         if ((st & ST_RXRDY) == 0u) {
-            if ((st & ST_ERRORS) != 0u && guard++ < 4u) {
-                (void)REG(u->base, CUART_RXDATA);   /* veri yokken kalan hata bayragini temizle */
-                continue;
-            }
             break;
         }
         uint8_t b = (uint8_t)REG(u->base, CUART_RXDATA);
         if (!ringbuf_push(&u->rxq, &b)) {
-            u->err_flags |= IO_SERIAL_ERR_OVERRUN;  /* yazilim tamponu tasti */
+            u->err_flags |= IO_SERIAL_ERR_OVERRUN;  /* software buffer overflow */
         }
     }
 }
@@ -137,8 +133,8 @@ static uint32_t cu_take_errors(void *ctx)
 
 static const io_serial_ops_t s_ops = { cu_write, cu_read, cu_take_errors };
 
-/* ---------------------------------------------------------------- yapilandirma */
-/* bolen/16 - 1, 1/8 birimiyle: x8 = round(pclk / (2 * baud)) - 8 */
+/* ---------------------------------------------------------------- configuration */
+/* divider/16 - 1 in units of 1/8: x8 = round(pclk / (2 * baud)) - 8 */
 static bool baud_split(uint32_t pclk, uint32_t baud, uint32_t *val, uint32_t *frac)
 {
     uint32_t x8;
@@ -164,7 +160,7 @@ io_status_t sf2_coreuart_set_baud(sf2_coreuart_t *u, uint32_t baud)
     if (!baud_split(u->pclk_hz, baud, &val, &frac)) {
         return IO_ERR_PARAM;
     }
-    /* UART_init CTRL1/CTRL2'yi yazar (8N1). */
+    /* UART_init writes CTRL1/CTRL2 (8N1). */
     UART_init(&u->drv, u->base, (uint16_t)val, DATA_8_BITS | NO_PARITY);
     REG(u->base, CUART_CTRL3) = frac;
     u->fraction_ok = ((REG(u->base, CUART_CTRL3) & 7u) == frac);
@@ -204,7 +200,7 @@ io_status_t sf2_coreuart_enable_irq(sf2_coreuart_t *u, IRQn_Type rx_irqn, IRQn_T
     u->irq_mode = true;
     NVIC_ClearPendingIRQ(rx_irqn);
     NVIC_ClearPendingIRQ(tx_irqn);
-    NVIC_EnableIRQ(rx_irqn);              /* TX kesmesi yalnizca veri varken acilir */
+    NVIC_EnableIRQ(rx_irqn);              /* the TX interrupt is enabled only while data is pending */
     return IO_OK;
 }
 
@@ -222,8 +218,8 @@ void sf2_coreuart_disable_irq(sf2_coreuart_t *u)
 
 bool sf2_coreuart_tx_idle(const sf2_coreuart_t *u)
 {
-    /* TXRDY "FIFO dolu degil" demektir; tam bos bilgisini vermez. Yazilim tamponu bos ve
-     * TXRDY = 1 ise kalan bayt sayisi en fazla donanim FIFO'su kadardir. */
+    /* TXRDY means "FIFO not full"; it does not tell whether the FIFO is empty. With an empty
+     * software buffer and TXRDY = 1 at most a hardware FIFO's worth of bytes remains. */
     return (!u->irq_mode || ringbuf_empty(&u->txq)) &&
            (REG(u->base, CUART_STATUS) & ST_TXRDY) != 0u;
 }

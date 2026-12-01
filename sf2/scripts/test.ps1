@@ -1,11 +1,11 @@
-# AIEB dogrulama testlerini calistirir (firmware/apps/aieb_test).
-#   scripts\test.ps1               -> derler, eSRAM'e yukler, test ciktisini OZET satirina kadar gosterir
+# Runs the AIEB verification tests (firmware/apps/aieb_test).
+#   scripts\test.ps1               -> builds, loads into eSRAM, shows the output up to the SUMMARY line
 #   scripts\test.ps1 -NoBuild
 #   scripts\test.ps1 -Port COM19
 #
-# Konsol portu yuklemeden ONCE acilir (testler acilista calisir, cikti kacmasin).
-# Gunluk: build\_log\test-<tarih>.log. Cikis kodu: 0 = tum testler gecti/atlandi, 1 = hata var.
-# eNVM'ye dokunmaz. Yukledikten sonra konsoldan tekrar: a=hepsi s=SPI h=HI-3593 r=RS-422
+# The console port is opened BEFORE loading (the tests run at start-up; no output is lost).
+# Log: build\_log\test-<date>.log. Exit code: 0 = all tests passed/skipped, 1 = failures.
+# Does not touch eNVM. Re-run from the console after loading: a=all s=SPI h=HI-3593 r=RS-422
 param(
     [switch]$NoBuild,
     [string]$Port,
@@ -27,14 +27,14 @@ try {
     if ($NoBuild) { $runArgs.NoBuild = $true }
     & "$PSScriptRoot\run.ps1" @runArgs | Out-Host
 
-    Write-Host "--- $Port (test ciktisi) ---"
+    Write-Host "--- $Port (test output) ---"
     $sw = [Diagnostics.Stopwatch]::StartNew()
     while ($sw.Elapsed.TotalSeconds -lt $TimeoutSec) {
         $chunk = $sp.ReadExisting()
         if ($chunk) {
             Write-Host -NoNewline $chunk
             $text += $chunk
-            if ($text -match '== OZET:[^\r\n]*==') { Start-Sleep -Milliseconds 200; $text += $sp.ReadExisting(); break }
+            if ($text -match '== SUMMARY:[^\r\n]*==') { Start-Sleep -Milliseconds 200; $text += $sp.ReadExisting(); break }
         } else {
             Start-Sleep -Milliseconds 50
         }
@@ -44,7 +44,7 @@ finally {
     $sp.Close()
     Set-Content -Path $log -Value $text -Encoding utf8
 }
-Write-Host "`nGunluk: $log"
-if ($text -notmatch '== OZET:') { throw "Test ozeti $TimeoutSec s icinde gelmedi (program calisti mi?)." }
-if ($text -match '== OZET:[^\r\n]*BASARISIZ') { exit 1 }
+Write-Host "`nLog: $log"
+if ($text -notmatch '== SUMMARY:') { throw "No test summary within $TimeoutSec s (did the program run?)." }
+if ($text -match '== SUMMARY:[^\r\n]*FAILED') { exit 1 }
 exit 0

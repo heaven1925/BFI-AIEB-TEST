@@ -1,6 +1,6 @@
-# Yalnizca firmware aktarimi (sys_config + MSS/fabric suruculeri). Derleme gerektirmez.
+# Firmware export only (sys_config + MSS/fabric drivers). No build required.
 #   scripts\fpga.ps1 firmware
-# Arguman: <cikti_klasoru>
+# Argument: <output_folder>
 
 source [file join [file dirname [info script]] settings.tcl]
 
@@ -10,4 +10,4 @@ open_project -file $prj_file -do_backup_on_convert 0
 step "export_firmware -> $out_dir"
 if {[catch {export_firmware -export_dir $out_dir -create_project {0}} err]} { fail "export_firmware: $err" }
 close_project -save 0
-puts "SCRIPT_TAMAM"
+puts "SCRIPT_DONE"

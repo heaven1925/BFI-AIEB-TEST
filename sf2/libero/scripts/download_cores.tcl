@@ -1,7 +1,7 @@
-# Tasarimin ve firmware aktariminin ihtiyac duydugu cekirdekleri Libero vault'una indirir.
+# Downloads the cores needed by the design and the firmware export into the Libero vault.
 #   scripts\fpga.ps1 cores
-# Yeni bir bilgisayarda bir kez calistirmak yeterli (vault: Libero > Project > Vault/Repositories Settings).
-# Bir cekirdek icin birden cok surum yazilmissa, indirilebilen ilki kullanilir.
+# Running it once on a new computer is sufficient (vault: Libero > Project > Vault/Repositories Settings).
+# If several versions are listed for a core, the first one that can be downloaded is used.
 
 source [file join [file dirname [info script]] settings.tcl]
 
@@ -11,6 +11,7 @@ set cores {
     {Actel:DirectCore:COREAHBTOAPB3:3.1.100}
     {Actel:DirectCore:CoreResetP:7.1.100}
     {Actel:DirectCore:CoreUARTapb:5.2.2}
+    {Actel:DirectCore:CORESPI:5.2.104}
     {Actel:SgCore:FCCC:2.0.201}
     {Actel:SgCore:OSC:2.0.101}
     {Actel:Firmware:SmartFusion2_CMSIS:2.3.105}
@@ -25,9 +26,9 @@ set missing 0
 foreach alternatives $cores {
     set ok 0
     foreach c $alternatives {
-        if {![catch {download_core -vlnv $c}]} { puts "  INDIRILDI $c"; set ok 1; break }
+        if {![catch {download_core -vlnv $c}]} { puts "  DOWNLOADED $c"; set ok 1; break }
     }
-    if {!$ok} { puts "UYARI: indirilemedi: [lindex $alternatives 0]"; incr missing }
+    if {!$ok} { puts "WARNING: could not download: [lindex $alternatives 0]"; incr missing }
 }
-puts "Eksik: $missing"
-puts "SCRIPT_TAMAM"
+puts "Missing: $missing"
+puts "SCRIPT_DONE"

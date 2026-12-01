@@ -3,8 +3,8 @@
 
 #define LB_WORDS 8u
 
-/* ---------------------------------------------------------------- yardimcilar
- * SPI hatalari tek tek denetlenmez: io durumlari OR'lanir, sonda tek denetim yapilir. */
+/* ---------------------------------------------------------------- helpers
+ * SPI errors are not checked one by one: the io statuses are OR-ed and checked once at the end. */
 typedef struct {
     const hi3593_t *dev;
     io_status_t st;
@@ -37,7 +37,7 @@ static void restore_defaults(acc_t *a, uint8_t aclk_div)
     cmd(a, HI3593_OP_SOFT_RESET);
 }
 
-/* ---------------------------------------------------------------- varlik */
+/* ---------------------------------------------------------------- presence */
 void hi3593_test_presence(tk_ctx_t *t, void *arg)
 {
     hi3593_fixture_t *f = (hi3593_fixture_t *)arg;
@@ -48,26 +48,26 @@ void hi3593_test_presence(tk_ctx_t *t, void *arg)
     for (uint32_t i = 0; i < 3u; i++) {
         tsr[i] = rd8(&a, HI3593_OP_R_TSR);
     }
-    tk_info(t, "TSR = %02X %02X %02X (beklenen 01)", tsr[0], tsr[1], tsr[2]);
+    tk_info(t, "TSR = %02X %02X %02X (expected 01)", tsr[0], tsr[1], tsr[2]);
 
-    if (!tk_check(t, a.st == IO_OK, "SPI aktarim hatasi (%d)", (int)a.st)) {
+    if (!tk_check(t, a.st == IO_OK, "SPI transfer error (%d)", (int)a.st)) {
         return;
     }
     if (tsr[0] == 0xFFu) {
-        tk_check(t, false, "yanit yok: MISO hep 1. Kart bagli mi? CS_N / MISO / GND / 3V3 hatti?");
+        tk_check(t, false, "no response: MISO always 1. Board connected? Check CS_N / MISO / GND / 3V3");
         return;
     }
     if (tsr[0] == 0x00u) {
-        tk_check(t, false, "MISO 0'da: entegre beslemesi, MISO kisa devre ya da SCK yok?");
+        tk_check(t, false, "MISO stuck at 0: device supply, MISO short or missing SCK?");
         return;
     }
-    tk_check(t, tsr[0] == tsr[1] && tsr[1] == tsr[2], "okumalar tutarsiz (temas/zamanlama?)");
-    tk_check(t, (tsr[0] & HI3593_TSR_ZERO_MASK) == 0u, "TSR bit 7..3 sifir olmali");
-    tk_check(t, tsr[0] == HI3593_TSR_IDLE, "TX FIFO bos olmali (reset sonrasi)");
+    tk_check(t, tsr[0] == tsr[1] && tsr[1] == tsr[2], "inconsistent reads (contact/timing?)");
+    tk_check(t, (tsr[0] & HI3593_TSR_ZERO_MASK) == 0u, "TSR bits 7..3 must be zero");
+    tk_check(t, tsr[0] == HI3593_TSR_IDLE, "TX FIFO must be empty (after reset)");
     f->present = !tk_failed(t);
 }
 
-/* ---------------------------------------------------------------- yazmaclar */
+/* ---------------------------------------------------------------- registers */
 typedef struct {
     const char *name;
     uint8_t w;
@@ -90,7 +90,7 @@ void hi3593_test_registers(tk_ctx_t *t, void *arg)
     uint32_t bad = 0u;
 
     if (!f->present) {
-        tk_skip(t, "entegre yanit vermiyor (varlik testi)");
+        tk_skip(t, "device not responding (presence test)");
         return;
     }
 
@@ -101,32 +101,32 @@ void hi3593_test_registers(tk_ctx_t *t, void *arg)
             writes++;
             if (v != s_patterns[p]) {
                 if (bad < 4u) {
-                    tk_check(t, false, "%s: yazilan %02X, okunan %02X", s_regs[r].name,
+                    tk_check(t, false, "%s: wrote %02X, read %02X", s_regs[r].name,
                              s_patterns[p], v);
                 }
                 bad++;
             }
         }
     }
-    /* ACLKDIV: yalnizca gecerli bolen degerleri (bit 4..1) */
+    /* ACLKDIV: only valid divider values (bits 4..1) */
     for (uint8_t d = 0x00u; d <= 0x10u; d = (uint8_t)(d + 0x02u)) {
         wr8(&a, HI3593_OP_W_ACLKDIV, d);
         uint8_t v = rd8(&a, HI3593_OP_R_ACLKDIV);
         writes++;
         if (v != d) {
             if (bad < 4u) {
-                tk_check(t, false, "ACLKDIV: yazilan %02X, okunan %02X", d, v);
+                tk_check(t, false, "ACLKDIV: wrote %02X, read %02X", d, v);
             }
             bad++;
         }
     }
     restore_defaults(&a, f->aclk_div);
-    tk_check(t, bad == 0u, "%u/%u yaz-oku hatali", bad, writes);
+    tk_check(t, bad == 0u, "%u/%u write/read-back errors", bad, writes);
     if (bad == 0u) {
-        tk_info(t, "%u yaz-oku dogru (TCR, RX1CR, RX2CR, FLAGINT, ACLKDIV)", writes);
+        tk_info(t, "%u write/read-back correct (TCR, RX1CR, RX2CR, FLAGINT, ACLKDIV)", writes);
     }
 
-    /* CS yalitimi: bu entegrenin RX1CR'sine isaret yaz, digerlerinde gorunmemeli */
+    /* CS isolation: write a marker to this device's RX1CR; it must not appear in the others */
     if (f->peers != NULL && f->n_peers > 0u) {
         uint32_t leaks = 0u;
         wr8(&a, HI3593_OP_W_RX1CR, 0xA5u);
@@ -138,20 +138,20 @@ void hi3593_test_registers(tk_ctx_t *t, void *arg)
             uint8_t v = 0u;
             a.st |= hi3593_read_reg(p->dev, HI3593_OP_R_RX1CR, &v);
             if (v == 0xA5u) {
-                tk_check(t, false, "CS yalitimi: %s'e yazilan deger %s'te de goruldu",
+                tk_check(t, false, "CS isolation: value written to %s also seen in %s",
                          f->name, p->name);
                 leaks++;
             }
         }
         wr8(&a, HI3593_OP_W_RX1CR, 0x00u);
         if (leaks == 0u) {
-            tk_info(t, "CS yalitimi: diger entegreler etkilenmedi");
+            tk_info(t, "CS isolation: other devices unaffected");
         }
     }
-    tk_check(t, a.st == IO_OK, "SPI aktarim hatasi (%d)", (int)a.st);
+    tk_check(t, a.st == IO_OK, "SPI transfer error (%d)", (int)a.st);
 }
 
-/* ---------------------------------------------------------------- ic loopback */
+/* ---------------------------------------------------------------- internal loopback */
 typedef struct {
     bool r1int_seen;
     bool r2int_seen;
@@ -167,8 +167,8 @@ static void latch_int(const hi3593_fixture_t *f, int_seen_t *s)
     }
 }
 
-/* 0x40 gonderir; TX FIFO bosalana ve ilk kelime RX1'e gelene kadar sureleri olcer, sonra son
- * kelimenin de alicilara ulasmasi icin bekler. */
+/* Sends 0x40; measures the time until the TX FIFO is empty and until the first word reaches
+ * RX1, then waits for the last word to reach the receivers. */
 static void send_and_wait(acc_t *a, const hi3593_fixture_t *f, int_seen_t *s,
                           uint32_t *first_us, uint32_t *empty_us, uint32_t timeout_us)
 {
@@ -191,7 +191,7 @@ static void send_and_wait(acc_t *a, const hi3593_fixture_t *f, int_seen_t *s,
             *empty_us = io_time_us() - t0;
         }
     }
-    /* Son kelime FIFO'dan cikinca hala seri hatta olabilir: bir kelime suresi + pay */
+    /* The last word may still be on the serial line after leaving the FIFO: one word time + margin */
     uint32_t extra = (*first_us != 0u) ? (*first_us * 2u + 200u) : timeout_us;
     t0 = io_time_us();
     while ((uint32_t)(io_time_us() - t0) < extra) {
@@ -199,7 +199,7 @@ static void send_and_wait(acc_t *a, const hi3593_fixture_t *f, int_seen_t *s,
     }
 }
 
-/* RX FIFO'yu bosaltir, expected[] ile karsilastirir. Gelen kelime sayisini dondurur. */
+/* Drains the RX FIFO and compares with expected[]. Returns the number of words received. */
 static uint32_t drain(acc_t *a, hi3593_rx_t rx, const uint32_t *expected, uint32_t n,
                       uint32_t *match, uint32_t *bad_exp, uint32_t *bad_got)
 {
@@ -251,56 +251,57 @@ void hi3593_test_selftest(tk_ctx_t *t, void *arg)
     uint32_t bad_got = 0u;
 
     if (!f->present) {
-        tk_skip(t, "entegre yanit vermiyor (varlik testi)");
+        tk_skip(t, "device not responding (presence test)");
         return;
     }
 
-    /* --- Hazirlik */
+    /* --- Setup */
     wr8(&a, HI3593_OP_W_ACLKDIV, f->aclk_div);
     cmd(&a, HI3593_OP_SOFT_RESET);
-    wr8(&a, HI3593_OP_W_RX1CR, 0x00u);           /* tum etiketler, parite yok, yuksek hiz */
+    wr8(&a, HI3593_OP_W_RX1CR, 0x00u);           /* all labels, no parity, high speed */
     wr8(&a, HI3593_OP_W_RX2CR, 0x00u);
-    wr8(&a, HI3593_OP_W_FLAGINT, 0x00u);         /* RxINT: gecerli kelimede darbe */
-    wr8(&a, HI3593_OP_W_TCR, HI3593_TCR_SELFTEST);  /* TMODE = 0: 0x40 bekler */
-    tk_check(t, rd8(&a, HI3593_OP_R_TCR) == HI3593_TCR_SELFTEST, "TCR geri okumasi");
+    wr8(&a, HI3593_OP_W_FLAGINT, 0x00u);         /* RxINT: pulse on a valid word */
+    wr8(&a, HI3593_OP_W_TCR, HI3593_TCR_SELFTEST);  /* TMODE = 0: waits for 0x40 */
+    tk_check(t, rd8(&a, HI3593_OP_R_TCR) == HI3593_TCR_SELFTEST, "TCR read-back");
 
-    /* --- Yuksek hiz, 8 kelime */
+    /* --- High speed, 8 words */
     for (uint32_t i = 0; i < LB_WORDS; i++) {
         a.st |= hi3593_tx_load(f->dev, pat[i]);
     }
-    tk_check(t, rd8(&a, HI3593_OP_R_TSR) == 0x00u, "TX FIFO doldu, TSR 0x00 olmali");
+    tk_check(t, rd8(&a, HI3593_OP_R_TSR) == 0x00u, "TX FIFO loaded, TSR must be 0x00");
 
-    io_delay_ms(3u);   /* TMODE = 0 iken 0x40 gelmeden hicbir sey gonderilmemeli */
+    io_delay_ms(3u);   /* with TMODE = 0 nothing may be sent before 0x40 */
     tk_check(t, (rd8(&a, HI3593_OP_R_RX1SR) & HI3593_SR_FIFO_EMPTY) != 0u &&
                 (rd8(&a, HI3593_OP_R_RX2SR) & HI3593_SR_FIFO_EMPTY) != 0u,
-             "0x40 gonderilmeden alicilara kelime geldi (TMODE kapisi)");
+             "words reached the receivers before 0x40 (TMODE gate)");
 
     send_and_wait(&a, f, &ints, &fus, &eus, 50000u);
-    tk_check(t, rd8(&a, HI3593_OP_R_TSR) == HI3593_TSR_IDLE, "gonderim sonrasi TX FIFO bos degil");
+    tk_check(t, rd8(&a, HI3593_OP_R_TSR) == HI3593_TSR_IDLE, "TX FIFO not empty after transmission");
 
     complement(pat, inv, LB_WORDS);
     c1 = drain(&a, HI3593_RX1, pat, LB_WORDS, &m1, &bad_exp, &bad_got);
     c2 = drain(&a, HI3593_RX2, inv, LB_WORDS, &m2, &bad_exp, &bad_got);
-    tk_check(t, c1 == LB_WORDS && m1 == LB_WORDS, "RX1: %u kelime geldi, %u dogru (beklenen %u)",
+    tk_check(t, c1 == LB_WORDS && m1 == LB_WORDS, "RX1: %u words received, %u correct (expected %u)",
              c1, m1, LB_WORDS);
-    tk_check(t, c2 == LB_WORDS && m2 == LB_WORDS, "RX2 (ters): %u kelime geldi, %u dogru", c2, m2);
+    tk_check(t, c2 == LB_WORDS && m2 == LB_WORDS, "RX2 (complement): %u words received, %u correct", c2, m2);
     if (bad_exp != 0u || bad_got != 0u) {
-        tk_info(t, "ilk hatali kelime: beklenen %08X gelen %08X", bad_exp, bad_got);
+        tk_info(t, "first bad word: expected %08X received %08X", bad_exp, bad_got);
     }
     tk_check(t, rd8(&a, HI3593_OP_R_RX1SR) == HI3593_SR_FIFO_EMPTY &&
                 rd8(&a, HI3593_OP_R_RX2SR) == HI3593_SR_FIFO_EMPTY,
-             "okumadan sonra RX FIFO'lar bos olmali");
+             "RX FIFOs must be empty after reading");
 
-    /* Ic ARINC saati: TFEMPTY son kelime kaydiriciya alininca kalkar -> 7 x 360 darbe */
+    /* Internal ARINC clock: TFEMPTY rises when the last word enters the shifter -> 7 x 360 pulses */
     uint32_t khz = (eus != 0u) ? ((LB_WORDS - 1u) * HI3593_WORD_CLOCKS * 1000u) / eus : 0u;
-    tk_info(t, "yuksek hiz: %u/%u + %u/%u kelime, ilk kelime %u us, ic saat ~%u kHz",
+    tk_info(t, "high speed: %u/%u + %u/%u words, first word %u us, internal clock ~%u kHz",
             m1, LB_WORDS, m2, LB_WORDS, fus, khz);
     tk_check(t, khz >= 900u && khz <= 1100u,
-             "ic ARINC saati ~1000 kHz olmali (ACLKDIV=%02X kart osilatoruyle uyusmuyor?)",
+             "internal ARINC clock must be ~1000 kHz (ACLKDIV=%02X does not match the board oscillator?)",
              f->aclk_div);
 
-    /* --- Parite: verici bit 32'yi parite yapar; alici PARITY=1 iken tek parite tutarsa
-     * bit 32 = 0, tutmazsa 1 (DS3593 s.10). Tumleyen ayni parite sinifinda kalir. */
+    /* --- Parity: the transmitter fills bit 32 with parity; with PARITY=1 the receiver clears
+     * bit 32 if the odd parity is correct and sets it otherwise (DS3593 p.10). The complement
+     * stays in the same parity class. */
     {
         const uint32_t w = 0x7234ABCDu;
         const uint32_t ok1[1] = { w & 0x7FFFFFFFu };
@@ -311,22 +312,22 @@ void hi3593_test_selftest(tk_ctx_t *t, void *arg)
         wr8(&a, HI3593_OP_W_RX1CR, HI3593_RCR_PARITY);
         wr8(&a, HI3593_OP_W_RX2CR, HI3593_RCR_PARITY);
 
-        wr8(&a, HI3593_OP_W_TCR, HI3593_TCR_SELFTEST | HI3593_TCR_TPARITY);   /* tek parite */
+        wr8(&a, HI3593_OP_W_TCR, HI3593_TCR_SELFTEST | HI3593_TCR_TPARITY);   /* odd parity */
         a.st |= hi3593_tx_load(f->dev, w);
         send_and_wait(&a, f, &ints, &fus, &eus, 20000u);
         (void)drain(&a, HI3593_RX1, ok1, 1u, &m1, NULL, NULL);
         (void)drain(&a, HI3593_RX2, ok2, 1u, &m2, NULL, NULL);
-        tk_check(t, m1 == 1u && m2 == 1u, "tek parite: alicilar dogru kabul etmeli (bit32=0)");
+        tk_check(t, m1 == 1u && m2 == 1u, "odd parity: receivers must accept as correct (bit32=0)");
 
         wr8(&a, HI3593_OP_W_TCR, HI3593_TCR_SELFTEST | HI3593_TCR_TPARITY | HI3593_TCR_ODDEVEN);
         a.st |= hi3593_tx_load(f->dev, w);
         send_and_wait(&a, f, &ints, &fus, &eus, 20000u);
         (void)drain(&a, HI3593_RX1, bad1, 1u, &m1, NULL, NULL);
         (void)drain(&a, HI3593_RX2, bad2, 1u, &m2, NULL, NULL);
-        tk_check(t, m1 == 1u && m2 == 1u, "cift parite: alicilar hatayi isaretlemeli (bit32=1)");
+        tk_check(t, m1 == 1u && m2 == 1u, "even parity: receivers must flag the error (bit32=1)");
     }
 
-    /* --- Dusuk hiz (12.5 kbps), 2 kelime */
+    /* --- Low speed (12.5 kbps), 2 words */
     {
         static const uint32_t ls[2] = { 0x3C3C3C3Cu, 0x12C3C3C3u };
         uint32_t ls_inv[2];
@@ -340,21 +341,21 @@ void hi3593_test_selftest(tk_ctx_t *t, void *arg)
         send_and_wait(&a, f, &ints, &fus, &eus, 100000u);
         (void)drain(&a, HI3593_RX1, ls, 2u, &m1, NULL, NULL);
         (void)drain(&a, HI3593_RX2, ls_inv, 2u, &m2, NULL, NULL);
-        tk_check(t, m1 == 2u && m2 == 2u, "dusuk hiz: RX1 %u/2, RX2 %u/2 dogru", m1, m2);
-        tk_info(t, "dusuk hiz: ilk kelime %u us", fus);
+        tk_check(t, m1 == 2u && m2 == 2u, "low speed: RX1 %u/2, RX2 %u/2 correct", m1, m2);
+        tk_info(t, "low speed: first word %u us", fus);
     }
 
-    /* --- Kesme pinleri (yalnizca bagliysa bilgi amacli) */
+    /* --- Interrupt pins (informational, only if connected) */
     if (f->r1int != NULL || f->r2int != NULL) {
-        tk_info(t, "R1INT darbesi %s, R2INT darbesi %s",
-                ints.r1int_seen ? "goruldu" : "GORULMEDI", ints.r2int_seen ? "goruldu" : "GORULMEDI");
+        tk_info(t, "R1INT pulse %s, R2INT pulse %s",
+                ints.r1int_seen ? "seen" : "NOT SEEN", ints.r2int_seen ? "seen" : "NOT SEEN");
     }
 
     restore_defaults(&a, f->aclk_div);
-    tk_check(t, a.st == IO_OK, "SPI aktarim hatasi (%d)", (int)a.st);
+    tk_check(t, a.st == IO_OK, "SPI transfer error (%d)", (int)a.st);
 }
 
-/* ---------------------------------------------------------------- kesmeli alim */
+/* ---------------------------------------------------------------- interrupt-driven reception */
 void hi3593_test_irq_rx(tk_ctx_t *t, void *arg)
 {
     static const uint32_t pat[LB_WORDS] = {
@@ -369,11 +370,11 @@ void hi3593_test_irq_rx(tk_ctx_t *t, void *arg)
     uint32_t t0;
 
     if (!f->present) {
-        tk_skip(t, "entegre yanit vermiyor (varlik testi)");
+        tk_skip(t, "device not responding (presence test)");
         return;
     }
 
-    /* Hazirlik: SELFTEST, yuksek hiz, RxINT gecerli kelimede darbe (FLAGINT = 0) */
+    /* Setup: SELFTEST, high speed, RxINT pulse on a valid word (FLAGINT = 0) */
     wr8(&a, HI3593_OP_W_ACLKDIV, f->aclk_div);
     cmd(&a, HI3593_OP_SOFT_RESET);
     wr8(&a, HI3593_OP_W_RX1CR, 0x00u);
@@ -389,7 +390,7 @@ void hi3593_test_irq_rx(tk_ctx_t *t, void *arg)
     }
     cmd(&a, HI3593_OP_TX_SEND);
 
-    /* Yalnizca kuyruklara bakilir; SPI'a ana donguden dokunulmaz. 8 kelime ~3 ms surer. */
+    /* Only the queues are inspected; the main loop does not touch SPI. 8 words take ~3 ms. */
     t0 = io_time_ms();
     while ((uint32_t)(io_time_ms() - t0) < 50u &&
            (hi3593_rxq_count(x->rxq[0]) < LB_WORDS || hi3593_rxq_count(x->rxq[1]) < LB_WORDS)) {
@@ -406,16 +407,16 @@ void hi3593_test_irq_rx(tk_ctx_t *t, void *arg)
             got[r]++;
         }
     }
-    tk_info(t, "RX1: %u kelime (%u dogru), %u kesme   RX2: %u kelime (%u dogru), %u kesme",
+    tk_info(t, "RX1: %u words (%u correct), %u interrupts   RX2: %u words (%u correct), %u interrupts",
             got[0], match[0], x->rxq[0]->services, got[1], match[1], x->rxq[1]->services);
     tk_check(t, x->rxq[0]->services > 0u && x->rxq[1]->services > 0u,
-             "RxINT kesmesi gelmedi (R1INT/R2INT hatti, FPGA GPIO kesmesi?)");
-    tk_check(t, got[0] == LB_WORDS && match[0] == LB_WORDS, "RX1 kuyrugu: %u/%u dogru", match[0], LB_WORDS);
-    tk_check(t, got[1] == LB_WORDS && match[1] == LB_WORDS, "RX2 kuyrugu (ters): %u/%u dogru", match[1], LB_WORDS);
+             "no RxINT interrupt (R1INT/R2INT line, FPGA GPIO interrupt?)");
+    tk_check(t, got[0] == LB_WORDS && match[0] == LB_WORDS, "RX1 queue: %u/%u correct", match[0], LB_WORDS);
+    tk_check(t, got[1] == LB_WORDS && match[1] == LB_WORDS, "RX2 queue (complement): %u/%u correct", match[1], LB_WORDS);
     tk_check(t, hi3593_rxq_dropped(x->rxq[0]) == 0u && hi3593_rxq_dropped(x->rxq[1]) == 0u,
-             "kuyruk tasmasi");
-    tk_check(t, x->rxq[0]->spi_errors == 0u && x->rxq[1]->spi_errors == 0u, "kesmede SPI hatasi");
+             "queue overflow");
+    tk_check(t, x->rxq[0]->spi_errors == 0u && x->rxq[1]->spi_errors == 0u, "SPI error in the interrupt");
 
     restore_defaults(&a, f->aclk_div);
-    tk_check(t, a.st == IO_OK, "SPI aktarim hatasi (%d)", (int)a.st);
+    tk_check(t, a.st == IO_OK, "SPI transfer error (%d)", (int)a.st);
 }

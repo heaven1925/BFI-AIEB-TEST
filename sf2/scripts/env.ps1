@@ -1,5 +1,5 @@
-# Ortak ayarlar. Diger betikler bunu ". $PSScriptRoot\env.ps1" ile yukler.
-# SoftConsole baska bir yere kuruluysa SC_INSTALL_DIR ortam degiskenini ayarlayin.
+# Common settings. The other scripts load this with ". $PSScriptRoot\env.ps1".
+# If SoftConsole is installed elsewhere, set the SC_INSTALL_DIR environment variable.
 
 $ErrorActionPreference = 'Stop'
 
@@ -16,41 +16,42 @@ $SF2.OpenOcd  = Join-Path $SF2.SC 'openocd\bin\openocd.exe'
 $SF2.Gdb      = Join-Path $SF2.GccBin 'arm-none-eabi-gdb.exe'
 
 if (-not (Test-Path $SF2.OpenOcd)) {
-    throw "SoftConsole bulunamadi: $($SF2.SC)  (SC_INSTALL_DIR ortam degiskenini ayarlayin)"
+    throw "SoftConsole not found: $($SF2.SC)  (set the SC_INSTALL_DIR environment variable)"
 }
 
-# Libero SoC (FPGA tasarimi). Baska bir yere kuruluysa LIBERO_INSTALL_DIR ortam degiskenini ayarlayin.
+# Libero SoC (FPGA design). If installed elsewhere, set the LIBERO_INSTALL_DIR environment variable.
 $SF2.LiberoDir = if ($env:LIBERO_INSTALL_DIR) { $env:LIBERO_INSTALL_DIR.TrimEnd('\', '/') } else { 'C:\Microchip\Libero_SoC_2025.2\Libero_SoC' }
 $SF2.Libero    = Join-Path $SF2.LiberoDir 'Designer\bin\libero.exe'
 $SF2.LiberoPrj = Join-Path $SF2.Root 'libero'
 $SF2.FpgaOut   = Join-Path $SF2.Build 'fpga'
 
-# Libero lisansi: LM_LICENSE_FILE bu oturumda yoksa kullanicinin kalici ortam degiskeninden alinir
-# (degisken, VS Code / terminal acildiktan sonra tanimlandiysa da calissin diye).
+# Libero license: if LM_LICENSE_FILE is not set in this session it is taken from the user's
+# persistent environment (so it also works when the variable was defined after VS Code / the
+# terminal was started).
 function Set-LiberoLicenseEnv {
     if ($env:LM_LICENSE_FILE) { return }
     foreach ($scope in 'User', 'Machine') {
         $v = [Environment]::GetEnvironmentVariable('LM_LICENSE_FILE', $scope)
         if ($v) {
-            # Kendine atif ("...;%LM_LICENSE_FILE%") gibi acilmamis parcalari at
+            # Drop unexpanded parts such as a self reference ("...;%LM_LICENSE_FILE%")
             $parts = $v -split ';' | Where-Object { $_ -and $_ -notmatch '%' }
             $env:LM_LICENSE_FILE = $parts -join ';'
             return
         }
     }
-    throw "LM_LICENSE_FILE tanimli degil (Libero lisans sunucusu, ornek: 1702@sunucu)."
+    throw "LM_LICENSE_FILE is not defined (Libero license server, for example: 1702@server)."
 }
 
-# Derleyici ve make, SoftConsole kurulumundan kullanilir.
+# Compiler and make are taken from the SoftConsole installation.
 $env:PATH = "$($SF2.GccBin);$($SF2.MakeBin);$env:PATH"
 $env:SC_INSTALL_DIR = $SF2.SC
 
-# OpenOCD'ye verilecek ortak argumanlar (kart tanimi).
+# Common OpenOCD arguments (board definition).
 function Get-OpenOcdArgs {
     @('-c', "`"set DEVICE $($SF2.Device)`"", '-f', 'board/microsemi-cortex-m3.cfg')
 }
 
-# FlashPro5 (VID 1514, PID 2008) USB-seri kanallari: harf -> COMx. Kartta MMUART_1 (konsol) D'de.
+# FlashPro5 (VID 1514, PID 2008) USB serial channels: letter -> COMx. MMUART_1 (console) is on D.
 function Get-FlashProPorts {
     $map = [ordered]@{}
     Get-PnpDevice -Class Ports -PresentOnly -ErrorAction SilentlyContinue |
@@ -65,25 +66,25 @@ function Get-FlashProPorts {
 
 function Get-ConsolePort {
     $p = (Get-FlashProPorts)['D']
-    if (-not $p) { throw "FlashPro5 konsol portu (D kanali) bulunamadi; -Port COMx verin." }
+    if (-not $p) { throw "FlashPro5 console port (channel D) not found; pass -Port COMx." }
     $p
 }
 
-# Yol ayracini GDB / OpenOCD icin duzeltir.
+# Converts path separators for GDB / OpenOCD.
 function ConvertTo-UnixPath([string]$Path) { $Path -replace '\\', '/' }
 
 function Get-ElfPath([string]$App, [string]$Mem) {
     Join-Path $SF2.Build "$App-$Mem\$App.elf"
 }
 
-# Baska bir OpenOCD (ornegin VS Code debug oturumu) FlashPro'yu tutuyorsa uyarir.
+# Fails if another OpenOCD (for example a VS Code debug session) holds the FlashPro.
 function Assert-NoOpenOcd {
     if (Get-Process -Name 'openocd' -ErrorAction SilentlyContinue) {
-        throw "Calisan bir openocd var (acik debug oturumu?). Once onu kapatin."
+        throw "An openocd process is running (open debug session?). Close it first."
     }
 }
 
-# OpenOCD'yi GDB sunucusu olarak arka planda baslatir; hazir olunca surec nesnesini dondurur.
+# Starts OpenOCD as a GDB server in the background; returns the process object once it is ready.
 function Start-OpenOcdServer([string]$LogDir) {
     Assert-NoOpenOcd
     New-Item -ItemType Directory -Force $LogDir | Out-Null
@@ -102,17 +103,17 @@ function Start-OpenOcdServer([string]$LogDir) {
     }
     if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -Confirm:$false }
     if (Test-Path $err) { Get-Content $err | Select-Object -Last 15 | ForEach-Object { "  $_" } | Write-Host }
-    throw "OpenOCD karta baglanamadi (kart takili mi, guc acik mi? Ayrinti: $err)"
+    throw "OpenOCD could not connect to the board (board connected and powered? Details: $err)"
 }
 
-# OpenOCD'nin kapanmasini bekler; kapanmadiysa zorla sonlandirir.
+# Waits for OpenOCD to exit; kills it if it does not.
 function Stop-OpenOcdServer($Process) {
     if ($null -eq $Process) { return }
     if (-not $Process.WaitForExit(5000)) { Stop-Process -Id $Process.Id -Force -Confirm:$false }
 }
 
-# GDB'yi toplu (batch) modda calistirir; ciktisini (stdout + stderr) satir satir dondurur.
-# (PowerShell 5.1'de yerel programlarin stderr'i "2>&1" ile hataya donustugu icin dosyaya alinir.)
+# Runs GDB in batch mode; returns its output (stdout + stderr) line by line.
+# (Redirected to files because PowerShell 5.1 turns native stderr into errors with "2>&1".)
 function Invoke-GdbBatch([string]$Script, [string]$Elf, [string]$LogDir, [int]$TimeoutSec = 600) {
     New-Item -ItemType Directory -Force $LogDir | Out-Null
     $out = Join-Path $LogDir 'gdb.out.txt'
@@ -122,13 +123,13 @@ function Invoke-GdbBatch([string]$Script, [string]$Elf, [string]$LogDir, [int]$T
         -RedirectStandardOutput $out -RedirectStandardError $err -PassThru -WindowStyle Hidden
     if (-not $g.WaitForExit($TimeoutSec * 1000)) {
         Stop-Process -Id $g.Id -Force -Confirm:$false
-        throw "GDB zaman asimi ($TimeoutSec s). Ayrinti: $LogDir"
+        throw "GDB timeout ($TimeoutSec s). Details: $LogDir"
     }
     @(Get-Content $out -ErrorAction SilentlyContinue) + @(Get-Content $err -ErrorAction SilentlyContinue)
 }
 
-# OpenOCD'yi tek seferlik calistirir (verilen ek argumanlarla); ciktisini satir satir dondurur.
-# Ek argumanlar "shutdown" ile bitmelidir.
+# Runs OpenOCD once (with the given extra arguments); returns its output line by line.
+# The extra arguments must end with "shutdown".
 function Invoke-OpenOcdBatch([string[]]$ExtraArgs, [string]$LogDir, [int]$TimeoutSec = 600) {
     Assert-NoOpenOcd
     New-Item -ItemType Directory -Force $LogDir | Out-Null
@@ -138,12 +139,12 @@ function Invoke-OpenOcdBatch([string[]]$ExtraArgs, [string]$LogDir, [int]$Timeou
         -RedirectStandardOutput $out -RedirectStandardError $err -PassThru -WindowStyle Hidden
     if (-not $p.WaitForExit($TimeoutSec * 1000)) {
         Stop-Process -Id $p.Id -Force -Confirm:$false
-        throw "OpenOCD zaman asimi ($TimeoutSec s). Ayrinti: $err"
+        throw "OpenOCD timeout ($TimeoutSec s). Details: $err"
     }
     $lines = @(Get-Content $err -ErrorAction SilentlyContinue)
     if (-not ($lines -match 'tap/device found')) {
         $lines | Select-Object -Last 15 | ForEach-Object { "  $_" } | Write-Host
-        throw "OpenOCD karta baglanamadi (kart takili mi, guc acik mi?)"
+        throw "OpenOCD could not connect to the board (board connected and powered?)"
     }
     $lines
 }

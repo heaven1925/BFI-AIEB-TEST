@@ -1,7 +1,7 @@
 /*
- * Kutuphane birim testleri (donanim gerektirmez, tasinabilir):
- *   ringbuf  : dolma/bosalma, sarma, bayt toplu islemleri, dropped sayaci
- *   a429_word: etiket (sekizlik, ters bit), SDI, SSM, veri, parite, BNR, BCD
+ * Library unit tests (no hardware needed, portable):
+ *   ringbuf  : fill/drain, wrap-around, bulk byte operations, dropped counter
+ *   a429_word: label (octal, reversed bits), SDI, SSM, data, parity, BNR, BCD
  */
 #ifndef LIB_TESTS_H
 #define LIB_TESTS_H

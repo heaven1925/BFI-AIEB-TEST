@@ -18,8 +18,8 @@ const io_pin_ops_t sf2_gpio_ops = { gpio_write, gpio_read };
 
 void sf2_gpio_init(uint32_t out_mask, uint32_t in_mask, uint32_t out_init)
 {
-    /* MSS_GPIO_init GPIO birimini resetten gecirir; cikislar FPGA tasarimindaki reset
-     * durumlarina doner. Yonler ayarlanmadan once cikis degeri yazilir. */
+    /* MSS_GPIO_init resets the GPIO block; the outputs return to the reset values defined in
+     * the FPGA design. The output values are written before the directions are set. */
     MSS_GPIO_init();
     MSS_GPIO_set_outputs(out_init & out_mask);
 
@@ -50,7 +50,7 @@ uint32_t sf2_gpio_read_outputs(void)
     return MSS_GPIO_get_outputs();
 }
 
-/* ---------------------------------------------------------------- kesmeler */
+/* ---------------------------------------------------------------- interrupts */
 typedef struct {
     sf2_gpio_irq_cb_t cb;
     void *arg;
@@ -98,7 +98,7 @@ static void dispatch(uint32_t gpio)
     }
 }
 
-/* Baslangic dosyasindaki zayif (weak) vektorlerin yerine gecer. */
+/* Override the weak vectors of the startup file. */
 #define GPIO_HANDLER(n) void GPIO##n##_IRQHandler(void) { dispatch(n##u); }
 GPIO_HANDLER(0)  GPIO_HANDLER(1)  GPIO_HANDLER(2)  GPIO_HANDLER(3)
 GPIO_HANDLER(4)  GPIO_HANDLER(5)  GPIO_HANDLER(6)  GPIO_HANDLER(7)

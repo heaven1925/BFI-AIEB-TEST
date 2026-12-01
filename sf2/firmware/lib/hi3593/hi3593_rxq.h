@@ -1,17 +1,17 @@
 /*
- * HI-3593 kesmeli alim: alici FIFO'su -> halka tampon.
+ * HI-3593 interrupt-driven reception: receiver FIFO -> ring buffer.
  *
- * Akis: HI-3593 gecerli bir kelime aldiginda RxINT pinine darbe verir (FLAGINT = 0x00,
- * varsayilan). Platform bu pinin yukselen kenarinda kesme uretir ve kesme icinde
- * hi3593_rxq_service() cagirir; o da entegrenin FIFO'su bosalana kadar kelimeleri okuyup
- * kuyruga koyar. Uygulama kelimeleri hi3593_rxq_pop() ile alir.
+ * Flow: when the HI-3593 receives a valid word it pulses the RxINT pin (FLAGINT = 0x00, the
+ * default). The platform raises an interrupt on the rising edge of that pin and calls
+ * hi3593_rxq_service() from the interrupt, which reads words until the device FIFO is empty
+ * and pushes them into the queue. The application takes the words with hi3593_rxq_pop().
  *
- * Kenar kacirilsa bile veri kaybolmaz: sonraki kesmede ya da hi3593_rxq_service()'in
- * yoklama olarak cagrilmasinda FIFO'nun tamami okunur.
+ * No data is lost if an edge is missed: the whole FIFO is read on the next interrupt or when
+ * hi3593_rxq_service() is called by polling.
  *
- * SPI veri yolu kesme icinden kullanildigi icin veri yolunun kilidi (io_spi_bus_ops_t.lock)
- * tanimli olmalidir. Kesmeli alim acikken uygulama ayni aliciyi hi3593_rx_read() ile
- * okumamalidir.
+ * Because the SPI bus is used from the interrupt, the bus lock (io_spi_bus_ops_t.lock) must be
+ * implemented. While interrupt-driven reception is enabled the application must not read the
+ * same receiver with hi3593_rx_read().
  */
 #ifndef HI3593_RXQ_H
 #define HI3593_RXQ_H
@@ -24,24 +24,24 @@
 typedef struct {
     const hi3593_t *dev;
     hi3593_rx_t rx;
-    ringbuf_t q;                    /* a429 kelimeleri (uint32_t) */
-    volatile uint32_t services;     /* service cagri sayisi (kesme sayisi) */
-    volatile uint32_t words;        /* kuyruga konan kelime */
+    ringbuf_t q;                    /* a429 words (uint32_t) */
+    volatile uint32_t services;     /* number of service calls (interrupts) */
+    volatile uint32_t words;        /* words pushed into the queue */
     volatile uint32_t spi_errors;
 } hi3593_rxq_t;
 
-/* storage: capacity adet uint32_t (2'nin kuvveti). */
+/* storage: capacity uint32_t elements (power of 2). */
 bool hi3593_rxq_init(hi3593_rxq_t *q, const hi3593_t *dev, hi3593_rx_t rx,
                      uint32_t *storage, uint32_t capacity);
 
-/* Kesmeden (ya da yoklama olarak) cagrilir: FIFO bosalana kadar oku, kuyruga koy.
- * Okunan kelime sayisini dondurur. */
+/* Called from the interrupt (or by polling): reads until the FIFO is empty and queues the
+ * words. Returns the number of words read. */
 uint32_t hi3593_rxq_service(hi3593_rxq_t *q);
 
-/* Uygulama tarafi */
+/* Application side */
 bool hi3593_rxq_pop(hi3593_rxq_t *q, uint32_t *word);
 uint32_t hi3593_rxq_count(const hi3593_rxq_t *q);
-uint32_t hi3593_rxq_dropped(const hi3593_rxq_t *q);   /* kuyruk doluyken kaybedilen */
-void hi3593_rxq_clear(hi3593_rxq_t *q);               /* kuyrugu ve sayaclari sifirlar */
+uint32_t hi3593_rxq_dropped(const hi3593_rxq_t *q);   /* lost while the queue was full */
+void hi3593_rxq_clear(hi3593_rxq_t *q);               /* clears the queue and the counters */
 
 #endif /* HI3593_RXQ_H */

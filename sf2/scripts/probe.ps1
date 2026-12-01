@@ -1,7 +1,7 @@
-# Karta baglanir ve durumunu dokup islemci saatini olcer (yalnizca okuma).
-#   scripts\probe.ps1                -> o an calisan programin durumunu gosterir
-#   scripts\probe.ps1 -Reset         -> once karti resetler (eNVM'deki uygulama baslar), sonra yoklar
-#   scripts\probe.ps1 -Save dosya    -> ciktiyi ayrica dosyaya yazar
+# Connects to the board, dumps its state and measures the CPU clock (read only).
+#   scripts\probe.ps1                -> shows the state of the program currently running
+#   scripts\probe.ps1 -Reset         -> resets the board first (the eNVM application starts), then probes
+#   scripts\probe.ps1 -Save file     -> also writes the output to a file
 param(
     [switch]$Reset,
     [string]$Save
@@ -20,5 +20,5 @@ $shown = $lines | Where-Object {
 $shown
 if ($Save) {
     $shown | Set-Content -Path $Save -Encoding utf8
-    "(kaydedildi: $Save)"
+    "(saved: $Save)"
 }

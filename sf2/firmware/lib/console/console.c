@@ -32,7 +32,7 @@ void console_puts(const char *s)
     out(s, n);
 }
 
-/* Sayiyi end'den geriye dogru yazar, ilk karakterin adresini dondurur. */
+/* Writes the number backwards from end and returns the address of the first character. */
 static char *utoa_rev(uint32_t v, uint32_t base, bool upper, char *end)
 {
     const char *digits = upper ? "0123456789ABCDEF" : "0123456789abcdef";
@@ -132,7 +132,7 @@ void console_vprintf(const char *fmt, va_list ap)
             break;
         case '\0':
             return;
-        default: /* bilinmeyen: oldugu gibi yaz */
+        default: /* unknown: print as is */
             s = fmt - 1;
             len = 2u;
             numeric = false;

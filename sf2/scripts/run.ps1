@@ -1,28 +1,34 @@
-# Uygulamayi derler, eSRAM'e yukler ve calistirir (debug'siz).
+# Builds an application, loads it into eSRAM and runs it (without debugging).
 #   scripts\run.ps1                 -> blink
 #   scripts\run.ps1 -App blink -NoBuild
+#   scripts\run.ps1 -Elf examples\02_example-a429-ballard\Debug\a429_ballard.elf
+#                                   -> loads an ELF built elsewhere (examples); no build step
 #
-# eNVM'ye dokunmaz: kart resetlenince ya da gucu kesilince eNVM'deki uygulama geri gelir.
+# Does not touch eNVM: after a reset or power cycle the application in eNVM runs again.
 param(
     [string]$App = 'blink',
-    [switch]$NoBuild
+    [switch]$NoBuild,
+    [string]$Elf
 )
 . "$PSScriptRoot\env.ps1"
 
-if (-not $NoBuild) { & "$PSScriptRoot\build.ps1" -App $App -Mem esram }
-
-$elf = Get-ElfPath $App 'esram'
-if (-not (Test-Path $elf)) { throw "ELF yok: $elf" }
+if ($Elf) {
+    $elf = (Resolve-Path $Elf).Path
+} else {
+    if (-not $NoBuild) { & "$PSScriptRoot\build.ps1" -App $App -Mem esram }
+    $elf = Get-ElfPath $App 'esram'
+}
+if (-not (Test-Path $elf)) { throw "ELF not found: $elf" }
 
 $logDir = Join-Path $SF2.Build '_log'
 $server = Start-OpenOcdServer $logDir
 try {
     $lines = Invoke-GdbBatch "$PSScriptRoot\gdb\run-esram.gdb" $elf $logDir
-    $lines | Where-Object { $_ -match '^(Loading|Start address|Transfer rate|  yuklendi)|rror' } |
-        Where-Object { $_ -notmatch 'Remote communication error' }   # 'monitor shutdown' sonrasi beklenen satir
-    if (-not ($lines -match '^  yuklendi')) { throw "Yukleme basarisiz. Ayrinti: $logDir" }
+    $lines | Where-Object { $_ -match '^(Loading|Start address|Transfer rate|  loaded)|rror' } |
+        Where-Object { $_ -notmatch 'Remote communication error' }   # expected line after 'monitor shutdown'
+    if (-not ($lines -match '^  loaded')) { throw "Load failed. Details: $logDir" }
 }
 finally {
     Stop-OpenOcdServer $server
 }
-"Calisiyor (eSRAM). Seri cikti icin: scripts\serial.ps1"
+"Running (eSRAM). Serial output: scripts\serial.ps1"

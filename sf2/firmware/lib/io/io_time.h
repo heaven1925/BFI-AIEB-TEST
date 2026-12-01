@@ -1,6 +1,6 @@
 /*
- * Zaman tabani. Platform (port/<platform>/) bu fonksiyonlari saglar; lib/ modulleri yalnizca
- * bunlari cagirir. Sayaclar 32 bit tasar: sureler daima (simdi - once) farkiyla hesaplanmali.
+ * Time base. The platform (port/<platform>/) provides these functions; lib/ modules only call
+ * them. The counters wrap at 32 bits: always compute durations as (now - start).
  */
 #ifndef IO_TIME_H
 #define IO_TIME_H

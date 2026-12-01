@@ -2,7 +2,7 @@
 
 static size_t mm_write(void *ctx, const uint8_t *buf, size_t len)
 {
-    /* fill_tx_fifo: FIFO bos degilse 0 dondurur (bloklamaz). */
+    /* fill_tx_fifo: returns 0 if the FIFO is not empty (non-blocking). */
     return MSS_UART_fill_tx_fifo((mss_uart_instance_t *)ctx, buf, len);
 }
 

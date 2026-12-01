@@ -1,7 +1,7 @@
 #include "hi3593/hi3593_rxq.h"
 
-/* Entegrenin RX FIFO'su 32 kelime; bir cagrida en fazla bu kadar okunur (sonsuz donguye
- * karsi koruma: MISO takilirsa "bos degil" okunmaya devam edebilir). */
+/* The device RX FIFO holds 32 words; at most this many are read per call (protection against
+ * an endless loop: a stuck MISO could keep reading "not empty"). */
 #define HI3593_RX_FIFO_DEPTH 32u
 
 bool hi3593_rxq_init(hi3593_rxq_t *q, const hi3593_t *dev, hi3593_rx_t rx,
@@ -30,7 +30,7 @@ uint32_t hi3593_rxq_service(hi3593_rxq_t *q)
         if (!got) {
             break;
         }
-        (void)ringbuf_push(&q->q, &w);     /* doluysa ringbuf dropped sayar */
+        (void)ringbuf_push(&q->q, &w);     /* if full, ringbuf counts it as dropped */
         n++;
     }
     q->words += n;

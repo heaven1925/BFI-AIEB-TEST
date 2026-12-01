@@ -1,12 +1,13 @@
 build/
 *.log
-# Buyuk dis repo (kendi .git'i var); gerekirse yeniden klonlanir (bkz. README)
+# Large external repository (has its own .git); re-clone if needed (see README)
 documents/M2S090-Security-Eval-Kit/
-# Libero: uretilen proje (libero/scripts/*.tcl ve libero/pins/*.csv'den yeniden olusturulur)
+# Libero: generated project (re-created from libero/scripts/*.tcl and libero/pins/*.csv)
 libero/work/
-# Ucuncu taraf belgeleri ve karttan alinan goruntuler: herkese acik depoya konmaz
+# Third-party documents and images taken from the board: not for the public repository
 backup/
 libero/documents/
 documents/*.pdf
 documents/*.brd
 documents/examples/
+__pycache__/

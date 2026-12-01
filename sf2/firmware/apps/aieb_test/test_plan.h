@@ -1,6 +1,6 @@
 /*
- * aieb_test test plani: hangi testin hangi kart kaynagiyla, hangi sirada calistigi.
- * Testlerin kendisi tests/ altindadir; burasi yalnizca onlari kart nesnelerine baglar.
+ * aieb_test test plan: which test runs with which board resource and in which order.
+ * The tests themselves live in tests/; this file only binds them to the board objects.
  */
 #ifndef TEST_PLAN_H
 #define TEST_PLAN_H
@@ -8,10 +8,10 @@
 #include "testkit/testkit.h"
 
 typedef enum {
-    PLAN_ALL = 0,     /* hepsi */
-    PLAN_SPI,         /* MSS SPI ic + pin testleri */
+    PLAN_ALL = 0,     /* everything */
+    PLAN_SPI,         /* PL SPI + MSS SPI internal tests */
     PLAN_A429,        /* HI-3593 */
-    PLAN_RS422        /* CoreUARTapb + RS-422 hatlari */
+    PLAN_RS422        /* CoreUARTapb + RS-422 lines */
 } test_plan_t;
 
 tk_summary_t test_plan_run(test_plan_t plan);

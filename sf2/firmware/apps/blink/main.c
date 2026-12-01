@@ -1,13 +1,13 @@
 /*
- * blink: arac zinciri, kart baglantisi ve FPGA tasarimi (libero/) denemesi.
+ * blink: smoke test of the toolchain, the board connection and the FPGA design (libero/).
  *
- * Her 500 ms'de bir:
- *   - g_blink_count artar (debugger'da izlenebilir),
- *   - 8 kit LED'i g_blink_count'un alt 8 bitini gosterir: LED0 her 500 ms'de, LED1 her 1 s'de ...
- *     degisir; boylece her LED'in ayri ayri suruldugu gorulur,
- *   - MMUART_1 (konsol) uzerinden bir satir gonderilir (115200 8N1).
+ * Every 500 ms:
+ *   - g_blink_count is incremented (observable in the debugger),
+ *   - the 8 kit LEDs show the low 8 bits of g_blink_count: LED0 toggles every 500 ms, LED1
+ *     every 1 s ..., showing that every LED is driven individually,
+ *   - a line is sent on MMUART_1 (console, 115200 8N1).
  *
- * LED'ler yalnizca AIEB FPGA tasarimi yukluyken yanar (MSS GPIO 0..7 -> fabric -> LED pinleri).
+ * The LEDs only light with the AIEB FPGA design loaded (MSS GPIO 0..7 -> fabric -> LED pins).
  */
 #include "board.h"
 #include "console/console.h"
@@ -22,7 +22,7 @@ int main(void)
     uint32_t last;
 
     board_init();
-    console_puts("\r\n[MMUART1] BFI-AIEB SF2 blink basladi\r\n");
+    console_puts("\r\n[MMUART1] BFI-AIEB SF2 blink started\r\n");
 
     last = io_time_ms();
     for (;;) {

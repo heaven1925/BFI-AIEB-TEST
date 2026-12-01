@@ -1,8 +1,8 @@
-# Uygulamayi derler.
+# Builds an application.
 #   scripts\build.ps1                       -> blink, eSRAM
 #   scripts\build.ps1 -App blink -Mem envm
-#   scripts\build.ps1 -Clean                -> once cikti klasorunu siler
-# Cikti: build\<App>-<Mem>\<App>.elf (.hex, .map, .lst)
+#   scripts\build.ps1 -Clean                -> deletes the output folder first
+# Output: build\<App>-<Mem>\<App>.elf (.hex, .map, .lst)
 param(
     [string]$App = 'blink',
     [ValidateSet('esram', 'envm')][string]$Mem = 'esram',
@@ -17,8 +17,8 @@ try {
         & make.exe "APP=$App" "MEM=$Mem" "SC_INSTALL_DIR=$scDir" clean
     }
     & make.exe "APP=$App" "MEM=$Mem" "SC_INSTALL_DIR=$scDir" all
-    if ($LASTEXITCODE -ne 0) { throw "Derleme basarisiz (make cikis kodu $LASTEXITCODE)" }
-    "Tamam: $(Get-ElfPath $App $Mem)"
+    if ($LASTEXITCODE -ne 0) { throw "Build failed (make exit code $LASTEXITCODE)" }
+    "Done: $(Get-ElfPath $App $Mem)"
 }
 finally {
     Pop-Location

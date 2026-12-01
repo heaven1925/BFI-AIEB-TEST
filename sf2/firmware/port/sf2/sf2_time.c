@@ -2,8 +2,8 @@
 #include "CMSIS/m2sxxx.h"
 #include "CMSIS/system_m2sxxx.h"
 
-/* Linker betiginde tanimli: vektor tablosunun calisma adresi
- * (eSRAM derlemesinde 0x20000000, eNVM derlemesinde 0x00000000). */
+/* Defined in the linker script: run-time address of the vector table
+ * (0x20000000 for the eSRAM build, 0x00000000 for the eNVM build). */
 extern uint32_t __vector_table_vma_base_address;
 
 static volatile uint32_t s_ms;
@@ -16,8 +16,8 @@ void SysTick_Handler(void)
 
 void sf2_time_init(void)
 {
-    /* eSRAM'den calisirken vektor tablosu 0x20000000'dedir; VTOR ayarlanmazsa kesmeler
-     * eNVM'deki eski uygulamanin tablosuna gider. */
+    /* When running from eSRAM the vector table is at 0x20000000; without setting VTOR the
+     * interrupts would go to the table of the old application in eNVM. */
     SCB->VTOR = (uint32_t)&__vector_table_vma_base_address;
 
     SystemCoreClockUpdate();
@@ -39,7 +39,7 @@ uint32_t io_time_us(void)
     uint32_t ms;
     uint32_t val;
 
-    /* ms ve sayac ayni milisaniyeye ait olmali: arada kesme geldiyse tekrar oku. */
+    /* ms and the counter must belong to the same millisecond: re-read if an interrupt hit. */
     do {
         ms = s_ms;
         val = SysTick->VAL;

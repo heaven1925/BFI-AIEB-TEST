@@ -1,10 +1,10 @@
 /*
- * Soyut SPI arayuzu.
+ * Abstract SPI interface.
  *
- *   io_spi_bus_t : SPI veri yolu (saat, MOSI, MISO). Mod ve hiz, port katmaninda veri yolu
- *                  baslatilirken belirlenir.
- *   io_spi_dev_t : veri yolu + o cihazin CS (aktif dusuk) pini. Bir veri yolunda birden cok
- *                  cihaz olabilir (AIEB: uc HI-3593, ortak SPI_1, ayri CS).
+ *   io_spi_bus_t : SPI bus (clock, MOSI, MISO). Mode and speed are set by the port layer when
+ *                  the bus is initialised.
+ *   io_spi_dev_t : bus + the device's chip select pin (active low). A bus may carry several
+ *                  devices, each with its own CS.
  */
 #ifndef IO_SPI_H
 #define IO_SPI_H
@@ -15,13 +15,13 @@
 #include "io/io_status.h"
 
 typedef struct io_spi_bus_ops {
-    /* Tam cift yonlu aktarim: len bayt gonderilir, ayni anda len bayt alinir.
-     * tx == NULL ise 0x00 gonderilir; rx == NULL ise alinan veri atilir. */
+    /* Full-duplex transfer: len bytes are sent while len bytes are received.
+     * tx == NULL sends 0x00; rx == NULL discards the received data. */
     io_status_t (*transfer)(void *ctx, const uint8_t *tx, uint8_t *rx, size_t len);
-    /* Istege bagli (NULL olabilir) veri yolu kilidi. Veri yolu kesme icinden de kullaniliyorsa
-     * (ornegin HI-3593 RxINT kesmesinde FIFO okuma) bir islemin (CS etkin -> pasif) baska bir
-     * islemle bolunmemesini saglar. lock() bir anahtar dondurur, unlock() onu geri alir; bu
-     * sayede ic ice kullanilabilir. */
+    /* Optional (may be NULL) bus lock. If the bus is also used from an interrupt (for example
+     * reading the HI-3593 FIFO in the RxINT interrupt) it keeps one transaction (CS asserted ->
+     * deasserted) from being interleaved with another. lock() returns a key that unlock()
+     * restores, so the lock may be nested. */
     uint32_t (*lock)(void *ctx);
     void (*unlock)(void *ctx, uint32_t key);
 } io_spi_bus_ops_t;
@@ -42,8 +42,8 @@ static inline io_status_t io_spi_transfer(const io_spi_bus_t *bus, const uint8_t
     return bus->ops->transfer(bus->ctx, tx, rx, len);
 }
 
-/* Tek islem: CS etkin -> wr[0..wr_len) gonder -> rd[0..rd_len) oku -> CS pasif.
- * Komut + veri yapisindaki cihazlar icin (HI-3593: op-code ardindan veri). */
+/* Single transaction: assert CS -> send wr[0..wr_len) -> read rd[0..rd_len) -> deassert CS.
+ * For command + data devices (HI-3593: op-code followed by data). */
 io_status_t io_spi_dev_write_read(const io_spi_dev_t *dev,
                                   const uint8_t *wr, size_t wr_len,
                                   uint8_t *rd, size_t rd_len);

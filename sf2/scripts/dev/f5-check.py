@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """
-VS Code'daki F5 akisini VS Code arayuzu olmadan dener.
+Exercises the VS Code F5 flow without the VS Code user interface.
 
-VS Code'un F5'te calistirdigi debug adaptorunu (cppdbg = OpenDebugAD7.exe) dogrudan baslatir
-ve .vscode/launch.json icindeki ayari ona aynen gonderir (DAP protokolu). Boylece launch.json'da
-yapilan bir degisiklik, kart takiliyken su sirayla sinanir:
-  1) OpenOCD'nin baslamasi, GDB'nin baglanmasi, programin eSRAM'e yuklenmesi
-  2) main() basinda durma
-  3) kaynak satirina breakpoint, breakpoint'te durma, degisken okuma
-  4) devam edip ayni breakpoint'e ikinci kez gelme (program gercekten kosuyor mu)
-  5) tek adim (F10) ve calisirken duraklatma (F6)
-  6) oturumu kapatma (OpenOCD kapanmali)
+Starts the debug adapter that VS Code runs on F5 (cppdbg = OpenDebugAD7.exe) directly and sends
+it the configuration from .vscode/launch.json unchanged (DAP protocol). A change to launch.json
+is thus verified with the board connected, in this order:
+  1) OpenOCD starts, GDB connects, the program is loaded into eSRAM
+  2) stop at the start of main()
+  3) breakpoint on a source line, stop at the breakpoint, read a variable
+  4) continue and hit the same breakpoint again (is the program really running?)
+  5) single step (F10) and pause while running (F6)
+  6) close the session (OpenOCD must exit)
 
-Kullanim (once derleyin: scripts\\build.ps1):
-  python scripts\\dev\\f5-check.py                 -> proje klasorundeki .vscode
-  python scripts\\dev\\f5-check.py --workspace ..  -> ust klasordeki .vscode (uretilmis kopya)
+Usage (build first: scripts\\build.ps1):
+  python scripts\\dev\\f5-check.py                 -> .vscode of the project folder
+  python scripts\\dev\\f5-check.py --workspace ..  -> .vscode of the parent folder (generated copy)
 
-Python 3 gerekir; ek paket gerekmez. Cikis kodu 0 = hepsi gecti.
+Requires Python 3; no extra packages. Exit code 0 = all steps passed.
 """
 import argparse
 import glob
@@ -34,7 +34,7 @@ PROJECT = os.path.dirname(os.path.dirname(HERE))
 
 
 def load_jsonc(path):
-    """Yorum satirlari (// ...) ve sondaki virgulleri olan JSON'u okur."""
+    """Reads JSON with comment lines (// ...) and trailing commas."""
     with open(path, encoding="utf-8-sig") as f:
         text = f.read()
     text = re.sub(r"^\s*//.*$", "", text, flags=re.M)
@@ -43,7 +43,7 @@ def load_jsonc(path):
 
 
 def resolve(value, workspace, settings):
-    """${workspaceFolder} ve ${config:...} degiskenlerini VS Code gibi acar."""
+    """Expands ${workspaceFolder} and ${config:...} like VS Code does."""
     if isinstance(value, str):
         value = value.replace("${workspaceFolder}", workspace.replace("\\", "/"))
         return re.sub(r"\$\{config:([^}]+)\}", lambda m: str(settings[m.group(1)]), value)
@@ -99,16 +99,16 @@ class Dap:
         return self.seq
 
     def _pump(self, deadline, what):
-        """Adaptorden bir mesaj okur; yanitlari ve olaylari ayri ayri saklar."""
+        """Reads one message from the adapter; keeps responses and events separately."""
         left = deadline - time.time()
         if left <= 0:
-            raise TimeoutError("zaman asimi: " + what)
+            raise TimeoutError("timeout: " + what)
         try:
             msg = self.q.get(timeout=left)
         except queue.Empty:
-            raise TimeoutError("zaman asimi: " + what)
+            raise TimeoutError("timeout: " + what)
         if msg is None:
-            raise RuntimeError("debug adaptoru kapandi: " + what)
+            raise RuntimeError("debug adapter exited: " + what)
         if msg.get("type") == "response":
             self.responses[msg["request_seq"]] = msg
         elif msg.get("type") == "event":
@@ -125,29 +125,29 @@ class Dap:
             self._pump(deadline, what)
         msg = self.responses.pop(seq)
         if not msg.get("success", True):
-            raise RuntimeError("%s basarisiz: %s" % (msg.get("command"), msg.get("message")))
+            raise RuntimeError("%s failed: %s" % (msg.get("command"), msg.get("message")))
         return msg
 
     def request(self, command, arguments=None, timeout=30):
         return self.wait_response(self.send(command, arguments), timeout, command)
 
     def wait_event(self, name, timeout):
-        """Adi verilen ilk olayi dondurur (daha once gelmis ve beklememis olsa da)."""
+        """Returns the first event with the given name (even if it arrived earlier)."""
         deadline = time.time() + timeout
         while True:
             for i, msg in enumerate(self.events):
                 if msg["event"] == name:
                     return self.events.pop(i)
-            self._pump(deadline, "'%s' olayi" % name)
+            self._pump(deadline, "'%s' event" % name)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--workspace", default=PROJECT, help="VS Code'da acilan klasor (.vscode'un bulundugu yer)")
-    ap.add_argument("--bp-file", default="firmware/apps/blink/main.c", help="breakpoint dosyasi (projeye gore)")
-    ap.add_argument("--bp-text", default="g_blink_count++", help="breakpoint konacak satirdaki metin")
-    ap.add_argument("--watch", default="g_blink_count", help="breakpoint'te okunacak degisken")
-    ap.add_argument("--adapter", default=None, help="OpenDebugAD7.exe yolu (varsayilan: kurulu cpptools)")
+    ap.add_argument("--workspace", default=PROJECT, help="folder opened in VS Code (location of .vscode)")
+    ap.add_argument("--bp-file", default="firmware/apps/blink/main.c", help="breakpoint file (relative to the project)")
+    ap.add_argument("--bp-text", default="g_blink_count++", help="text on the line that gets the breakpoint")
+    ap.add_argument("--watch", default="g_blink_count", help="variable to read at the breakpoint")
+    ap.add_argument("--adapter", default=None, help="path to OpenDebugAD7.exe (default: installed cpptools)")
     args = ap.parse_args()
 
     workspace = os.path.abspath(args.workspace)
@@ -156,18 +156,18 @@ def main():
         found = sorted(glob.glob(os.path.expanduser(
             "~/.vscode/extensions/ms-vscode.cpptools-*/debugAdapters/bin/OpenDebugAD7.exe")))
         if not found:
-            sys.exit("OpenDebugAD7.exe bulunamadi: VS Code'da C/C++ (ms-vscode.cpptools) eklentisi kurulu mu?")
+            sys.exit("OpenDebugAD7.exe not found: is the C/C++ (ms-vscode.cpptools) extension installed in VS Code?")
         adapter = found[-1]
 
     settings = load_jsonc(os.path.join(workspace, ".vscode", "settings.json"))
     launch = load_jsonc(os.path.join(workspace, ".vscode", "launch.json"))
     config = resolve(launch["configurations"][0], workspace, settings)
-    config.pop("preLaunchTask", None)          # derleme ayri yapilir
+    config.pop("preLaunchTask", None)          # the build is done separately
     print("launch.json : " + os.path.join(workspace, ".vscode", "launch.json"))
-    print("ayar        : " + config["name"])
+    print("config      : " + config["name"])
     print("program     : " + config["program"])
     if not os.path.exists(config["program"]):
-        sys.exit("ELF yok; once derleyin (scripts\\build.ps1)")
+        sys.exit("ELF not found; build first (scripts\\build.ps1)")
 
     bp_path = os.path.join(PROJECT, args.bp_file.replace("/", os.sep))
     with open(bp_path, encoding="utf-8") as f:
@@ -192,7 +192,7 @@ def main():
         })
         launch_seq = dap.send("launch", config)
         dap.wait_event("initialized", 90)
-        ok("OpenOCD basladi, GDB baglandi, program yuklendi")
+        ok("OpenOCD started, GDB connected, program loaded")
 
         resp = dap.request("setBreakpoints", {
             "source": {"path": bp_path},
@@ -211,55 +211,55 @@ def main():
             r = dap.request("evaluate", {"expression": args.watch, "frameId": frame_id, "context": "watch"})
             return r["body"]["result"]
 
-        # 1. durus: main() basi
+        # 1st stop: start of main()
         stopped = dap.wait_event("stopped", 60)
         tid, top = where(stopped)
         if top["name"].split("(")[0].strip() != "main":
-            raise RuntimeError("main() yerine '%s' icinde durdu" % top["name"])
-        ok("main() basinda durdu: %s:%d" % (os.path.basename(top["source"]["path"]), top["line"]))
+            raise RuntimeError("stopped in '%s' instead of main()" % top["name"])
+        ok("stopped at the start of main(): %s:%d" % (os.path.basename(top["source"]["path"]), top["line"]))
 
-        # 2. durus: breakpoint
+        # 2nd stop: breakpoint
         values = []
         for n in (1, 2):
             dap.request("continue", {"threadId": tid})
             stopped = dap.wait_event("stopped", 30)
             tid, top = where(stopped)
             if top["line"] != bp_line:
-                raise RuntimeError("beklenen satir %d, durulan satir %d (%s)" % (bp_line, top["line"], top["name"]))
+                raise RuntimeError("expected line %d, stopped at line %d (%s)" % (bp_line, top["line"], top["name"]))
             values.append(read_var(top["id"]))
-            ok("breakpoint %d. kez: %s:%d  %s = %s" % (n, os.path.basename(top["source"]["path"]),
+            ok("breakpoint hit #%d: %s:%d  %s = %s" % (n, os.path.basename(top["source"]["path"]),
                                                        top["line"], args.watch, values[-1]))
         if values[0] == values[1]:
-            raise RuntimeError("%s degismedi (%s): program ilerlemiyor" % (args.watch, values[0]))
+            raise RuntimeError("%s did not change (%s): program not running" % (args.watch, values[0]))
 
-        # yerel degiskenler (Variables paneli)
+        # local variables (Variables view)
         scopes = dap.request("scopes", {"frameId": top["id"]})["body"]["scopes"]
         local = dap.request("variables", {"variablesReference": scopes[0]["variablesReference"]})
         names = ", ".join("%s=%s" % (v["name"], v["value"]) for v in local["body"]["variables"])
-        ok("yerel degiskenler okundu: " + names)
+        ok("local variables read: " + names)
 
-        # tek adim (Step Over, F10)
+        # single step (Step Over, F10)
         dap.request("next", {"threadId": tid})
         stopped = dap.wait_event("stopped", 30)
         tid, top = where(stopped)
         if top["line"] <= bp_line:
-            raise RuntimeError("adimdan sonra satir ilerlemedi (%d)" % top["line"])
-        ok("tek adim (F10): %s:%d" % (os.path.basename(top["source"]["path"]), top["line"]))
+            raise RuntimeError("line did not advance after the step (%d)" % top["line"])
+        ok("single step (F10): %s:%d" % (os.path.basename(top["source"]["path"]), top["line"]))
 
-        # breakpoint'i kaldir, kostur, calisirken duraklat (Pause, F6)
+        # remove the breakpoint, run, pause while running (Pause, F6)
         dap.request("setBreakpoints", {"source": {"path": bp_path}, "breakpoints": []})
         dap.request("continue", {"threadId": tid})
         time.sleep(1.5)
         dap.request("pause", {"threadId": tid})
         stopped = dap.wait_event("stopped", 30)
         tid, top = where(stopped)
-        ok("calisirken duraklatildi (F6): %s()  %s = %s" % (top["name"].split("(")[0], args.watch, read_var(top["id"])))
+        ok("paused while running (F6): %s()  %s = %s" % (top["name"].split("(")[0], args.watch, read_var(top["id"])))
 
         dap.request("disconnect", {"terminateDebuggee": True}, timeout=30)
-        ok("oturum kapatildi")
+        ok("session closed")
     except Exception as e:                                   # noqa: BLE001
-        print("  [HATA] " + str(e))
-        print("  Ayrinti: " + log.name)
+        print("  [ERROR] " + str(e))
+        print("  Details: " + log.name)
         try:
             dap.send("disconnect", {"terminateDebuggee": True})
             time.sleep(2)
@@ -278,10 +278,10 @@ def main():
     left = subprocess.run(["tasklist", "/FI", "IMAGENAME eq openocd.exe", "/NH"],
                           capture_output=True, text=True).stdout
     if "openocd.exe" in left:
-        print("  [HATA] openocd.exe hala calisiyor")
+        print("  [ERROR] openocd.exe is still running")
         return 1
-    ok("OpenOCD kapandi")
-    print("F5 akisi: %d/%d adim gecti" % (len(steps), len(steps)))
+    ok("OpenOCD exited")
+    print("F5 flow: %d/%d steps passed" % (len(steps), len(steps)))
     return 0
 
 

@@ -1,8 +1,8 @@
 #include "ringbuf/ringbuf.h"
 #include <stdatomic.h>
 
-/* Derleyici yeniden siralamasin: veri, indeks guncellenmeden once yazilmis/okunmus olmali.
- * Tek cekirdekli Cortex-M'de (ISR <-> ana dongu) derleyici engeli yeterlidir. */
+/* Prevent compiler reordering: data must be written/read before the index is updated.
+ * On a single-core Cortex-M (ISR <-> main loop) a compiler barrier is sufficient. */
 #define RB_BARRIER() atomic_signal_fence(memory_order_seq_cst)
 
 static void copy(uint8_t *dst, const uint8_t *src, uint32_t n)

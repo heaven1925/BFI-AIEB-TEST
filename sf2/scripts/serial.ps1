@@ -1,10 +1,10 @@
-# Seri port dinleyici.
-#   scripts\serial.ps1                  -> konsol portunu surekli dinler (Ctrl+C ile cikilir)
+# Serial port listener.
+#   scripts\serial.ps1                  -> listens to the console port continuously (Ctrl+C to exit)
 #   scripts\serial.ps1 -Port COM18
-#   scripts\serial.ps1 -Seconds 5       -> 5 saniye dinleyip cikar
-#   scripts\serial.ps1 -Scan            -> FlashPro5'in tum portlarini 3'er saniye dinler
+#   scripts\serial.ps1 -Seconds 5       -> listens for 5 seconds and exits
+#   scripts\serial.ps1 -Scan            -> listens to every FlashPro5 port for 3 seconds each
 #
-# -Port verilmezse FlashPro5'in "D" kanali kullanilir (kartta MMUART_1 buraya bagli).
+# Without -Port the FlashPro5 "D" channel is used (MMUART_1 of the board is connected there).
 param(
     [string]$Port,
     [int]$Baud = 115200,
@@ -33,8 +33,8 @@ function Read-Port([string]$Name, [int]$Baud, [int]$Seconds) {
 $fp = Get-FlashProPorts
 if ($Scan) {
     foreach ($letter in $fp.Keys) {
-        Write-Host "`n--- FlashPro5 kanal $letter = $($fp[$letter]) ---"
-        try { Read-Port $fp[$letter] $Baud 3 } catch { Write-Host "  (acilamadi: $($_.Exception.Message))" }
+        Write-Host "`n--- FlashPro5 channel $letter = $($fp[$letter]) ---"
+        try { Read-Port $fp[$letter] $Baud 3 } catch { Write-Host "  (could not open: $($_.Exception.Message))" }
     }
     Write-Host ''
     return
@@ -42,7 +42,7 @@ if ($Scan) {
 
 if (-not $Port) {
     $Port = $fp['D']
-    if (-not $Port) { throw "FlashPro5 portu bulunamadi; -Port COMx verin." }
+    if (-not $Port) { throw "FlashPro5 port not found; pass -Port COMx." }
 }
-Write-Host "--- $Port @ $Baud (Ctrl+C ile cikis) ---"
+Write-Host "--- $Port @ $Baud (Ctrl+C to exit) ---"
 Read-Port $Port $Baud $Seconds

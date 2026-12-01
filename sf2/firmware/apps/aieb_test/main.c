@@ -1,16 +1,17 @@
 /*
- * aieb_test: AIEB arayuzlerinin (MSS SPI -> HI-3593, CoreUARTapb -> RS-422) dogrulama testleri.
+ * aieb_test: verification tests of the AIEB interfaces (PL SPI (CORESPI) -> HI-3593,
+ * CoreUARTapb -> RS-422).
  *
- * Acilista tum testler bir kez calisir; sonuc MMUART_1 konsoluna (115200 8N1) yazilir.
- * Konsoldan tekrar calistirma:  a = hepsi, s = SPI, h = HI-3593, r = RS-422
- * LED0 kalp atisi; LED7 yanik = son calistirmada hata var, LED6 yanik = hepsi gecti.
+ * All tests run once at start-up; results are written to the MMUART_1 console (115200 8N1).
+ * Re-run from the console:  a = all, s = SPI, h = HI-3593, r = RS-422
+ * LED0 heartbeat; LED7 on = the last run had failures, LED6 on = all passed.
  */
 #include "board.h"
 #include "console/console.h"
 #include "io/io_time.h"
 #include "test_plan.h"
 
-volatile tk_summary_t g_last_summary;   /* debugger'dan izlemek icin */
+volatile tk_summary_t g_last_summary;   /* for inspection from the debugger */
 
 static void run(test_plan_t plan)
 {
@@ -18,7 +19,7 @@ static void run(test_plan_t plan)
 
     tk_print_summary(&s);
     g_last_summary = s;
-    console_puts("Tekrar: a=hepsi s=SPI h=HI-3593 r=RS-422\r\n");
+    console_puts("Re-run: a=all s=SPI h=HI-3593 r=RS-422\r\n");
 }
 
 int main(void)

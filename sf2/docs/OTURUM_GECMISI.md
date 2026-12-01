@@ -2,7 +2,7 @@
 
 Bu belge, projenin Claude Code ile yürütülen çalışma oturumlarında neyin, hangi sırayla ve neden yapıldığını özetler. Güncel kullanım bilgisi için [README.md](../README.md) esastır; burası "nasıl bu noktaya gelindi" kaydıdır.
 
-Tarihler 2026 yılına aittir. Tüm çalışma tek bir günde (30.11.2026) ve tek bilgisayarda yapıldı.
+Tarihler 2026 yılına aittir. Bölüm 1–5: 30.11.2026, bölüm 6: 01.12.2026; hepsi aynı bilgisayarda.
 
 ## 1. Başlangıç: depo ve hedef
 
@@ -91,10 +91,104 @@ Kullanıcının isteği: modüler, tek sorumluluk ilkesine uygun, başka projele
   - Ayrıntı: README "Son test sonuçları".
 - **Git:** proje, `heaven1925/BFI-AIEB-TEST` deposuna `sf2/` klasörü olarak eklendi. Depo herkese açık olduğu için üçüncü taraf PDF'ler, kart çizimi, `libero/documents` ve eNVM yedeği hariç tutuldu.
 
+## 6. AIEB bağlandı; HI-3593'ler PL SPI'ye taşındı (01.12.2026)
+
+- AIEB kite konnektörle bağlandı. Kullanıcı P18'i 2–3 (PL SPI), P19'u 2–3 (anahtar etkin) yaptı; J38 kullanılmayacak, MSS SPI yolu kullanılmayacak.
+- **İlk çalıştırma:** iç testler geçti. Üç HI-3593 de `FF FF FF` döndü: tasarım SPI'yi yalnızca J38'den (AIEB'nin MSS SPI yolu) veriyordu; P18 = 2–3 iken entegreler J1'deki PL SPI pinlerine bağlanıyor ve o pinler tasarımda yoktu.
+- **FPGA:** üç CORESPI 5.2.104 eklendi (APB yuva 2–4, `0x50002000/3000/4000`); her HI-3593 kendi veri yolunda, AIEB belgesindeki PL SPI pinlerinde. J38 pinleri tasarımdan çıktı; MSS SPI_1 yalnızca iç loopback testi için, pinsiz kaldı.
+  - Vault'ta yalnızca CORESPI 3.0.156 vardı; 5.2.104 Libero ile indirildi ve `download_cores.tcl`'e eklendi.
+  - Yazmaç haritası ve saat formülü (SCK = PCLK / (2 × (CLK_DIV + 1))) çekirdeğin RTL'inden çıkarıldı. SPI modu ve çerçeve boyu FPGA'da sabit, bölen yazılımdan değişiyor.
+  - Pin CSV'si belgeyle 28/28, Libero pin raporuyla 36/36 uyuştu; zamanlama karşılandı. İmza `6B0E79B0` karttan okunup doğrulandı.
+- **Yazılım:**
+  - Yeni `port/sf2/sf2_corespi`: `io_spi_bus_t` uyarlayıcısı, FIFO'yu boru hattı gibi kullanır.
+  - Aktarım kesmeler kapalıyken (kilit altında) çalıştığından zaman aşımı `io_time_us` ile değil yoklama sayısıyla ölçülüyor; SysTick kilit altında ilerlemez.
+  - Kart katmanında entegre başına ayrı SPI veri yolu: `board_a429_spi(idx)`. HI-3593 kütüphanesi ve testleri değişmedi.
+  - J38'e özgü MOSI–MISO köprü testi (`spi_bus_tests`) kaldırıldı.
+  - Yeni CORESPI iç testleri: varlık (yazmaç/FIFO), çerçeve sayımı + boşta MISO, 3 bölende SCK ölçümü.
+- **Sonuç:** 28 geçti, 6 hata, 0 atlandı.
+  - Geçenler: PL SPI ×3 (9 test), MSS SPI iç loopback, HI-3593 ×3 (varlık, yazmaçlar + CS yalıtımı, SELFTEST, kesmeli alım: RX1/RX2 8/8, altı RxINT hattı kesme üretti), CoreUARTapb.
+  - Hatalar: yalnızca RS-422 hat testleri. SN65HVD33'te iç loopback yok; dış bağlantı gerekiyor.
+
+## 7. RS-422 çapraz kablo; RX kesme fırtınası düzeltildi (01.12.2026)
+
+- Kullanıcı iki RS-422 kanalını (AIEB'de kanal 2 ve 3, ikisi de PL UART = CoreUARTapb) TX/RX çapraz bağladı. Bitstream bu kanallar için zaten PL UART kullanıyordu; pinler belgeyle uyumluydu.
+- **İlk çalıştırma:** RS-422 dışındaki testler de 2–4 kat yavaşladı, PL SPI SCK ölçümü hata verdi, program sonunda takıldı (özet gelmedi).
+  - Neden: FPGA'da RX kesmesi `RXRDY | PARITY_ERR | OVERFLOW | FRAMING_ERR` seviyesiydi. CoreUARTapb RTL'i incelendi: FIFO modunda `FRAMING_ERR` / `PARITY_ERR` RX okununca değil, sonraki karakter gelince temizleniyor.
+  - Tek bir çerçeve hatası kesmeyi sürekli 1 tuttu; ISR sürekli yeniden girdi. En düşük numaralı kesme olduğu için TX kesmelerini aç bıraktı ve test takıldı.
+  - 30.11'de AIEB bağlı değilken hatta hiç karakter gelmediği için bu durum görülmemişti.
+- **Düzeltme:**
+  - FPGA: `libero/hdl/uart_rx_irq.v`. RX kesmesi = `RXRDY` + hata bayraklarının yükselen kenarında 16 saatlik darbe; NVIC darbeyi bekleyen olarak tutuyor. İmza `6B0E7F9F`.
+  - Yazılım: ISR sadeleşti (boş FIFO'dan sahte okuma kaldırıldı).
+  - Testler:
+    - Kesme hatları testi önce RX FIFO'yu boşaltıyor.
+    - Yeni "RS-422 boşta hat" testi eklendi.
+    - Keşif adımı işaret baytlarından kaçının doğru geldiğini yazıyor.
+- **Sonuç:** 28 geçti, 7 hata.
+  - PL SPI ve HI-3593 yine normal sürelerle geçiyor.
+  - RS422_3 → RS422_2 üç çalışma biçiminde 50/50.
+  - RS422_3 alıcısı boştayken sürekli `0x00` + çerçeve hatası alıyor, RS422_2 → RS422_3 verisi bozuk.
+  - Ters çevrilmiş dalga biçiminin UART simülasyonu kartta okunan baytlarla 6 bayt art arda uyuştu. RS422_2 TX → RS422_3 RX kablosunun Y/Z bacakları ters.
+
+- Kullanıcı tellerin yerini değiştirdi; sonuç bayt bayt aynı kaldı. Sorunun hangi entegrede olduğunu ayırmak için her kanal kendi TX'i kendi RX'ine bağlandı (öz loopback).
+- **Öz loopback sonucu: 35 geçti, 0 hata, 0 atlandı.** İki kanal da üç çalışma biçiminde 50/50, boşta hat temiz. İki SN65'in TX ve RX'i ile FPGA UART'ları sağlam; çapraz testteki hata yalnızca kanal 2 TX → kanal 3 RX kablosunda.
+
+- Kullanıcı kanal 2 ↔ kanal 3 çapraz bağlantıyı STM32 testlerindeki gibi yeniden kurdu. **35 geçti, 0 hata**: iki yön de üç çalışma biçiminde 50/50, boşta hat temiz. Pin atamaları değiştirilmedi; aynı FPGA pinleri her iki bağlantıda da çalıştı.
+
+## 8. SoftConsole örneği: RS-422 ↔ MOXA (01.12.2026)
+
+- İstek: MOXA bağlanacak; iki kanaldan sürekli TX yayını ve RX alımı yapan, SoftConsole'da açılıp debug edilebilen bir örnek. Bitstream değişmeyecek.
+- `examples/01_example-rs422-moxa`:
+  - `rs422_beacon` (yayın), `rs422_monitor` (alım → satır → konsol) ve sade bir `main.c`.
+  - SoftConsole Makefile projesi (`.project`, `.cproject`) ve OpenOCD debug ayarı (`.launch`: reset init → eSRAM'e yükle → SP/VTOR → `main`).
+- `firmware/Makefile`: `APP_SRC` ve `OUT` desteği. Uygulama kaynağı `apps/` dışında olabiliyor, kütüphaneler kopyalanmıyor. `aieb_test` ve `blink` değişmeden derleniyor.
+- Örnek kartta çalıştırıldı: iki kanal da yayın yapıyor, alım satırları ve hata bildirimleri konsola düşüyor.
+  - O sırada bağlantı değişmişti (MOXA hazırlığı): RS422_2 kendi yayınını bozuk alıyor, RS422_3 hiçbir şey almıyordu.
+  - `aieb_test` de aynı tabloyu gösterdi (yalnızca RS-422 hat testleri hatalı, 29 geçti).
+- **SoftConsole:**
+  - İlk içe aktarmada proje çalışma alanına kopyalandığı için `../../firmware` bulunamadı. Makefile artık bunu açıklayan bir hata veriyor; kopyalamadan yeniden içe aktarınca derleme ve debug çalıştı.
+  - MOXA tarafında portlar önce kapalıydı (`State:CLOSE`) ve arayüzün RS-422'ye alınması gerekiyordu. Ardından iki kanalın yayını MOXA'da göründü.
+- **Echo eklendi** (`rs422_echo`): MOXA'dan gönderilen `Atakan ` ve `Dudu ` metinleri ilgili kanallardan geri geldi; uçtan uca doğrulandı.
+
+## 9. Kod tabanı İngilizceye çevrildi (01.12.2026)
+
+- Kullanıcı isteği: kaynak kod ve testlerde Türkçe içerik olmayacak; her şey resmi ve profesyonel İngilizce olacak. Belgeler Türkçe kalıyor.
+- **Çevrilenler:** `firmware/` (üretici kodu `platform/` hariç) ve `examples/` içindeki yorumlar ve mesajlar, Libero Tcl betikleri, Verilog, pin CSV'sinin notları, PowerShell / GDB / OpenOCD / Python betikleri, VS Code görev adları.
+- **Dosyalar arası sözleşmeler birlikte değişti:**
+
+  | Eski | Yeni |
+  |---|---|
+  | Test özet satırı `== OZET … BASARISIZ` | `== SUMMARY … FAILED` (`test.ps1`) |
+  | `SCRIPT_TAMAM` / `=== ADIM` / `HATA` / `UYARI` | `SCRIPT_DONE` / `=== STEP` / `ERROR` / `WARNING` (`fpga.ps1`) |
+  | CSV kaynağı `sabit 0` | `const 0` |
+  | GDB çıktısı `yuklendi` / `yazildi` | `loaded` / `written` |
+  | `.vscode` görev adları | İngilizce adlar (`launch.json` preLaunchTask) |
+
+- **Doğrulama:**
+  - Tüm uygulamalar uyarısız derlendi.
+  - `fpga.ps1 all` İngilizce betiklerle baştan sona çalıştı: zamanlama karşılandı, pin 36/36, imza `6B0EA334`, mantık aynı (checksum `6A25`). Kart bu bitstream'le programlandı.
+  - Pin belge denetimi 28/28.
+  - `aieb_test` İngilizce çıktıyla çalıştı.
+
+## 10. Ballard USB 429 ile ARINC 429 dış hat testi (01.12.2026)
+
+- **Cihaz:** UA1420 (S/N 3216) takıldı. Sürücü kuruluydu, Aygıt Yöneticisi'nde eksik yoktu. BTIDriver Python paketi ve pyserial kuruldu.
+- **Ballard öz testi:** `CardTest` 0–3 geçti. İç self-test yolu (CH12/13 → CH0–3, iki hız) ve parite hatası ekleme kusursuz.
+- **HI-3593 #1 iç testleri** tekrarlandı: hepsi geçti.
+- **Bağlantı:** Ballard CH12 → RIN1A/B, TXAOUT/B → Ballard CH00, GND.
+- **Yeni kod:**
+  - `hi3593_configure()`: normal çalışma ayarı, kütüphanede.
+  - `examples/02_example-a429-ballard`: yayın, kesmeli alım, echo; SoftConsole projesi.
+  - `tools/ballard/`: `a429.py` (`lib/a429` karşılığı), Ballard sarmalayıcısı, öz test, dış hat testi.
+  - `run.ps1 -Elf`: başka yerde derlenmiş bir ELF'i yükler.
+- **Sonuç: 36/36 geçti.**
+  - İki yön, iki hız.
+  - Sayaç kaybı yok, echo doğru, parite hatası yakalandı ve geri gönderilmedi.
+  - FIFO taşması, SPI hatası ve kuyruk kaybı yok.
+- **Etiket bit sırası (açık konuydu) kesinleşti:** `TFLIP = RFLIP = 0` iken HI-3593 SPI kelimesi `lib/a429`'un hat sırası biçimiyle aynı.
+
 ## Açık konular
 
-- **AIEB bağlı değilken çalışmayan testler:** HI-3593 (varlık, yazmaçlar, SELFTEST, kesmeli alım) ve RS-422 hat testleri. AIEB bağlanınca `scripts\test.ps1` yeniden çalıştırılmalı. AIEB'deki SPI kaynak jumper'ları (MSS SPI seçimi) kontrol edilmeli.
-- **MOSI–MISO köprü testi:** J38-2 ↔ J38-3 köprüsüyle denenmedi.
-- **ARINC etiket bit sırası:** `a429_word` modülü ARINC bit sırasını varsayar. HI-3593'ün TFLIP/RFLIP ayarıyla hattaki gerçek sıra bir ARINC cihazı ya da analizörüyle doğrulanmalı; iç loopback bunu göstermez.
+- **HI-3593 #2 ve #3 dış hat:** Ballard ile yalnızca #1 sınandı. #2 ve #3 için Ballard kablosu o entegreye taşınmalı, örnek 02'de `A429_IDX` değiştirilmeli (1 ya da 2) ve `aieb_a429_link_test.py` çalıştırılmalı.
+- **HI-8596 / HI-8591 (FPGA ARINC IP yolu):** henüz tasarımda yok; TX girişleri sabit 0.
 - **Saat kaynağı:** tasarım dahili 50 MHz RC osilatörden çalışıyor. Yüksek baud ve zamanlama doğruluğu için harici osilatör değerlendirilmeli.
 - **eNVM:** `flash-envm.ps1` hiç denenmedi (bilinçli olarak).

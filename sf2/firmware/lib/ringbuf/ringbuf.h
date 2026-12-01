@@ -1,13 +1,14 @@
 /*
- * Halka tampon (ring buffer): tek ureticili / tek tuketicili (SPSC), kilitsiz.
+ * Ring buffer: single producer / single consumer (SPSC), lock-free.
  *
- * Tipik kullanim: kesme (ISR) uretir, ana dongu tuketir (ya da tersi: ana dongu TX'e yazar,
- * TX kesmesi bosaltir). Bir uc yalnizca head'i, diger uc yalnizca tail'i yazar; bu yuzden
- * tek cekirdekte kesme kapatmadan guvenlidir. Iki ureticili (ornegin iki ayri kesme ayni
- * tampona yazarsa) kullanim icin cagiran taraf kilit saglamalidir.
+ * Typical use: an interrupt (ISR) produces and the main loop consumes (or the other way round:
+ * the main loop writes TX data and the TX interrupt drains it). One side only writes head, the
+ * other side only writes tail, so it is safe on a single core without disabling interrupts.
+ * With two producers (for example two different interrupts writing the same buffer) the
+ * caller must provide a lock.
  *
- * Eleman boyutu serbesttir (bayt, ARINC kelimesi, yapi). Kapasite 2'nin kuvveti olmali.
- * Bellek cagirandan gelir (statik dizi); heap kullanilmaz.
+ * The element size is arbitrary (byte, ARINC word, struct). The capacity must be a power of 2.
+ * Memory is supplied by the caller (static array); no heap is used.
  */
 #ifndef RINGBUF_H
 #define RINGBUF_H
@@ -19,19 +20,19 @@
 typedef struct {
     uint8_t *buf;
     uint32_t elem_size;
-    uint32_t mask;              /* kapasite - 1 */
-    volatile uint32_t head;     /* uretici yazar (toplam yazilan eleman) */
-    volatile uint32_t tail;     /* tuketici yazar (toplam okunan eleman) */
-    volatile uint32_t dropped;  /* doluyken itilip atilan eleman sayisi */
+    uint32_t mask;              /* capacity - 1 */
+    volatile uint32_t head;     /* written by the producer (total elements written) */
+    volatile uint32_t tail;     /* written by the consumer (total elements read) */
+    volatile uint32_t dropped;  /* elements pushed and discarded while full */
 } ringbuf_t;
 
-/* storage: capacity * elem_size bayt. capacity 2'nin kuvveti degilse false. */
+/* storage: capacity * elem_size bytes. Returns false if capacity is not a power of 2. */
 bool ringbuf_init(ringbuf_t *rb, void *storage, uint32_t elem_size, uint32_t capacity);
 
-/* Uretici tarafi. Doluysa false (dropped artar). */
+/* Producer side. Returns false when full (dropped is incremented). */
 bool ringbuf_push(ringbuf_t *rb, const void *elem);
 
-/* Tuketici tarafi. Bossa false. */
+/* Consumer side. Returns false when empty. */
 bool ringbuf_pop(ringbuf_t *rb, void *elem);
 bool ringbuf_peek(const ringbuf_t *rb, void *elem);
 
@@ -40,11 +41,11 @@ uint32_t ringbuf_free(const ringbuf_t *rb);
 uint32_t ringbuf_capacity(const ringbuf_t *rb);
 static inline bool ringbuf_empty(const ringbuf_t *rb) { return rb->head == rb->tail; }
 
-/* Bayt tamponlari icin toplu islemler (UART). Aktarilan bayt sayisini dondurur. */
+/* Bulk operations for byte buffers (UART). Return the number of bytes transferred. */
 uint32_t ringbuf_write_bytes(ringbuf_t *rb, const uint8_t *src, uint32_t len);
 uint32_t ringbuf_read_bytes(ringbuf_t *rb, uint8_t *dst, uint32_t len);
 
-/* Tuketici tarafindan cagrilmali (ya da her iki uc dururken). */
+/* Must be called from the consumer side (or while both sides are idle). */
 void ringbuf_clear(ringbuf_t *rb);
 
 #endif /* RINGBUF_H */

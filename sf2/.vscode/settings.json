@@ -1,6 +1,6 @@
 {
-    // Derlenecek / yuklenecek / debug edilecek uygulama (firmware/apps altindaki klasor adi).
-    // Baska bir uygulamaya gecmek icin yalnizca bu satiri degistirin.
+    // Application to build / load / debug (folder name under firmware/apps).
+    // Change only this line to switch to another application.
     "sf2.app": "blink",
 
     "files.associations": {

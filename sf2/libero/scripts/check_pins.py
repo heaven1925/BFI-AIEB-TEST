@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Pin haritasi denetimi.
+Pin map check.
 
-  --doc <docx>     CSV'yi AIEB pin secim belgesindeki (5001-K-AIEB-ConnectorPinSelection) tablolarla
-                   karsilastirir: paket pini, konnektor pini ve yon (Eval -> AIEB = OUT).
-  --report <rpt>   CSV'yi Libero'nun yerlesim sonrasi pin raporuyla (*_pinrpt_name.rpt) karsilastirir:
-                   pin, bank, I/O standardi, yon, pull, sabitlenmis (fixed) olma.
+  --doc <docx>     Compares the CSV with the tables of the AIEB pin selection document
+                   (5001-K-AIEB-ConnectorPinSelection): package pin, connector pin and direction
+                   (Eval -> AIEB = OUT).
+  --report <rpt>   Compares the CSV with Libero's post-layout pin report (*_pinrpt_name.rpt):
+                   pin, bank, I/O standard, direction, pull, fixed placement.
 
-Cikis kodu 0 = tum denetimler gecti. Yalnizca standart kutuphane kullanir.
+Exit code 0 = all checks passed. Uses the standard library only.
 """
 import argparse
 import csv
@@ -24,7 +25,7 @@ def load_csv(path):
         return list(csv.DictReader(f))
 
 
-# ---------------------------------------------------------------- belge (docx)
+# ---------------------------------------------------------------- document (docx)
 def doc_tables(path):
     x = zipfile.ZipFile(path).read("word/document.xml").decode("utf-8")
     text = lambda s: "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", s)).strip()
@@ -38,7 +39,7 @@ def doc_tables(path):
 
 
 def check_doc(rows, path):
-    # Belgedeki tum "Eval Board Signal | Pin | Net | Con | Direction ..." satirlarini topla
+    # Collect all "Eval Board Signal | Pin | Net | Con | Direction ..." rows of the document
     doc = {}
     for t in doc_tables(path):
         if not t or len(t[0]) < 5 or t[0][0] != "Eval Board Signal":
@@ -56,32 +57,32 @@ def check_doc(rows, path):
         checked += 1
         d = doc.get(sig)
         if d is None:
-            print(f"  [HATA] {r['port']}: belgede '{sig}' satiri yok")
+            print(f"  [ERROR] {r['port']}: no '{sig}' row in the document")
             errors += 1
             continue
         want_dir = "OUT" if d["dir"].startswith("Eval") else "IN"
         problems = []
         if d["pin"] != r["pin"]:
-            problems.append(f"pin belge={d['pin']} csv={r['pin']}")
+            problems.append(f"pin doc={d['pin']} csv={r['pin']}")
         if d["con"] != r["connector"]:
-            problems.append(f"konnektor belge={d['con']} csv={r['connector']}")
+            problems.append(f"connector doc={d['con']} csv={r['connector']}")
         if want_dir != r["dir"]:
-            problems.append(f"yon belge={d['dir']} csv={r['dir']}")
+            problems.append(f"direction doc={d['dir']} csv={r['dir']}")
         if problems:
-            print(f"  [HATA] {r['port']} ({sig}): " + "; ".join(problems))
+            print(f"  [ERROR] {r['port']} ({sig}): " + "; ".join(problems))
             errors += 1
         else:
-            print(f"  [OK]   {r['port']:<20} {r['pin']:<5} {r['connector']:<6} {r['dir']:<3}  = belge: {sig}")
-    print(f"Belge denetimi: {checked} satir, {errors} hata")
+            print(f"  [OK]   {r['port']:<20} {r['pin']:<5} {r['connector']:<6} {r['dir']:<3}  = doc: {sig}")
+    print(f"Document check: {checked} rows, {errors} errors")
     return errors
 
 
-# ---------------------------------------------------------------- Libero pin raporu
+# ---------------------------------------------------------------- Libero pin report
 def parse_report(path):
     lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
     hi = next(i for i, l in enumerate(lines) if l.startswith("Port") and "|" in l)
     header = lines[hi]
-    # Sutun baslangiclari: satir basi ve her '|' sonrasi
+    # Column starts: line start and after every '|'
     starts = [0] + [m.end() for m in re.finditer(r"\|", header)]
     names = [h.strip() for h in header.split("|")]
     result = {}
@@ -104,40 +105,40 @@ def check_report(rows, path):
     for r in rows:
         p = rpt.get(r["port"])
         if p is None:
-            print(f"  [HATA] {r['port']}: pin raporunda yok")
+            print(f"  [ERROR] {r['port']}: not in the pin report")
             errors += 1
             continue
         problems = []
         if p.get("Pin") != r["pin"]:
-            problems.append(f"pin {p.get('Pin')} (beklenen {r['pin']})")
+            problems.append(f"pin {p.get('Pin')} (expected {r['pin']})")
         bank = p.get("Bank", "")
         if bank.replace(" ", "") != f"Bank{r['bank']}":
-            problems.append(f"bank {bank} (beklenen Bank{r['bank']})")
+            problems.append(f"bank {bank} (expected Bank{r['bank']})")
         if p.get("I/O Std") != r["iostd"]:
-            problems.append(f"I/O std {p.get('I/O Std')} (beklenen {r['iostd']})")
+            problems.append(f"I/O std {p.get('I/O Std')} (expected {r['iostd']})")
         want_dir = "Output" if r["dir"] == "OUT" else "Input"
         if p.get("Direction") != want_dir:
-            problems.append(f"yon {p.get('Direction')} (beklenen {want_dir})")
+            problems.append(f"direction {p.get('Direction')} (expected {want_dir})")
         if r["dir"] == "IN":
             pull = p.get("Resistor Pull", "")
             if pull.lower() != r["res_pull"].lower():
-                problems.append(f"pull {pull} (beklenen {r['res_pull']})")
+                problems.append(f"pull {pull} (expected {r['res_pull']})")
         if p.get("Fixed") not in ("Yes", "Fixed"):
-            problems.append(f"sabit degil ({p.get('Fixed')})")
+            problems.append(f"not fixed ({p.get('Fixed')})")
         func = p.get("Function", "")
         if problems:
-            print(f"  [HATA] {r['port']}: " + "; ".join(problems))
+            print(f"  [ERROR] {r['port']}: " + "; ".join(problems))
             errors += 1
         else:
             print(f"  [OK]   {r['port']:<20} {r['pin']:<5} {bank:<6} {p.get('I/O Std'):<9} {want_dir:<6} {func}")
     known = {r["port"] for r in rows} | {"DEVRST_N", "MMUART_1_TXD", "MMUART_1_RXD"}
     extra = sorted(set(rpt) - known)
     for e in extra:
-        print(f"  [BILGI] raporda CSV disi port: {e} -> {rpt[e].get('Pin')} {rpt[e].get('Function')}")
+        print(f"  [INFO] port in report but not in CSV: {e} -> {rpt[e].get('Pin')} {rpt[e].get('Function')}")
     for e in ("MMUART_1_TXD", "MMUART_1_RXD", "DEVRST_N"):
         if e in rpt:
-            print(f"  [BILGI] {e:<20} {rpt[e].get('Pin'):<5} {rpt[e].get('Function')}")
-    print(f"Pin raporu denetimi: {len(rows)} port, {errors} hata")
+            print(f"  [INFO]  {e:<20} {rpt[e].get('Pin'):<5} {rpt[e].get('Function')}")
+    print(f"Pin report check: {len(rows)} ports, {errors} errors")
     return errors
 
 
@@ -154,7 +155,7 @@ def main():
     if a.report:
         errors += check_report(rows, a.report)
     if not (a.doc or a.report):
-        ap.error("--doc ya da --report verin")
+        ap.error("pass --doc or --report")
     return 1 if errors else 0
 
 

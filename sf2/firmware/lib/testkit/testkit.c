@@ -20,7 +20,7 @@ bool tk_check(tk_ctx_t *t, bool cond, const char *fmt, ...)
         va_list ap;
         t->failures++;
         va_start(ap, fmt);
-        line("        HATA: ", fmt, ap);
+        line("        FAIL: ", fmt, ap);
         va_end(ap);
     }
     return cond;
@@ -42,7 +42,7 @@ void tk_skip(tk_ctx_t *t, const char *fmt, ...)
 
     t->skipped = true;
     va_start(ap, fmt);
-    line("        atlandi: ", fmt, ap);
+    line("        skipped: ", fmt, ap);
     va_end(ap);
 }
 
@@ -64,17 +64,17 @@ void tk_run_suite(const char *suite, const tk_case_t *cases, size_t n, tk_summar
         t0 = io_time_ms() - t0;
 
         if (t.failures != 0u) {
-            console_printf("      => HATA (%u denetim, %u ms)\r\n", t.failures, t0);
+            console_printf("      => FAIL (%u check(s), %u ms)\r\n", t.failures, t0);
             if (acc != NULL) {
                 acc->fail++;
             }
         } else if (t.skipped) {
-            console_printf("      => ATLANDI\r\n");
+            console_printf("      => SKIP\r\n");
             if (acc != NULL) {
                 acc->skip++;
             }
         } else {
-            console_printf("      => GECTI (%u ms)\r\n", t0);
+            console_printf("      => PASS (%u ms)\r\n", t0);
             if (acc != NULL) {
                 acc->pass++;
             }
@@ -84,6 +84,6 @@ void tk_run_suite(const char *suite, const tk_case_t *cases, size_t n, tk_summar
 
 void tk_print_summary(const tk_summary_t *s)
 {
-    console_printf("\r\n== OZET: %u gecti, %u hata, %u atlandi -> %s ==\r\n",
-                   s->pass, s->fail, s->skip, (s->fail == 0u) ? "TAMAM" : "BASARISIZ");
+    console_printf("\r\n== SUMMARY: %u passed, %u failed, %u skipped -> %s ==\r\n",
+                   s->pass, s->fail, s->skip, (s->fail == 0u) ? "PASSED" : "FAILED");
 }

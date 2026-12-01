@@ -1,7 +1,7 @@
 #include "hi3593/hi3593.h"
 #include "io/io_time.h"
 
-/* MR darbesi: veri sayfasi en az birkac yuz ns ister; kablolu baglantida rahat bir pay. */
+/* MR pulse: the data sheet requires a few hundred ns at least; generous margin for wiring. */
 #define HI3593_MR_PULSE_MS   2u
 #define HI3593_MR_RECOVER_MS 2u
 
@@ -50,6 +50,36 @@ void hi3593_hw_reset(const io_pin_t *mr)
 io_status_t hi3593_soft_reset(const hi3593_t *dev)
 {
     return hi3593_command(dev, HI3593_OP_SOFT_RESET);
+}
+
+io_status_t hi3593_configure(const hi3593_t *dev, const hi3593_config_t *cfg)
+{
+    uint8_t tcr = HI3593_TCR_TMODE;
+    uint8_t rcr = 0u;
+    uint8_t v = 0u;
+    io_status_t st;
+
+    if (cfg->low_speed)        { tcr |= HI3593_TCR_RATE;   rcr |= HI3593_RCR_RATE; }
+    if (cfg->tx_label_flip)    { tcr |= HI3593_TCR_TFLIP; }
+    if (cfg->tx_hw_parity)     { tcr |= HI3593_TCR_TPARITY; }
+    if (cfg->rx_label_flip)    { rcr |= HI3593_RCR_RFLIP; }
+    if (cfg->rx_parity_check)  { rcr |= HI3593_RCR_PARITY; }
+
+    st = hi3593_soft_reset(dev);
+    st |= hi3593_write_reg(dev, HI3593_OP_W_ACLKDIV, cfg->aclk_div);
+    st |= hi3593_write_reg(dev, HI3593_OP_W_TCR, tcr);
+    st |= hi3593_write_reg(dev, HI3593_OP_W_RX1CR, rcr);
+    st |= hi3593_write_reg(dev, HI3593_OP_W_RX2CR, rcr);
+    st |= hi3593_write_reg(dev, HI3593_OP_W_FLAGINT, 0x00u);
+    if (st != IO_OK) {
+        return IO_ERR_BUS;
+    }
+    if (hi3593_read_reg(dev, HI3593_OP_R_TCR, &v) != IO_OK || v != tcr ||
+        hi3593_read_reg(dev, HI3593_OP_R_RX1CR, &v) != IO_OK || v != rcr ||
+        hi3593_read_reg(dev, HI3593_OP_R_RX2CR, &v) != IO_OK || v != rcr) {
+        return IO_ERR_DEVICE;
+    }
+    return IO_OK;
 }
 
 io_status_t hi3593_tx_load(const hi3593_t *dev, uint32_t word)

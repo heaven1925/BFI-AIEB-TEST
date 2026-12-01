@@ -95,7 +95,7 @@ a429_word_t a429_make(uint8_t label_octal, uint8_t sdi, uint32_t data19, uint8_t
     return a429_set_parity(w);
 }
 
-/* BNR alani: ARINC bit (29 - sig_bits) .. 29, isaret dahil sig_bits + 1 bit */
+/* BNR field: ARINC bits (29 - sig_bits) .. 29, sig_bits + 1 bits including the sign */
 int32_t a429_bnr_get(a429_word_t w, uint8_t sig_bits)
 {
     if (sig_bits < 1u || sig_bits > 18u) {
@@ -104,7 +104,7 @@ int32_t a429_bnr_get(a429_word_t w, uint8_t sig_bits)
     uint32_t width = sig_bits + 1u;
     uint32_t lsb = ABIT(29u - sig_bits);
     uint32_t raw = (w >> lsb) & ((1uL << width) - 1u);
-    if ((raw & (1uL << sig_bits)) != 0u) {         /* isaret biti: genislet */
+    if ((raw & (1uL << sig_bits)) != 0u) {         /* sign bit: extend */
         raw |= ~((1uL << width) - 1u);
     }
     return (int32_t)raw;
@@ -121,7 +121,7 @@ a429_word_t a429_bnr_set(a429_word_t w, uint8_t sig_bits, int32_t count)
     return (w & ~mask) | (((uint32_t)count << lsb) & mask);
 }
 
-/* BCD basamak d (0 = en anlamli) icin alt bit ve genislik */
+/* Low bit and width of BCD digit d (0 = most significant) */
 static void bcd_digit(uint8_t d, uint32_t *lsb, uint32_t *width)
 {
     if (d == 0u) {

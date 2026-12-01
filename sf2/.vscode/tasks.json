@@ -11,7 +11,7 @@
     "tasks": [
         {
             "type": "shell",
-            "label": "SF2: derle (eSRAM)",
+            "label": "SF2: build (eSRAM)",
             "command": "& scripts/build.ps1 -App ${config:sf2.app} -Mem esram",
             "group": { "kind": "build", "isDefault": true },
             "problemMatcher": {
@@ -21,7 +21,7 @@
         },
         {
             "type": "shell",
-            "label": "SF2: temiz derle (eSRAM)",
+            "label": "SF2: clean build (eSRAM)",
             "command": "& scripts/build.ps1 -App ${config:sf2.app} -Mem esram -Clean",
             "group": "build",
             "problemMatcher": {
@@ -31,7 +31,7 @@
         },
         {
             "type": "shell",
-            "label": "SF2: yukle ve calistir (eSRAM, debug'siz)",
+            "label": "SF2: load and run (eSRAM, no debugger)",
             "command": "& scripts/run.ps1 -App ${config:sf2.app}",
             "group": "build",
             "problemMatcher": {
@@ -41,7 +41,7 @@
         },
         {
             "type": "shell",
-            "label": "SF2: seri konsol (MMUART_1)",
+            "label": "SF2: serial console (MMUART_1)",
             "command": "& scripts/serial.ps1",
             "isBackground": true,
             "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
@@ -49,7 +49,7 @@
         },
         {
             "type": "shell",
-            "label": "AIEB: testleri calistir (SPI, HI-3593, RS-422)",
+            "label": "AIEB: run tests (SPI, HI-3593, RS-422)",
             "command": "& scripts/test.ps1",
             "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
             "problemMatcher": {
@@ -59,81 +59,81 @@
         },
         {
             "type": "shell",
-            "label": "SF2: kart yokla (probe)",
+            "label": "SF2: probe board",
             "command": "& scripts/probe.ps1",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "SF2: kart reset (eNVM uygulamasina don)",
+            "label": "SF2: reset board (back to the eNVM application)",
             "command": "& scripts/reset.ps1",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "SF2: eNVM yedegi al",
+            "label": "SF2: back up eNVM",
             "command": "& scripts/envm-backup.ps1",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "SF2: eNVM'ye KALICI yaz (onay sorar)",
+            "label": "SF2: write to eNVM PERMANENTLY (asks first)",
             "command": "& scripts/flash-envm.ps1 -App ${config:sf2.app}",
             "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "FPGA: projeyi olustur (Libero, sifirdan)",
+            "label": "FPGA: create project (Libero, from scratch)",
             "command": "& scripts/fpga.ps1 create",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "FPGA: derle (sentez -> bitstream + pin denetimi)",
+            "label": "FPGA: build (synthesis -> bitstream + pin check)",
             "command": "& scripts/fpga.ps1 build",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "FPGA: karttaki tasarimi oku (DEVICE_INFO)",
+            "label": "FPGA: read design on board (DEVICE_INFO)",
             "command": "& scripts/fpga.ps1 info",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "FPGA: karta yaz (onay sorar)",
+            "label": "FPGA: program board (asks first)",
             "command": "& scripts/fpga.ps1 program",
             "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "FPGA: firmware aktar (sys_config + suruculer)",
+            "label": "FPGA: export firmware (sys_config + drivers)",
             "command": "& scripts/fpga.ps1 firmware",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "FPGA: IP cekirdeklerini indir (yeni bilgisayarda bir kez)",
+            "label": "FPGA: download IP cores (once per computer)",
             "command": "& scripts/fpga.ps1 cores",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "FPGA: Libero arayuzunde ac",
+            "label": "FPGA: open in Libero GUI",
             "command": "& scripts/fpga.ps1 gui",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "SF2: F5 akisini sina (kart takili, VS Code'suz)",
+            "label": "SF2: check F5 flow (board connected, no VS Code UI)",
             "command": "& scripts/build.ps1 -App ${config:sf2.app} -Mem esram; python scripts/dev/f5-check.py",
             "problemMatcher": []
         },
         {
             "type": "shell",
-            "label": "SF2: .vscode ayarlarini ust klasore kopyala",
+            "label": "SF2: copy .vscode settings to parent folder",
             "command": "& scripts/vscode-sync.ps1",
             "problemMatcher": []
         }

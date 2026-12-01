@@ -1,8 +1,8 @@
 /*
- * Konsol: bir io_serial_t uzerine metin cikisi ve kucuk bir printf.
+ * Console: text output and a small printf on top of an io_serial_t.
  *
- * Bicimlendirici kucuk ve belirlenimlidir (heap, newlib printf kullanmaz). Desteklenenler:
- *   %d %u %x %X %c %s %%   bayraklar: '0', '-'   genislik: 1..10   'l' kabul edilir (32 bit)
+ * The formatter is small and deterministic (no heap, no newlib printf). Supported:
+ *   %d %u %x %X %c %s %%   flags: '0', '-'   width: 1..10   'l' is accepted (32 bit)
  */
 #ifndef CONSOLE_H
 #define CONSOLE_H
@@ -19,10 +19,10 @@ void console_puts(const char *s);
 void console_printf(const char *fmt, ...);
 void console_vprintf(const char *fmt, va_list ap);
 
-/* Bloklamadan bir karakter okur; yoksa false. */
+/* Reads one character without blocking; returns false if none is available. */
 bool console_getc(char *c);
 
-/* buf'i "00 11 22 ..." bicimiyle yazar. */
+/* Prints buf as "00 11 22 ...". */
 void console_hexdump(const uint8_t *buf, size_t len);
 
 #endif /* CONSOLE_H */

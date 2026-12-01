@@ -1,15 +1,16 @@
 /*
- * testkit: gomulu sistemler icin kucuk test catisi (heap yok, setjmp yok).
+ * testkit: small test framework for embedded systems (no heap, no setjmp).
  *
- * Bir test durumu (tk_case_t) = ad + fonksiyon + arguman (fikstur). Fonksiyon tk_check() ile
- * denetler, tk_info() ile bilgi yazar, gerekirse tk_skip() ile atlandigini bildirir.
- * Sonuc: denetimlerden biri tutmadiysa HATA, atlandiysa ATLANDI, yoksa GECTI.
+ * A test case (tk_case_t) is a name + a function + an argument (fixture). The function checks
+ * with tk_check(), prints information with tk_info() and, if a precondition is missing, reports
+ * the case as skipped with tk_skip().
+ * Result: FAIL if any check failed, SKIP if skipped, otherwise PASS.
  *
- * Cikti console uzerinden gider:
+ * Output goes to the console:
  *   == HI-3593 ==
- *     * #1 varlik
+ *     * #1 presence
  *         TSR=0x01
- *       => GECTI (2 ms)
+ *       => PASS (2 ms)
  */
 #ifndef TESTKIT_H
 #define TESTKIT_H
@@ -33,22 +34,23 @@ typedef struct {
     uint32_t skip;
 } tk_summary_t;
 
-/* Denetim: kosul yanlissa mesaji yazar ve testi HATA olarak isaretler. Kosulu dondurur. */
+/* Check: if the condition is false, prints the message and marks the test FAIL.
+ * Returns the condition. */
 bool tk_check(tk_ctx_t *t, bool cond, const char *fmt, ...);
 
-/* Bilgi satiri (sonucu etkilemez). */
+/* Information line (does not affect the result). */
 void tk_info(tk_ctx_t *t, const char *fmt, ...);
 
-/* Testi ATLANDI olarak isaretler (on kosul yok: kablo takili degil vb.). */
+/* Marks the test SKIP (precondition not met: cable not fitted, etc.). */
 void tk_skip(tk_ctx_t *t, const char *fmt, ...);
 
-/* Simdiye kadar bir denetim tutmadi mi? (erken cikis icin) */
+/* Has any check failed so far? (for early exit) */
 bool tk_failed(const tk_ctx_t *t);
 
-/* Bir grup test durumunu calistirir; sonuclari acc'ye ekler (acc NULL olabilir). */
+/* Runs a group of test cases and adds the results to acc (acc may be NULL). */
 void tk_run_suite(const char *suite, const tk_case_t *cases, size_t n, tk_summary_t *acc);
 
-/* "== OZET: ... ==" satiri. */
+/* Prints the "== SUMMARY: ... ==" line. */
 void tk_print_summary(const tk_summary_t *s);
 
 #define TK_COUNT(a) (sizeof(a) / sizeof((a)[0]))

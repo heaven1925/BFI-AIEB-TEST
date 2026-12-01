@@ -1,6 +1,6 @@
 /*
- * M2S090TS kiti + AIEB FPGA tasarimi icin kart katmani.
- * Pin/adres kaynagi: aieb_pins.h (<- libero/pins/aieb_sf2_pins.csv).
+ * Board layer for the M2S090TS kit + AIEB FPGA design.
+ * Pin/address source: aieb_pins.h (<- libero/pins/aieb_sf2_pins.csv).
  */
 #include "board.h"
 #include "board_sf2.h"
@@ -10,21 +10,24 @@
 #include "sf2/sf2_mmuart.h"
 #include "sf2/sf2_time.h"
 
-/* HI-3593 SPI: mod 0. APB_1 100 MHz / 64 = 1.56 MHz (STM32 projesinde 1.31 MHz ile dogrulandi;
- * kablolu baglantida guvenli). HI-3593 veri sayfasi daha yuksek hizlara izin verir. */
-#define A429_SPI_CLK_DIV   64u
+/* HI-3593 SPI: PL SPI (CORESPI, mode 0 fixed in the FPGA). 100 MHz / 64 = 1.5625 MHz (verified
+ * at 1.31 MHz in the STM32 project; safe over the connector). The HI-3593 allows higher rates. */
+#define A429_SPI_SCK_HZ    1562500u
 
-/* ---- Konsol */
+/* ---- Console */
 static io_serial_t s_console;
 
-/* ---- HI-3593 */
-static const sf2_spi_cfg_t s_a429_spi_cfg = { &g_mss_spi1, MSS_SPI_MODE0, A429_SPI_CLK_DIV };
-static io_spi_bus_t s_a429_spi;
+/* ---- HI-3593: each device on its own PL SPI bus */
+static const addr_t s_a429_spi_base[BOARD_A429_COUNT] = {
+    AIEB_A429_1_SPI_BASE, AIEB_A429_2_SPI_BASE, AIEB_A429_3_SPI_BASE
+};
+static sf2_corespi_t s_a429_cspi[BOARD_A429_COUNT];
+static io_spi_bus_t s_a429_spi[BOARD_A429_COUNT];
 
 static const hi3593_t s_a429[BOARD_A429_COUNT] = {
-    { { &s_a429_spi, SF2_GPIO_PIN(AIEB_A429_1_CS_N) } },
-    { { &s_a429_spi, SF2_GPIO_PIN(AIEB_A429_2_CS_N) } },
-    { { &s_a429_spi, SF2_GPIO_PIN(AIEB_A429_3_CS_N) } },
+    { { &s_a429_spi[0], SF2_GPIO_PIN(AIEB_A429_1_CS_N) } },
+    { { &s_a429_spi[1], SF2_GPIO_PIN(AIEB_A429_2_CS_N) } },
+    { { &s_a429_spi[2], SF2_GPIO_PIN(AIEB_A429_3_CS_N) } },
 };
 static const io_pin_t s_a429_mr = SF2_GPIO_PIN(AIEB_A429_MR);
 static const io_pin_t s_a429_rxint[BOARD_A429_COUNT][2] = {
@@ -33,13 +36,13 @@ static const io_pin_t s_a429_rxint[BOARD_A429_COUNT][2] = {
     { SF2_GPIO_PIN(AIEB_A429_3_R1INT), SF2_GPIO_PIN(AIEB_A429_3_R2INT) },
 };
 
-/* HI-3593 kesmeli alim kuyruklari: entegre x alici, 64 kelime (kenar basina FIFO bosaltilir) */
+/* HI-3593 interrupt-driven receive queues: device x receiver, 64 words (FIFO drained per edge) */
 #define A429_RXQ_WORDS     64u
 static uint32_t s_a429_rxq_mem[BOARD_A429_COUNT][2][A429_RXQ_WORDS];
 static hi3593_rxq_t s_a429_rxq[BOARD_A429_COUNT][2];
 
-/* ---- RS-422 (fabric'teki CoreUARTapb) */
-#define RS422_RX_BUF       1024u     /* 115200'de ~90 ms, 921600'de ~11 ms tampon */
+/* ---- RS-422 (CoreUARTapb in the fabric) */
+#define RS422_RX_BUF       1024u     /* ~90 ms of buffering at 115200, ~11 ms at 921600 */
 #define RS422_TX_BUF       512u
 static sf2_coreuart_t s_rs422_uart[BOARD_RS422_COUNT];
 static io_serial_t s_rs422[BOARD_RS422_COUNT];
@@ -60,13 +63,16 @@ void board_init(void)
 {
     sf2_time_init();
 
-    /* Cikislar guvenli degerle acilir: LED'ler sonuk (aktif dusuk -> 1), CS_N = 1, MR = 0. */
+    /* Outputs start in a safe state: LEDs off (active low -> 1), CS_N = 1, MR = 0. */
     sf2_gpio_init(AIEB_GPIO_OUT_MASK, AIEB_A429_INT_MASK, AIEB_LED_MASK | AIEB_A429_CS_N_MASK);
 
     sf2_mmuart_init(&s_console, &g_mss_uart1, 115200u);
     console_init(&s_console);
 
-    sf2_spi_bus_init(&s_a429_spi, &s_a429_spi_cfg);
+    for (uint32_t i = 0; i < BOARD_A429_COUNT; i++) {
+        (void)sf2_corespi_init(&s_a429_cspi[i], &s_a429_spi[i], s_a429_spi_base[i],
+                               AIEB_FABRIC_PCLK_HZ, A429_SPI_SCK_HZ);
+    }
     hi3593_hw_reset(&s_a429_mr);
     for (uint32_t i = 0; i < BOARD_A429_COUNT; i++) {
         (void)hi3593_rxq_init(&s_a429_rxq[i][0], &s_a429[i], HI3593_RX1, s_a429_rxq_mem[i][0], A429_RXQ_WORDS);
@@ -80,7 +86,7 @@ void board_init(void)
     }
 }
 
-/* ---- HI-3593 kesmeli alim */
+/* ---- HI-3593 interrupt-driven reception */
 static void a429_rx_irq_cb(void *arg)
 {
     (void)hi3593_rxq_service((hi3593_rxq_t *)arg);
@@ -121,9 +127,9 @@ const hi3593_t *board_a429(uint32_t idx)
     return (idx < BOARD_A429_COUNT) ? &s_a429[idx] : (const hi3593_t *)0;
 }
 
-const io_spi_bus_t *board_a429_spi(void)
+const io_spi_bus_t *board_a429_spi(uint32_t idx)
 {
-    return &s_a429_spi;
+    return (idx < BOARD_A429_COUNT) ? &s_a429_spi[idx] : (const io_spi_bus_t *)0;
 }
 
 const io_pin_t *board_a429_mr(void)
@@ -139,12 +145,14 @@ const io_pin_t *board_a429_rxint(uint32_t idx, hi3593_rx_t rx)
 
 void board_a429_spi_restore(void)
 {
-    sf2_spi_bus_init(&s_a429_spi, &s_a429_spi_cfg);
+    for (uint32_t i = 0; i < BOARD_A429_COUNT; i++) {
+        (void)sf2_corespi_set_sck(&s_a429_cspi[i], A429_SPI_SCK_HZ);
+    }
 }
 
 uint32_t board_a429_spi_hz(void)
 {
-    return sf2_spi_sck_hz(&s_a429_spi_cfg);
+    return sf2_corespi_sck_hz(&s_a429_cspi[0]);
 }
 
 const io_serial_t *board_rs422(board_rs422_t ch)
@@ -196,14 +204,14 @@ uint32_t board_rs422_set_baud(board_rs422_t ch, uint32_t baud)
 
 void board_leds(uint8_t on_mask)
 {
-    /* Aktif dusuk: yanacak LED'in biti 0 yazilir. */
+    /* Active low: write 0 for each LED to be lit. */
     sf2_gpio_write_masked(AIEB_LED_MASK, (uint32_t)(uint8_t)~on_mask);
 }
 
-/* ---- SF2'ye ozgu erisim (board_sf2.h) */
-const sf2_spi_cfg_t *board_sf2_a429_spi_cfg(void)
+/* ---- SF2-specific access (board_sf2.h) */
+sf2_corespi_t *board_sf2_a429_corespi(uint32_t idx)
 {
-    return &s_a429_spi_cfg;
+    return (idx < BOARD_A429_COUNT) ? &s_a429_cspi[idx] : (sf2_corespi_t *)0;
 }
 
 sf2_coreuart_t *board_sf2_rs422_uart(board_rs422_t ch)

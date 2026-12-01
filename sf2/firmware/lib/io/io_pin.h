@@ -1,9 +1,9 @@
 /*
- * Soyut dijital pin (GPIO) arayuzu.
+ * Abstract digital pin (GPIO) interface.
  *
- * Bir pin = { islem tablosu, platforma ozgu baglam, pin numarasi }. Ust katmanlar (ornegin
- * HI-3593 surucusu) yalnizca bu arayuzu bilir; hangi MCU'da, hangi GPIO biriminde oldugunu
- * port katmani (port/<platform>/) belirler.
+ * A pin is { operations table, platform-specific context, pin number }. Upper layers (for
+ * example the HI-3593 driver) only know this interface; the port layer (port/<platform>/)
+ * decides which MCU and which GPIO block the pin belongs to.
  */
 #ifndef IO_PIN_H
 #define IO_PIN_H
@@ -18,8 +18,8 @@ typedef struct io_pin_ops {
 
 typedef struct io_pin {
     const io_pin_ops_t *ops;
-    void *ctx;        /* platforma ozgu (NULL olabilir) */
-    uint32_t id;      /* platforma ozgu pin numarasi */
+    void *ctx;        /* platform specific (may be NULL) */
+    uint32_t id;      /* platform-specific pin number */
 } io_pin_t;
 
 static inline void io_pin_write(const io_pin_t *pin, bool level)

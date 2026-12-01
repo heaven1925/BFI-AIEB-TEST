@@ -1,5 +1,5 @@
-# Ortak proje ayarlari. Diger Libero betikleri bunu "source" eder.
-# Betik klasoru: libero/scripts. Proje (uretilen) klasoru: libero/work/<prj_name>.
+# Common project settings, sourced by the other Libero scripts.
+# Script folder: libero/scripts. Generated project folder: libero/work/<prj_name>.
 
 set script_dir [file normalize [file dirname [info script]]]
 set libero_dir [file dirname $script_dir]
@@ -21,7 +21,7 @@ set prj_dir     [file join $work_dir $prj_name]
 set prj_file    [file join $prj_dir ${prj_name}.prjx]
 set pin_csv     [file join $libero_dir pins aieb_sf2_pins.csv]
 
-# Pin haritasini (CSV) okur; her satir icin sutun adi -> deger sozlugu dondurur.
+# Reads the pin map (CSV); returns one column-name -> value dictionary per row.
 proc read_pin_csv {path} {
     set f [open $path r]
     set lines [split [string trim [read $f]] "\n"]
@@ -39,6 +39,6 @@ proc read_pin_csv {path} {
     return $rows
 }
 
-# Betik ciktisinda kolay aranacak isaretli satirlar.
-proc step {msg} { puts "\n=== ADIM: $msg" }
-proc fail {msg} { puts "HATA: $msg"; error $msg }
+# Marked lines that are easy to find in the script output.
+proc step {msg} { puts "\n=== STEP: $msg" }
+proc fail {msg} { puts "ERROR: $msg"; error $msg }
